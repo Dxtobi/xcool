@@ -1,0 +1,9 @@
+{
+  "appId": "com.xcool.app",
+  "appName": "xcool",
+  "webDir": "www",
+  "backgroundColor": "#F3F4EF",
+  "android": {
+    "backgroundColor": "#F3F4EF"
+  }
+}

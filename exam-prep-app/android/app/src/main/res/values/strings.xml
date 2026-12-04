@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">xcool</string>
+    <string name="title_activity_main">xcool</string>
+    <string name="package_name">com.xcool.app</string>
+    <string name="custom_url_scheme">com.xcool.app</string>
+</resources>
