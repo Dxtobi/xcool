@@ -22,7 +22,7 @@
 :root {
   color-scheme: light;
   --bg: #f3f4ef;
-  --bg-deep: #eaede3;
+  --bg-deep: #f3f4ef;
   --surface: #ffffff;
   --surface-2: #e9ece1;
   --surface-3: #dfe4d6;
@@ -62,7 +62,7 @@
 body.dark {
   color-scheme: dark;
   --bg: #0b0d0a;
-  --bg-deep: #070806;
+  --bg-deep: #0b0d0a;
   --surface: #141711;
   --surface-2: #1b1f18;
   --surface-3: #232820;
@@ -101,29 +101,7 @@ body {
   min-height: 100dvh;
   overflow-x: hidden;
   overscroll-behavior-y: none;
-  background-image:
-    radial-gradient(560px 420px at 8% -6%, rgba(201, 240, 75, 0.18), transparent 70%),
-    radial-gradient(520px 420px at 102% 12%, rgba(122, 92, 255, 0.08), transparent 72%),
-    radial-gradient(700px 500px at 50% 106%, rgba(201, 240, 75, 0.08), transparent 74%);
-  background-attachment: fixed;
 }
-body.dark {
-  background-image:
-    radial-gradient(620px 460px at 6% -8%, rgba(201, 240, 75, 0.11), transparent 70%),
-    radial-gradient(540px 440px at 104% 10%, rgba(122, 92, 255, 0.14), transparent 72%),
-    radial-gradient(760px 540px at 50% 108%, rgba(201, 240, 75, 0.05), transparent 74%);
-}
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-body.dark::after { opacity: 0.05; }
-
 ::selection { background: var(--accent); color: var(--accent-ink); }
 a { color: inherit; }
 button { font-family: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
@@ -660,6 +638,8 @@ body.dark .icon-btn { background: var(--surface); }
 .search:focus-within { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(201, 240, 75, 0.35); }
 .tool-row { display: flex; gap: 8px; margin-top: 16px; }
 .tool-row .btn { flex: 1; min-height: 44px; font-size: 12.5px; padding: 0 10px; }
+
+.units-container { margin-top: 6px; }
 
 /* --------------------------------------------------------------- course detail */
 .course-hero {

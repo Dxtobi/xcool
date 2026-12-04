@@ -226,49 +226,82 @@ window.Views = (function () {
       el("button", { class: "btn btn-secondary", onclick: function () { Router.go("exam", { id: course.id }); } }, [icon("graduation", "", 17), "Exam"])
     ]));
 
+    // Search bar for filtering units and lessons within this course
+    var searchInput = el("input", { class: "search-input", type: "search", placeholder: "Search units or lessons", autocomplete: "off" });
+    root.appendChild(el("label", { class: "search" }, [icon("search", "", 18), searchInput]));
+
+    var unitsContainer = el("div", { class: "units-container" });
+    root.appendChild(unitsContainer);
+
     if ((course.units || []).length === 0) {
       root.appendChild(UI.emptyState("book", "No lessons yet", "This course has no units. Rebuild the content pack or add a document."));
     }
 
-    (course.units || []).forEach(function (unit, ui) {
-      var block = el("section", { class: "unit" });
-      var body = el("div", { class: "unit-body" });
-      var head = el("button", { class: "unit-head" }, [
-        el("span", { class: "unit-index", text: String(ui + 1).padStart(2, "0") }),
-        el("span", { class: "unit-copy" }, [
-          el("span", { class: "unit-title", text: unit.title }),
-          el("span", { class: "unit-meta", text: unit.lessons.length + " lessons" })
-        ]),
-        el("span", { class: "unit-chevron" }, [icon("chevronDown", "", 18)])
-      ]);
-      head.onclick = function () { block.classList.toggle("is-open"); };
-
-      unit.lessons.forEach(function (lesson, li) {
-        var flat = lessons.findIndex(function (x) { return x.lesson.id === lesson.id; });
-        var done = Store.isLessonDone(lesson.id);
-        var unlocked = Store.isUnlocked(course.id, flat) || done;
-        var best = (Store.get().lessonsDone[lesson.id] || {}).best || 0;
-        var row = el("button", {
-          class: "lesson-row" + (done ? " is-done" : "") + (unlocked ? "" : " is-locked"),
-          onclick: function () {
-            if (!unlocked) { toast("Complete the previous lesson to unlock this one", "warn"); return; }
-            Router.go("learn", { lesson: lesson.id });
-          }
-        }, [
-          el("span", { class: "lesson-num", text: done ? "✓" : String(li + 1).padStart(2, "0") }),
-          el("span", { class: "lesson-copy" }, [
-            el("span", { class: "lesson-title", text: lesson.title }),
-            el("span", { class: "lesson-meta", text: (lesson.questions || []).length + " questions · " + (lesson.cards || []).length + " cards" + (best ? " · best " + best : "") })
+    function renderUnits(query) {
+      clear(unitsContainer);
+      query = String(query || "").toLowerCase().trim();
+      
+      (course.units || []).forEach(function (unit, ui) {
+        // Filter lessons within the unit
+        var filteredLessons = unit.lessons.filter(function (lesson) {
+          return !query || lesson.title.toLowerCase().indexOf(query) >= 0;
+        });
+        
+        // If searching, only show units that have matching lessons
+        if (query && filteredLessons.length === 0) return;
+        
+        // If searching, only show matching lessons; otherwise show all
+        var lessonsToShow = query ? filteredLessons : unit.lessons;
+        
+        var block = el("section", { class: "unit" });
+        var body = el("div", { class: "unit-body" });
+        var head = el("button", { class: "unit-head" }, [
+          el("span", { class: "unit-index", text: String(ui + 1).padStart(2, "0") }),
+          el("span", { class: "unit-copy" }, [
+            el("span", { class: "unit-title", text: unit.title }),
+            el("span", { class: "unit-meta", text: lessonsToShow.length + " lessons" })
           ]),
-          el("span", { class: "lesson-status" }, [icon(unlocked ? (done ? "check" : "chevronRight") : "lock", "", 17)])
+          el("span", { class: "unit-chevron" }, [icon("chevronDown", "", 18)])
         ]);
-        body.appendChild(row);
+        head.onclick = function () { block.classList.toggle("is-open"); };
+
+        lessonsToShow.forEach(function (lesson, li) {
+          var flat = lessons.findIndex(function (x) { return x.lesson.id === lesson.id; });
+          var done = Store.isLessonDone(lesson.id);
+          var unlocked = Store.isUnlocked(course.id, flat) || done;
+          var best = (Store.get().lessonsDone[lesson.id] || {}).best || 0;
+          var row = el("button", {
+            class: "lesson-row" + (done ? " is-done" : "") + (unlocked ? "" : " is-locked"),
+            onclick: function () {
+              if (!unlocked) { toast("Complete the previous lesson to unlock this one", "warn"); return; }
+              Router.go("learn", { lesson: lesson.id });
+            }
+          }, [
+            el("span", { class: "lesson-num", text: done ? "✓" : String(li + 1).padStart(2, "0") }),
+            el("span", { class: "lesson-copy" }, [
+              el("span", { class: "lesson-title", text: lesson.title }),
+              el("span", { class: "lesson-meta", text: (lesson.questions || []).length + " questions · " + (lesson.cards || []).length + " cards" + (best ? " · best " + best : "") })
+            ]),
+            el("span", { class: "lesson-status" }, [icon(unlocked ? (done ? "check" : "chevronRight") : "lock", "", 17)])
+          ]);
+          body.appendChild(row);
+        });
+        block.appendChild(head);
+        block.appendChild(body);
+        // Auto-expand if searching and has results
+        if (query && filteredLessons.length > 0) block.classList.add("is-open");
+        else if (ui === 0 && !query) block.classList.add("is-open");
+        unitsContainer.appendChild(block);
       });
-      block.appendChild(head);
-      block.appendChild(body);
-      if (ui === 0) block.classList.add("is-open");
-      root.appendChild(block);
-    });
+      
+      // Empty state if no results
+      if (query && unitsContainer.children.length === 0) {
+        unitsContainer.appendChild(UI.emptyState("search", "No matching lessons", "Try a different search term."));
+      }
+    }
+    
+    searchInput.oninput = function () { renderUnits(searchInput.value); };
+    renderUnits("");
 
     app.appendChild(root);
   }
