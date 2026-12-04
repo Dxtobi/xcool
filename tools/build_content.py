@@ -126,6 +126,17 @@ COURSES = [
         "kind": "mixed",
         "max_lessons": 8,
     },
+    {
+        "id": "systems-models-simulation",
+        "code": "SMS 401",
+        "title": "Systems, Models, and Simulation",
+        "short": "Systems",
+        "icon": "cpu",
+        "color": "#14b8a6",
+        "files": ["INTRODUCTION TO SYSTEMS.docx"],
+        "kind": "mixed",
+        "max_lessons": 20,
+    },
 ]
 
 RAIL_COLORS = ["#4f7cff", "#9b6bff", "#0ea5e9", "#f59e0b", "#ec4899", "#14b8a6"]

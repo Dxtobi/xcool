@@ -1,0 +1,454 @@
+{
+  "id": "systems-models-simulation",
+  "title": "Systems, Models, and Simulation",
+  "code": "SMS 401",
+  "short": "Systems",
+  "icon": "cpu",
+  "color": "#14b8a6",
+  "big": "5 lessons · 25 questions · offline study pack",
+  "units": [
+    {
+      "id": "systems-models-simulation-u1",
+      "title": "Queueing Fundamentals",
+      "lessons": [
+        {
+          "id": "systems-models-simulation-u1-l1",
+          "title": "Notation & Queue Measures",
+          "cards": [
+            {
+              "front": "Arrival rate (λ)",
+              "back": "Mean number of arrivals per unit time. λ = 1 / E[inter-arrival time]."
+            },
+            {
+              "front": "Service rate (μ)",
+              "back": "Mean number of customers served per unit time. μ = 1 / E[service time]."
+            },
+            {
+              "front": "Utilisation (ρ)",
+              "back": "ρ = λ / (cμ). It is the probability the server is busy and the proportion of time it is busy."
+            },
+            {
+              "front": "Kendall notation A/B/c/K",
+              "back": "A = inter-arrival distribution, B = service distribution, c = number of servers, K = system capacity (∞ if omitted)."
+            },
+            {
+              "front": "What is Systems, models, and simulation?",
+              "back": "therefore closely related"
+            },
+            {
+              "front": "Systems, models, and simulation",
+              "back": "therefore closely related"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Systems, models, and simulation?",
+              "options": [
+                "changes in employee numbers, production costs, customer demand, or available resources could affect its performance.",
+                "therefore closely related",
+                "a transportation system, which consists of roads, vehicles, drivers, passengers, traffic lights, transport authorities, and road regulations",
+                "usually dependent on one another"
+              ],
+              "answer": 1,
+              "explain": "Systems, models, and simulation: therefore closely related"
+            },
+            {
+              "type": "fill",
+              "q": "Understanding these concepts provides a foundation for studying more advanced areas such as computer simulation, ____ analysis, operations research, engineering design, forecasting, and decision- making.",
+              "accept": [
+                "system",
+                "system",
+                "System"
+              ],
+              "explain": "Answer: system. Understanding these concepts provides a foundation for studying more advanced areas such as computer simulation, system analysis, operations research, engineering design, forecasti"
+            },
+            {
+              "type": "tf",
+              "q": "changes in employee numbers, production costs, customer demand, or available resources could affect its performance.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "system, models, and simulation are therefore closely related.",
+              "answer": false,
+              "explain": "Not quite — the material refers to systems, not system."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Systems, models, and simulation",
+                  "therefore closely related"
+                ],
+                [
+                  "Another example",
+                  "a transportation system, which consists of roads, vehicles, drivers, passengers, traffic l"
+                ],
+                [
+                  "Interdependence The components of a system",
+                  "usually dependent on one another"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "systems-models-simulation-u1-l2",
+          "title": "Little's Law & Basic Formulas",
+          "cards": [
+            {
+              "front": "Little's Law",
+              "back": "L = λW (system) and Lq = λWq (queue)."
+            },
+            {
+              "front": "Time in system",
+              "back": "W = Wq + 1/μ. The mean wait in the system is queue wait plus service time."
+            },
+            {
+              "front": "M/M/1 queue",
+              "back": "One server, exponential inter-arrival and service times. ρ = λ/μ."
+            },
+            {
+              "front": "M/M/1: probability of zero customers",
+              "back": "P0 = 1 − ρ."
+            },
+            {
+              "front": "What is For instance, in an organisation, employees?",
+              "back": "assigned different responsibilities according to departments and management structures"
+            },
+            {
+              "front": "For instance, in an organisation, employees",
+              "back": "assigned different responsibilities according to departments and management structures"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is For instance, in an organisation, employees?",
+              "options": [
+                "assigned different responsibilities according to departments and management structures",
+                "arranged to help achieve that purpose",
+                "the resources or information introduced into a system",
+                "Input refers to the resources, materials, energy, or information introduced into a system for processing"
+              ],
+              "answer": 0,
+              "explain": "For instance, in an organisation, employees: assigned different responsibilities according to departments and management structures"
+            },
+            {
+              "type": "fill",
+              "q": "Interaction The components of a ____ communicate, exchange information, or perform activities that influence one another.",
+              "accept": [
+                "system",
+                "system",
+                "System"
+              ],
+              "explain": "Answer: system. Interaction The components of a system communicate, exchange information, or perform activities that influence one another."
+            },
+            {
+              "type": "tf",
+              "q": "For instance, in an organisation, employees are assigned different responsibilities according to departments and management structures.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Interaction The components of a processing communicate, exchange information, or perform activities that influence one another.",
+              "answer": false,
+              "explain": "Not quite — the material refers to system, not processing."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "For instance, in an organisation, employees",
+                  "assigned different responsibilities according to departments and management structures"
+                ],
+                [
+                  "components",
+                  "arranged to help achieve that purpose"
+                ],
+                [
+                  "Inputs",
+                  "the resources or information introduced into a system"
+                ],
+                [
+                  "Input",
+                  "Input refers to the resources, materials, energy, or information introduced into a system "
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "systems-models-simulation-u1-l3",
+          "title": "Single-Server Queues & Worked Examples",
+          "cards": [
+            {
+              "front": "M/M/1: mean queue length",
+              "back": "Lq = ρ² / (1 − ρ)."
+            },
+            {
+              "front": "M/M/1: mean number in system",
+              "back": "L = ρ / (1 − ρ)."
+            },
+            {
+              "front": "M/M/1: mean queue wait",
+              "back": "Wq = λ / [μ(μ − λ)]."
+            },
+            {
+              "front": "M/M/1: mean time in system",
+              "back": "W = 1 / (μ − λ)."
+            },
+            {
+              "front": "What is Output?",
+              "back": "Graduates, academic results, and acquired knowledge"
+            },
+            {
+              "front": "Output",
+              "back": "Graduates, academic results, and acquired knowledge"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Output?",
+              "options": [
+                "Government policies, society, parents, and economic conditions",
+                "Graduates, academic results, and acquired knowledge",
+                "Examination results and student evaluations",
+                "School policies, academic regulations, and supervision"
+              ],
+              "answer": 1,
+              "explain": "Output: Graduates, academic results, and acquired knowledge"
+            },
+            {
+              "type": "fill",
+              "q": "Open ____ An open system interacts with its surrounding environment by exchanging information, energy, materials, or resources.",
+              "accept": [
+                "systems",
+                "systems",
+                "Systems"
+              ],
+              "explain": "Answer: systems. Open Systems An open system interacts with its surrounding environment by exchanging information, energy, materials, or resources."
+            },
+            {
+              "type": "tf",
+              "q": "Output: Graduates, academic results, and acquired knowledge.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Feedback: systems results and student evaluations.",
+              "answer": false,
+              "explain": "Not quite — the material refers to examination, not systems."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Output",
+                  "Graduates, academic results, and acquired knowledge"
+                ],
+                [
+                  "Feedback",
+                  "Examination results and student evaluations"
+                ],
+                [
+                  "Control",
+                  "School policies, academic regulations, and supervision"
+                ],
+                [
+                  "Environment",
+                  "Government policies, society, parents, and economic conditions"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "systems-models-simulation-u1-l4",
+          "title": "Multiple-Server Queues",
+          "cards": [
+            {
+              "front": "M/M/c: utilisation",
+              "back": "ρ = λ / (cμ). The queue is stable when ρ < 1."
+            },
+            {
+              "front": "M/M/c: probability of zero customers",
+              "back": "P0 = [ Σ(cρ)^m/m! for m=0..c−1 + (cρ)^c/(c!(1−ρ)) ]⁻¹."
+            },
+            {
+              "front": "M/M/c: mean queue length",
+              "back": "Lq = P0 (cρ)^c ρ / [c!(1 − ρ)²]."
+            },
+            {
+              "front": "What is Models?",
+              "back": "useful because real-world systems can be too complicated, expensive, or difficult to study directly"
+            },
+            {
+              "front": "Models",
+              "back": "useful because real-world systems can be too complicated, expensive, or difficult to study directly"
+            },
+            {
+              "front": "What is main purpose of modelling?",
+              "back": "to make complex situations easier to understand and analyse"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Models?",
+              "options": [
+                "useful because real-world systems can be too complicated, expensive, or difficult to study directly",
+                "to make complex situations easier to understand and analyse",
+                "3.0 Meaning and Concept of a Model A model is a simplified representation of an actual or proposed system.",
+                "It is developed to explain, describe, analyse, or predict the behaviour of the system being studied."
+              ],
+              "answer": 0,
+              "explain": "Models: useful because real-world systems can be too complicated, expensive, or difficult to study directly"
+            },
+            {
+              "type": "fill",
+              "q": "For example, an architect may develop a miniature physical ____ of a proposed building before construction begins.",
+              "accept": [
+                "model",
+                "model",
+                "Model"
+              ],
+              "explain": "Answer: model. For example, an architect may develop a miniature physical model of a proposed building before construction begins."
+            },
+            {
+              "type": "tf",
+              "q": "3.0 Meaning and Concept of a Model A model is a simplified representation of an actual or proposed system.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "It is developed to explain, describe, analyse, or predict the behaviour of the model being studied.",
+              "answer": false,
+              "explain": "Not quite — the material refers to system, not model."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systems-models-simulation-u2",
+      "title": "Exam Practice",
+      "lessons": [
+        {
+          "id": "systems-models-simulation-u2-l1",
+          "title": "Exam Practice Questions",
+          "cards": [
+            {
+              "front": "In a bank, 20 customers on the average are served by a cashier in an hour. If the service time has exponential distribution, what is the probability that,",
+              "back": "Use λ, μ, ρ = λ/μ and Little's Law. Work the arithmetic, then check the formula lesson."
+            },
+            {
+              "front": "It will take more than 10mins to serve a customer.",
+              "back": "Use λ, μ, ρ = λ/μ and Little's Law. Work the arithmetic, then check the formula lesson."
+            },
+            {
+              "front": "A customer shall be free within four minutes.",
+              "back": "Use λ, μ, ρ = λ/μ and Little's Law. Work the arithmetic, then check the formula lesson."
+            },
+            {
+              "front": "(i) When can we say a waiting line problem arises? (ii) Describe the general solution to the waiting line problem",
+              "back": "Use λ, μ, ρ = λ/μ and Little's Law. Work the arithmetic, then check the formula lesson."
+            },
+            {
+              "front": "Give examples of live queue.",
+              "back": "Use λ, μ, ρ = λ/μ and Little's Law. Work the arithmetic, then check the formula lesson."
+            },
+            {
+              "front": "Differentiate among the following",
+              "back": "Use λ, μ, ρ = λ/μ and Little's Law. Work the arithmetic, then check the formula lesson."
+            },
+            {
+              "front": "(i) Transient queue (ii) Steady queue (iii) Explosive queue",
+              "back": "Use λ, μ, ρ = λ/μ and Little's Law. Work the arithmetic, then check the formula lesson."
+            },
+            {
+              "front": "5. Describe the operating characteristics of a queue",
+              "back": "Use λ, μ, ρ = λ/μ and Little's Law. Work the arithmetic, then check the formula lesson."
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "Customers arrive at 9 per hour and are served at 10 per hour. What is the utilisation factor ρ?",
+              "options": [
+                "0.90",
+                "0.10",
+                "1.11",
+                "9.00"
+              ],
+              "answer": 0,
+              "explain": "ρ = λ/μ = 9/10 = 0.90."
+            },
+            {
+              "type": "mc",
+              "q": "With λ = 9/hour and μ = 10/hour in an M/M/1 queue, what is the probability the system is empty?",
+              "options": [
+                "0.10",
+                "0.90",
+                "0.81",
+                "0.09"
+              ],
+              "answer": 0,
+              "explain": "P0 = 1 − ρ = 1 − 0.90 = 0.10."
+            },
+            {
+              "type": "fill",
+              "q": "With λ = 9/hour and μ = 10/hour, the average number in the system is L = ____ customers.",
+              "accept": [
+                "9",
+                "9.0",
+                "nine"
+              ],
+              "explain": "L = ρ/(1 − ρ) = 0.9/0.1 = 9 customers."
+            },
+            {
+              "type": "mc",
+              "q": "A single-server queue has mean inter-arrival time 10 minutes and mean service time 8 minutes. What is the mean wait in the queue?",
+              "options": [
+                "32 minutes",
+                "8 minutes",
+                "40 minutes",
+                "3.2 minutes"
+              ],
+              "answer": 0,
+              "explain": "λ = 6/hour, μ = 7.5/hour. Wq = λ/[μ(μ−λ)] = 0.533 hour = 32 minutes."
+            },
+            {
+              "type": "mc",
+              "q": "A cashier serves 20 customers per hour with exponentially distributed service time. What is the probability service takes more than 10 minutes?",
+              "options": [
+                "e^(−10/3) ≈ 0.036",
+                "1 − e^(−10/3) ≈ 0.964",
+                "0.50",
+                "0.20"
+              ],
+              "answer": 0,
+              "explain": "Mean service time = 1/20 hour = 3 minutes. P(T > 10) = e^(−10/3)."
+            },
+            {
+              "type": "tf",
+              "q": "Kendall notation A/B/c/K uses c for the number of servers and K for system capacity.",
+              "answer": true,
+              "explain": "A and B describe inter-arrival and service distributions; c is server count; K is capacity."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "built-in"
+}

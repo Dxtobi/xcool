@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "version": "d2c1dd626dfb46c6",
+  "generatedAt": "2026-12-04T14:34:57Z",
+  "bytes": 686242,
+  "courses": [
+    {
+      "id": "security",
+      "title": "Computer & Information Security",
+      "code": "CSC 409",
+      "lessons": 33,
+      "questions": 156
+    },
+    {
+      "id": "artificial-intelligence",
+      "title": "Artificial Intelligence",
+      "code": "AI",
+      "lessons": 23,
+      "questions": 105
+    },
+    {
+      "id": "computer-networks",
+      "title": "Computer Networks",
+      "code": "CSC 407",
+      "lessons": 18,
+      "questions": 84
+    },
+    {
+      "id": "compilers",
+      "title": "Compiler Construction",
+      "code": "CSC 403",
+      "lessons": 17,
+      "questions": 82
+    },
+    {
+      "id": "queueing",
+      "title": "Queueing Theory",
+      "code": "CSC 4xx",
+      "lessons": 5,
+      "questions": 25
+    },
+    {
+      "id": "systems-models-simulation",
+      "title": "Systems, Models, and Simulation",
+      "code": "SMS 401",
+      "lessons": 5,
+      "questions": 25
+    }
+  ],
+  "reader": 102
+}

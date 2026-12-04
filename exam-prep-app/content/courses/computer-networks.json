@@ -1,0 +1,1452 @@
+{
+  "id": "computer-networks",
+  "title": "Computer Networks",
+  "code": "CSC 407",
+  "short": "Networks",
+  "icon": "network",
+  "color": "#0ea5e9",
+  "big": "18 lessons · 84 questions · offline study pack",
+  "units": [
+    {
+      "id": "computer-networks-u1",
+      "title": "Computer Networks — Unit 1",
+      "lessons": [
+        {
+          "id": "computer-networks-u1-l1",
+          "title": "COMPUTER NETWORKS [CSC 407(3 UNITS)] DEPARTMENT OF COMPUTER SCIENCE…",
+          "cards": [
+            {
+              "front": "What is At that time they?",
+              "back": "mainly used to send data through telephone lines and had limited use in business or science"
+            },
+            {
+              "front": "At that time they",
+              "back": "mainly used to send data through telephone lines and had limited use in business or science"
+            },
+            {
+              "front": "What is Today, computer networks?",
+              "back": "an important part of our daily lives and because they facilitate the efficient exchange of data, enabling various applications such as email, file sharing, and internet browsing, they are essential for businesses, too"
+            },
+            {
+              "front": "Today, computer networks",
+              "back": "an important part of our daily lives and because they facilitate the efficient exchange of data, enabling various applications such as email, file sharing, and internet browsing, they are essential for businesses, too"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is At that time they?",
+              "options": [
+                "browsing the internet, sending an email or streaming a video, it all happens because of computer networks",
+                "The physical network can be divided into smaller virtual networks",
+                "mainly used to send data through telephone lines and had limited use in business or science",
+                "an important part of our daily lives and because they facilitate the efficient exchange of data, enabling various applications such as email, file sha"
+              ],
+              "answer": 2,
+              "explain": "At that time they: mainly used to send data through telephone lines and had limited use in business or science"
+            },
+            {
+              "type": "fill",
+              "q": "Automation and monitoring tools help manage and adjust the ____ as needed, allowing it to grow or shrink based on demand.",
+              "accept": [
+                "network",
+                "network",
+                "Network"
+              ],
+              "explain": "Answer: network. Automation and monitoring tools help manage and adjust the network as needed, allowing it to grow or shrink based on demand."
+            },
+            {
+              "type": "tf",
+              "q": "At that time they are mainly used to send data through telephone lines and had limited use in business or science.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "They allow network like computers, smartphones and tablets to connect and communicate with each other.",
+              "answer": false,
+              "explain": "Not quite — the material refers to devices, not network."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "At that time they",
+                  "mainly used to send data through telephone lines and had limited use in business or scienc"
+                ],
+                [
+                  "Today, computer networks",
+                  "an important part of our daily lives and because they facilitate the efficient exchange of"
+                ],
+                [
+                  "Whether you",
+                  "browsing the internet, sending an email or streaming a video, it all happens because of co"
+                ],
+                [
+                  "i) Work Virtually",
+                  "The physical network can be divided into smaller virtual networks"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "computer-networks-u1-l2",
+          "title": "Computer Networks — Unit 1 — Part 2",
+          "cards": [
+            {
+              "front": "What is Security?",
+              "back": "Network security issues include protecting data from unauthorized access, protecting data from damage and development, and implementing policies and procedures for recovery from breaches and data losses"
+            },
+            {
+              "front": "Security",
+              "back": "Network security issues include protecting data from unauthorized access, protecting data from damage and development, and implementing policies and procedures for recovery from breaches and data losses"
+            },
+            {
+              "front": "What is Examples of devices for terminal?",
+              "back": "laptop, mobile device, printer, earbuds and server, while modem, router, switch, access point(AP), Hub, and other devices are for data communication"
+            },
+            {
+              "front": "Examples of devices for terminal",
+              "back": "laptop, mobile device, printer, earbuds and server, while modem, router, switch, access point(AP), Hub, and other devices are for data communication"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Security?",
+              "options": [
+                "The wires or cables or free space of wireless networks",
+                "The set of rules and standards that govern how data is transmitted over a network",
+                "Network security issues include protecting data from unauthorized access, protecting data from damage and development, and implementing policies and p",
+                "laptop, mobile device, printer, earbuds and server, while modem, router, switch, access point(AP), Hub, and other devices are for data communication"
+              ],
+              "answer": 2,
+              "explain": "Security: Network security issues include protecting data from unauthorized access, protecting data from damage and development, and implementing policies and procedures for recovery from breaches and data losses"
+            },
+            {
+              "type": "fill",
+              "q": "Security: ____ security issues include protecting data from unauthorized access, protecting data from damage and development, and implementing policies and procedures for recovery from breaches and data losses.",
+              "accept": [
+                "network",
+                "network",
+                "Network"
+              ],
+              "explain": "Answer: network. Security: Network security issues include protecting data from unauthorized access, protecting data from damage and development, and implementing policies and procedures for recove"
+            },
+            {
+              "type": "tf",
+              "q": "Fundamentals of Computer Network A1 Main components of a computer network: (i) Node: Any device connected to a network, which can share or receive data.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Node can be illustrated as equipment for network terminal or communication.",
+              "answer": false,
+              "explain": "Not quite — the material refers to data, not network."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Security",
+                  "Network security issues include protecting data from unauthorized access, protecting data "
+                ],
+                [
+                  "Examples of devices for terminal",
+                  "laptop, mobile device, printer, earbuds and server, while modem, router, switch, access po"
+                ],
+                [
+                  "ii) Transmission Media/ Links",
+                  "The wires or cables or free space of wireless networks"
+                ],
+                [
+                  "iii) Protocol",
+                  "The set of rules and standards that govern how data is transmitted over a network"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "computer-networks-u1-l3",
+          "title": "Computer Networks — Unit 1 — Part 3",
+          "cards": [
+            {
+              "front": "What is iii) Digital Subscriber Line (DSL)?",
+              "back": "A family of technologies that provide internet access over telephone lines"
+            },
+            {
+              "front": "iii) Digital Subscriber Line (DSL)",
+              "back": "A family of technologies that provide internet access over telephone lines"
+            },
+            {
+              "front": "What is a) LAN Ethernet Standards (IEEE 802.3)?",
+              "back": "Speed Variant: The LAN Ethernet standards are arranged based on their data rate, from lowest to highest, showcasing the progression of Ethernet technology from 10Mbps to 100Gbps: (i) 10BASE-5: The original Ethernet stand"
+            },
+            {
+              "front": "a) LAN Ethernet Standards (IEEE 802.3)",
+              "back": "Speed Variant: The LAN Ethernet standards are arranged based on their data rate, from lowest to highest, showcasing the progression of Ethernet technology from 10Mbps to 100Gbps: (i) 10BASE-5: The original Ethernet stand"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is iii) Digital Subscriber Line (DSL)?",
+              "options": [
+                "A thinner coaxial variant",
+                "10 Mbps over twisted pair",
+                "A family of technologies that provide internet access over telephone lines",
+                "Speed Variant: The LAN Ethernet standards are arranged based on their data rate, from lowest to highest, showcasing the progression of Ethernet techno"
+              ],
+              "answer": 2,
+              "explain": "iii) Digital Subscriber Line (DSL): A family of technologies that provide internet access over telephone lines"
+            },
+            {
+              "type": "fill",
+              "q": "(ii) 100BASE-TX: 100 Mbps (Fast ____) over twisted pair.",
+              "accept": [
+                "ethernet",
+                "ethernet",
+                "Ethernet"
+              ],
+              "explain": "Answer: ethernet. (ii) 100BASE-TX: 100 Mbps (Fast Ethernet) over twisted pair."
+            },
+            {
+              "type": "tf",
+              "q": "(iii) Digital Subscriber Line (DSL): A family of technologies that provide internet access over telephone lines.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "iii) Digital Subscriber Line (DSL)",
+                  "A family of technologies that provide internet access over telephone lines"
+                ],
+                [
+                  "a) LAN Ethernet Standards (IEEE 802.3)",
+                  "Speed Variant: The LAN Ethernet standards are arranged based on their data rate, from lowe"
+                ],
+                [
+                  "ii) 10BASE-2",
+                  "A thinner coaxial variant"
+                ],
+                [
+                  "iii) 10BASE-T",
+                  "10 Mbps over twisted pair"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-networks-u2",
+      "title": "Computer Networks — Unit 2",
+      "lessons": [
+        {
+          "id": "computer-networks-u2-l1",
+          "title": "Advantages Disadvantages 1",
+          "cards": [
+            {
+              "front": "What is Collision-Free?",
+              "back": "The token passing mechanism eliminates data collisions, making it efficient for environments with heavy traffic"
+            },
+            {
+              "front": "Collision-Free",
+              "back": "The token passing mechanism eliminates data collisions, making it efficient for environments with heavy traffic"
+            },
+            {
+              "front": "What is Single Point of Failure?",
+              "back": "If one device or connection fails, it can disrupt the entire network"
+            },
+            {
+              "front": "Single Point of Failure",
+              "back": "If one device or connection fails, it can disrupt the entire network"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Collision-Free?",
+              "options": [
+                "Each device knows when it can send data, providing predictable network performance",
+                "Typically more expensive to implement compared to Ethernet due to specialized equipment",
+                "The token passing mechanism eliminates data collisions, making it efficient for environments with heavy traffic",
+                "If one device or connection fails, it can disrupt the entire network"
+              ],
+              "answer": 2,
+              "explain": "Collision-Free: The token passing mechanism eliminates data collisions, making it efficient for environments with heavy traffic"
+            },
+            {
+              "type": "fill",
+              "q": "Global System for Mobile Communications(GSM): Is a standard for 2G mobile communications developed by European Telecommunications ____ Institute (ETSI).",
+              "accept": [
+                "standards",
+                "standards",
+                "Standards"
+              ],
+              "explain": "Answer: standards. Global System for Mobile Communications(GSM): Is a standard for 2G mobile communications developed by European Telecommunications Standards Institute (ETSI)."
+            },
+            {
+              "type": "tf",
+              "q": "Collision-Free: The token passing mechanism eliminates data collisions, making it efficient for environments with heavy traffic.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Collision-Free",
+                  "The token passing mechanism eliminates data collisions, making it efficient for environmen"
+                ],
+                [
+                  "Single Point of Failure",
+                  "If one device or connection fails, it can disrupt the entire network"
+                ],
+                [
+                  "Deterministic",
+                  "Each device knows when it can send data, providing predictable network performance"
+                ],
+                [
+                  "Cost",
+                  "Typically more expensive to implement compared to Ethernet due to specialized equipment"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "computer-networks-u2-l2",
+          "title": "Computer Networks — Unit 2 — Part 2",
+          "cards": [
+            {
+              "front": "What is A4.5) Datacentre and High-Performance Networking?",
+              "back": "Datacentres rely on various high-performance networking standards to ensure efficient, reliable, and scalable operations"
+            },
+            {
+              "front": "A4.5) Datacentre and High-Performance Networking",
+              "back": "Datacentres rely on various high-performance networking standards to ensure efficient, reliable, and scalable operations"
+            },
+            {
+              "front": "What is i) InfiniBand: InfiniBand?",
+              "back": "a high-speed communication standard used primarily in datacenters and high- performance computing (HPC) environments"
+            },
+            {
+              "front": "i) InfiniBand: InfiniBand",
+              "back": "a high-speed communication standard used primarily in datacenters and high- performance computing (HPC) environments"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is A4.5) Datacentre and High-Performance Networking?",
+              "options": [
+                "(a) 10 Gigabit Ethernet (10GbE): Provides 10 Gbps data transfer rates, commonly used in datacenters",
+                "Datacentres rely on various high-performance networking standards to ensure efficient, reliable, and scalable operations",
+                "a high-speed communication standard used primarily in datacenters and high- performance computing (HPC) environments",
+                "a high-speed network technology primarily used for Storage Area Networks (SANs)"
+              ],
+              "answer": 1,
+              "explain": "A4.5) Datacentre and High-Performance Networking: Datacentres rely on various high-performance networking standards to ensure efficient, reliable, and scalable operations"
+            },
+            {
+              "type": "fill",
+              "q": "Integrated Services Digital ____ (ISDN) Early digital communication standard.",
+              "accept": [
+                "network",
+                "network",
+                "Network"
+              ],
+              "explain": "Answer: network. Integrated Services Digital Network (ISDN) Early digital communication standard."
+            },
+            {
+              "type": "tf",
+              "q": "Table 4: Telecommunications governing standards S/N Technology Description Governing Standard Relevant Release/Standard 1.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Integrated Services Digital data (ISDN) Early digital communication standard.",
+              "answer": false,
+              "explain": "Not quite — the material refers to network, not data."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "A4.5) Datacentre and High-Performance Networking",
+                  "Datacentres rely on various high-performance networking standards to ensure efficient, rel"
+                ],
+                [
+                  "i) InfiniBand: InfiniBand",
+                  "a high-speed communication standard used primarily in datacenters and high- performance co"
+                ],
+                [
+                  "ii) Fibre Channel: Fibre Channel",
+                  "a high-speed network technology primarily used for Storage Area Networks (SANs)"
+                ],
+                [
+                  "iii) Ethernet Standards",
+                  "(a) 10 Gigabit Ethernet (10GbE): Provides 10 Gbps data transfer rates, commonly used in da"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "computer-networks-u2-l3",
+          "title": "Computer Networks — Unit 2 — Part 3",
+          "cards": [
+            {
+              "front": "What is d) Network Infrastructure?",
+              "back": "(i) SDN: A network architecture that separates control and forwarding functions"
+            },
+            {
+              "front": "d) Network Infrastructure",
+              "back": "(i) SDN: A network architecture that separates control and forwarding functions"
+            },
+            {
+              "front": "What is ii) NVF?",
+              "back": "Virtualizing network functions to improve flexibility and scalability"
+            },
+            {
+              "front": "ii) NVF",
+              "back": "Virtualizing network functions to improve flexibility and scalability"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is d) Network Infrastructure?",
+              "options": [
+                "(i) SDN: A network architecture that separates control and forwarding functions",
+                "Virtualizing network functions to improve flexibility and scalability",
+                "Networking technologies and services provided in cloud computing environment",
+                "Revolutionizing communication with unprecedented speed and connectivity"
+              ],
+              "answer": 0,
+              "explain": "d) Network Infrastructure: (i) SDN: A network architecture that separates control and forwarding functions"
+            },
+            {
+              "type": "fill",
+              "q": "(ii) NVF: Virtualizing ____ functions to improve flexibility and scalability.",
+              "accept": [
+                "network",
+                "network",
+                "Network"
+              ],
+              "explain": "Answer: network. (ii) NVF: Virtualizing network functions to improve flexibility and scalability."
+            },
+            {
+              "type": "tf",
+              "q": "(d) Network Infrastructure: (i) SDN: A network architecture that separates control and forwarding functions.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "It allows for flexible and dynamic data management by decoupling the network control plane from the data plane.",
+              "answer": false,
+              "explain": "Not quite — the material refers to network, not data."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "d) Network Infrastructure",
+                  "(i) SDN: A network architecture that separates control and forwarding functions"
+                ],
+                [
+                  "ii) NVF",
+                  "Virtualizing network functions to improve flexibility and scalability"
+                ],
+                [
+                  "iii) Cloud Network",
+                  "Networking technologies and services provided in cloud computing environment"
+                ],
+                [
+                  "iv) 5G Technology",
+                  "Revolutionizing communication with unprecedented speed and connectivity"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-networks-u3",
+      "title": "Computer Networks — Unit 3",
+      "lessons": [
+        {
+          "id": "computer-networks-u3-l1",
+          "title": "Computer Networks — Part 7",
+          "cards": [
+            {
+              "front": "What is Fault Tolerance: Fault tolerance?",
+              "back": "a valuable feature of computer networks"
+            },
+            {
+              "front": "Fault Tolerance: Fault tolerance",
+              "back": "a valuable feature of computer networks"
+            },
+            {
+              "front": "What is For example, if two devices?",
+              "back": "connected by both wired and wireless means, and the wireless connection fails, the data can still be sent through the wired connection"
+            },
+            {
+              "front": "For example, if two devices",
+              "back": "connected by both wired and wireless means, and the wireless connection fails, the data can still be sent through the wired connection"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Fault Tolerance: Fault tolerance?",
+              "options": [
+                "It means people can choose what data gets sent first and how it's sent, making sure it goes fast",
+                "Another important characteristics of computer network is that it lets lots of devices use the same software",
+                "a valuable feature of computer networks",
+                "connected by both wired and wireless means, and the wireless connection fails, the data can still be sent through the wired connection"
+              ],
+              "answer": 2,
+              "explain": "Fault Tolerance: Fault tolerance: a valuable feature of computer networks"
+            },
+            {
+              "type": "fill",
+              "q": "This ensures that communication continues smoothly even if part of the ____ is down or damaged.",
+              "accept": [
+                "network",
+                "network",
+                "Network"
+              ],
+              "explain": "Answer: network. This ensures that communication continues smoothly even if part of the network is down or damaged."
+            },
+            {
+              "type": "tf",
+              "q": "Fault Tolerance: Fault tolerance is a valuable feature of computer networks.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "For example, if two network are connected by both wired and wireless means, and the wireless connection fails, the data can still be sent through the wired connection.",
+              "answer": false,
+              "explain": "Not quite — the material refers to devices, not network."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Fault Tolerance: Fault tolerance",
+                  "a valuable feature of computer networks"
+                ],
+                [
+                  "For example, if two devices",
+                  "connected by both wired and wireless means, and the wireless connection fails, the data ca"
+                ],
+                [
+                  "Quality of Service (QoS)",
+                  "It means people can choose what data gets sent first and how it's sent, making sure it goe"
+                ],
+                [
+                  "Compatible With Hardware and Software Components",
+                  "Another important characteristics of computer network is that it lets lots of devices use "
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "computer-networks-u3-l2",
+          "title": "Computer Networks — Unit 3 — Part 2",
+          "cards": [
+            {
+              "front": "What is Advantages of CAN?",
+              "back": "(i) Speed: Communication within a CAN takes place over Local Area Network (LAN) so data transfer rate between systems is little bit fast than Internet"
+            },
+            {
+              "front": "Advantages of CAN",
+              "back": "(i) Speed: Communication within a CAN takes place over Local Area Network (LAN) so data transfer rate between systems is little bit fast than Internet"
+            },
+            {
+              "front": "What is ii) Security?",
+              "back": "Network administrators of campus take care of network by continuous monitoring, tracking and limiting access"
+            },
+            {
+              "front": "ii) Security",
+              "back": "Network administrators of campus take care of network by continuous monitoring, tracking and limiting access"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Advantages of CAN?",
+              "options": [
+                "placed between network and internet",
+                "With a little effort and maintenance, network works well by providing fast data transfer rate with multi-departmental network (d) MAN: A Metropolitan ",
+                "(i) Speed: Communication within a CAN takes place over Local Area Network (LAN) so data transfer rate between systems is little bit fast than Internet",
+                "Network administrators of campus take care of network by continuous monitoring, tracking and limiting access"
+              ],
+              "answer": 2,
+              "explain": "Advantages of CAN: (i) Speed: Communication within a CAN takes place over Local Area Network (LAN) so data transfer rate between systems is little bit fast than Internet"
+            },
+            {
+              "type": "fill",
+              "q": "Advantages of CAN: (i) Speed: Communication within a CAN takes place over Local Area ____ (LAN) so data transfer rate between systems is little bit fast than Internet.",
+              "accept": [
+                "network",
+                "network",
+                "Network"
+              ],
+              "explain": "Answer: network. Advantages of CAN: (i) Speed: Communication within a CAN takes place over Local Area Network (LAN) so data transfer rate between systems is little bit fast than Internet."
+            },
+            {
+              "type": "tf",
+              "q": "Advantages of CAN: (i) Speed: Communication within a CAN takes place over Local Area Network (LAN) so data transfer rate between systems is little bit fast than Internet.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "(ii) Security: area administrators of campus take care of network by continuous monitoring, tracking and limiting access.",
+              "answer": false,
+              "explain": "Not quite — the material refers to network, not area."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Advantages of CAN",
+                  "(i) Speed: Communication within a CAN takes place over Local Area Network (LAN) so data tr"
+                ],
+                [
+                  "ii) Security",
+                  "Network administrators of campus take care of network by continuous monitoring, tracking a"
+                ],
+                [
+                  "To protect network from unauthorized access firewall",
+                  "placed between network and internet"
+                ],
+                [
+                  "iii) Cost effective",
+                  "With a little effort and maintenance, network works well by providing fast data transfer r"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "computer-networks-u3-l3",
+          "title": "Computer Networks — Unit 3 — Part 3",
+          "cards": [
+            {
+              "front": "What is A9 Internetwork/Internet: An internet network?",
+              "back": "two or more computer network LANs, WANs, or computer network segments that are connected by devices and configured with a local addressing system"
+            },
+            {
+              "front": "A9 Internetwork/Internet: An internet network",
+              "back": "two or more computer network LANs, WANs, or computer network segments that are connected by devices and configured with a local addressing system"
+            },
+            {
+              "front": "What is method?",
+              "back": "internetworking"
+            },
+            {
+              "front": "method",
+              "back": "internetworking"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is A9 Internetwork/Internet: An internet network?",
+              "options": [
+                "Extranets extend the intranet to authorized external users, such as business partners or clients",
+                "two or more computer network LANs, WANs, or computer network segments that are connected by devices and configured with a local addressing system",
+                "internetworking",
+                "not accessible to the public and use private IP addresses"
+              ],
+              "answer": 1,
+              "explain": "A9 Internetwork/Internet: An internet network: two or more computer network LANs, WANs, or computer network segments that are connected by devices and configured with a local addressing system"
+            },
+            {
+              "type": "fill",
+              "q": "Transmission ____ means transferring data between two devices.",
+              "accept": [
+                "mode",
+                "mode",
+                "Mode"
+              ],
+              "explain": "Answer: mode. Transmission mode means transferring data between two devices."
+            },
+            {
+              "type": "tf",
+              "q": "There are two types of Internetwork: (i) Intranet: An internal network within an organization that enables employees to share data, collaborate, and access resources.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "A9 Internetwork/Internet: An internet network",
+                  "two or more computer network LANs, WANs, or computer network segments that are connected b"
+                ],
+                [
+                  "method",
+                  "internetworking"
+                ],
+                [
+                  "Intranets",
+                  "not accessible to the public and use private IP addresses"
+                ],
+                [
+                  "ii) Extranet",
+                  "Extranets extend the intranet to authorized external users, such as business partners or c"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-networks-u4",
+      "title": "Immunity to electromagnetic interference",
+      "lessons": [
+        {
+          "id": "computer-networks-u4-l1",
+          "title": "Advantages/Disadvantages of Full-Duplex Mode S/N Advantages…",
+          "cards": [
+            {
+              "front": "What is Full-duplex mode?",
+              "back": "the most expensive mode, as it requires two communication channels"
+            },
+            {
+              "front": "Full-duplex mode",
+              "back": "the most expensive mode, as it requires two communication channels"
+            },
+            {
+              "front": "What is Their respective features?",
+              "back": "depicted in Table 13"
+            },
+            {
+              "front": "Their respective features",
+              "back": "depicted in Table 13"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Full-duplex mode?",
+              "options": [
+                "It consists of 2 separately insulated conductor wires twisted about each other, used for Ethernet connections",
+                "the most expensive mode, as it requires two communication channels",
+                "depicted in Table 13",
+                "broadcasted through air 2"
+              ],
+              "answer": 1,
+              "explain": "Full-duplex mode: the most expensive mode, as it requires two communication channels"
+            },
+            {
+              "type": "fill",
+              "q": "(a) Twisted Pair ____: It consists of 2 separately insulated conductor wires twisted about each other, used for Ethernet connections.",
+              "accept": [
+                "cable",
+                "cable",
+                "Cable"
+              ],
+              "explain": "Answer: cable. (a) Twisted Pair Cable: It consists of 2 separately insulated conductor wires twisted about each other, used for Ethernet connections."
+            },
+            {
+              "type": "tf",
+              "q": "Table 12: Advantages/Disadvantages of Full-Duplex Mode S/N Advantages Disadvantages 1.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "cable-duplex mode allows for simultaneous bidirectional communication, which is ideal for real-time applications such as video conferencing or online gaming.",
+              "answer": false,
+              "explain": "Not quite — the material refers to full, not cable."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Full-duplex mode",
+                  "the most expensive mode, as it requires two communication channels"
+                ],
+                [
+                  "Their respective features",
+                  "depicted in Table 13"
+                ],
+                [
+                  "High Speed The signal",
+                  "broadcasted through air 2"
+                ],
+                [
+                  "a) Twisted Pair Cable",
+                  "It consists of 2 separately insulated conductor wires twisted about each other, used for E"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "computer-networks-u4-l2",
+          "title": "Immunity to electromagnetic interference — Part 2",
+          "cards": [
+            {
+              "front": "What is To compensate for this loss, amplifiers?",
+              "back": "used to amplify the signal"
+            },
+            {
+              "front": "To compensate for this loss, amplifiers",
+              "back": "used to amplify the signal"
+            },
+            {
+              "front": "What is Attenuation?",
+              "back": "measured in Decibels(dB)"
+            },
+            {
+              "front": "Attenuation",
+              "back": "measured in Decibels(dB)"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is To compensate for this loss, amplifiers?",
+              "options": [
+                "measured in Decibels(dB)",
+                "expressed as: 10log10(P2/P1) Variables P1 and P2 are the powers of a signal at points 1 and 2, respectively",
+                "an unwanted signal that impairs the signal strength",
+                "used to amplify the signal"
+              ],
+              "answer": 3,
+              "explain": "To compensate for this loss, amplifiers: used to amplify the signal"
+            },
+            {
+              "type": "fill",
+              "q": "Some of the electrical energy in the ____ is converted to heat.",
+              "accept": [
+                "signal",
+                "signal",
+                "Signal"
+              ],
+              "explain": "Answer: signal. Some of the electrical energy in the signal is converted to heat."
+            },
+            {
+              "type": "tf",
+              "q": "Immunity to electromagnetic interference after a while.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Some of the electrical energy in the radio is converted to heat.",
+              "answer": false,
+              "explain": "Not quite — the material refers to signal, not radio."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "To compensate for this loss, amplifiers",
+                  "used to amplify the signal"
+                ],
+                [
+                  "Attenuation",
+                  "measured in Decibels(dB)"
+                ],
+                [
+                  "Mathematically, Attenuation, A",
+                  "expressed as: 10log10(P2/P1) Variables P1 and P2 are the powers of a signal at points 1 an"
+                ],
+                [
+                  "iii) Noise",
+                  "an unwanted signal that impairs the signal strength"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "computer-networks-u4-l3",
+          "title": "Immunity to electromagnetic interference — Part 3",
+          "cards": [
+            {
+              "front": "What is c) Infrared waves: They?",
+              "back": "type of electromagnetic radiation with wavelengths (l) longer than the visible light but shorter than microwaves"
+            },
+            {
+              "front": "c) Infrared waves: They",
+              "back": "type of electromagnetic radiation with wavelengths (l) longer than the visible light but shorter than microwaves"
+            },
+            {
+              "front": "What is Like Radio waves and Microwaves, they?",
+              "back": "invisible to the eyes"
+            },
+            {
+              "front": "Like Radio waves and Microwaves, they",
+              "back": "invisible to the eyes"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is c) Infrared waves: They?",
+              "options": [
+                "invisible to the eyes",
+                "widely used as a reference to understand how network systems function",
+                "(1) Application Layer (2) Presentation Layer (3) Session Layer (4) Transport Layer (5) Network Layer (6) Data Link Layer (a) Layer 1 (Physical Layer):",
+                "type of electromagnetic radiation with wavelengths (l) longer than the visible light but shorter than microwaves"
+              ],
+              "answer": 3,
+              "explain": "c) Infrared waves: They: type of electromagnetic radiation with wavelengths (l) longer than the visible light but shorter than microwaves"
+            },
+            {
+              "type": "fill",
+              "q": "The physical ____ contains information in the form of bits.",
+              "accept": [
+                "layer",
+                "layer",
+                "Layer"
+              ],
+              "explain": "Answer: layer. The physical layer contains information in the form of bits."
+            },
+            {
+              "type": "tf",
+              "q": "(c) Infrared waves: They are type of electromagnetic radiation with wavelengths (l) longer than the visible light but shorter than microwaves.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "c) Infrared waves: They",
+                  "type of electromagnetic radiation with wavelengths (l) longer than the visible light but s"
+                ],
+                [
+                  "Like Radio waves and Microwaves, they",
+                  "invisible to the eyes"
+                ],
+                [
+                  "OSI Model",
+                  "widely used as a reference to understand how network systems function"
+                ],
+                [
+                  "Hierarchically, the layers are",
+                  "(1) Application Layer (2) Presentation Layer (3) Session Layer (4) Transport Layer (5) Net"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-networks-u5",
+      "title": "Computer Networks — Unit 5",
+      "lessons": [
+        {
+          "id": "computer-networks-u5-l1",
+          "title": "g) Layer 7 (Application Layer): At the very top of the OSI Reference…",
+          "cards": [
+            {
+              "front": "What is g) Layer 7 (Application Layer)?",
+              "back": "At the very top of the OSI Reference Model stack of layers, is the Application layer which is implemented by the network applications"
+            },
+            {
+              "front": "g) Layer 7 (Application Layer)",
+              "back": "At the very top of the OSI Reference Model stack of layers, is the Application layer which is implemented by the network applications"
+            },
+            {
+              "front": "What is Protocols used in the Application layer?",
+              "back": "SMTP, FTP, DNS, etc"
+            },
+            {
+              "front": "Protocols used in the Application layer",
+              "back": "SMTP, FTP, DNS, etc"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is g) Layer 7 (Application Layer)?",
+              "options": [
+                "SMTP, FTP, DNS, etc",
+                "When we transfer information from one device to another, it travels through 7 layers of OSI model",
+                "formatted and encrypted",
+                "At the very top of the OSI Reference Model stack of layers, is the Application layer which is implemented by the network applications"
+              ],
+              "answer": 3,
+              "explain": "g) Layer 7 (Application Layer): At the very top of the OSI Reference Model stack of layers, is the Application layer which is implemented by the network applications"
+            },
+            {
+              "type": "fill",
+              "q": "This ____ also serves as a window for the application services to access the network and for displaying the received information to the user.",
+              "accept": [
+                "layer",
+                "layer",
+                "Layer"
+              ],
+              "explain": "Answer: layer. This layer also serves as a window for the application services to access the network and for displaying the received information to the user."
+            },
+            {
+              "type": "tf",
+              "q": "(g) Layer 7 (Application Layer): At the very top of the OSI Reference Model stack of layers, is the Application layer which is implemented by the network applications.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "These applications produce the layer to be transferred over the network.",
+              "answer": false,
+              "explain": "Not quite — the material refers to data, not layer."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "g) Layer 7 (Application Layer)",
+                  "At the very top of the OSI Reference Model stack of layers, is the Application layer which"
+                ],
+                [
+                  "Protocols used in the Application layer",
+                  "SMTP, FTP, DNS, etc"
+                ],
+                [
+                  "Data Flows in the OSI Model",
+                  "When we transfer information from one device to another, it travels through 7 layers of OS"
+                ],
+                [
+                  "Step 2: Presentation Layer: Data",
+                  "formatted and encrypted"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "computer-networks-u5-l2",
+          "title": "Computer Networks — Unit 5 — Part 2",
+          "cards": [
+            {
+              "front": "What is Network Services?",
+              "back": "In the context of computer networks, network services refer to a range of functionalities provided by networked systems to enable communication, collaboration, data transfer, and resource sharing among users and devices,"
+            },
+            {
+              "front": "Network Services",
+              "back": "In the context of computer networks, network services refer to a range of functionalities provided by networked systems to enable communication, collaboration, data transfer, and resource sharing among users and devices,"
+            },
+            {
+              "front": "What is Importance of Network Services and Protocols are?",
+              "back": "(i) Interoperability: Protocols ensure that devices from different manufacturers can communicate effectively"
+            },
+            {
+              "front": "Importance of Network Services and Protocols are",
+              "back": "(i) Interoperability: Protocols ensure that devices from different manufacturers can communicate effectively"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Network Services?",
+              "options": [
+                "Proper protocols allow networks to grow as more devices and services are added",
+                "In the context of computer networks, network services refer to a range of functionalities provided by networked systems to enable communication, colla",
+                "(i) Interoperability: Protocols ensure that devices from different manufacturers can communicate effectively",
+                "Network services streamline processes, enabling faster and more reliable access to resources"
+              ],
+              "answer": 1,
+              "explain": "Network Services: In the context of computer networks, network services refer to a range of functionalities provided by networked systems to enable communication, collaboration, data transfer, and resource sharing among users and devices,"
+            },
+            {
+              "type": "fill",
+              "q": "Network services provide essential functionalities that facilitate communication and resource sharing, while ____ establish the rules that govern how this communication occurs.",
+              "accept": [
+                "protocols",
+                "protocols",
+                "Protocols"
+              ],
+              "explain": "Answer: protocols. Network services provide essential functionalities that facilitate communication and resource sharing, while protocols establish the rules that govern how this communication occurs"
+            },
+            {
+              "type": "tf",
+              "q": "This process involves encapsulation and decapsulation at each layer to ensure proper data transmission and reception.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "1.2 Network Services and network Network services and protocols are foundational components of modern networking.",
+              "answer": false,
+              "explain": "Not quite — the material refers to protocols, not network."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Network Services",
+                  "In the context of computer networks, network services refer to a range of functionalities "
+                ],
+                [
+                  "Importance of Network Services and Protocols are",
+                  "(i) Interoperability: Protocols ensure that devices from different manufacturers can commu"
+                ],
+                [
+                  "ii) Efficiency",
+                  "Network services streamline processes, enabling faster and more reliable access to resourc"
+                ],
+                [
+                  "iii) Scalability",
+                  "Proper protocols allow networks to grow as more devices and services are added"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "computer-networks-u5-l3",
+          "title": "Computer Networks — Unit 5 — Part 3",
+          "cards": [
+            {
+              "front": "What is On the other hand, Routing Algorithms?",
+              "back": "the mathematical methods or procedures used to determine the best path for data packets through a network"
+            },
+            {
+              "front": "On the other hand, Routing Algorithms",
+              "back": "the mathematical methods or procedures used to determine the best path for data packets through a network"
+            },
+            {
+              "front": "What is Routing algorithms?",
+              "back": "the underlying methods used to calculate the best paths based on network metrics.They are often implemented within routing protocols"
+            },
+            {
+              "front": "Routing algorithms",
+              "back": "the underlying methods used to calculate the best paths based on network metrics.They are often implemented within routing protocols"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is On the other hand, Routing Algorithms?",
+              "options": [
+                "(a) Distance-Vector Algorithms: Routers share their routing table with neighbours and update their information based on the distance to other nodes",
+                "Bellman- Ford algorithm",
+                "the mathematical methods or procedures used to determine the best path for data packets through a network",
+                "the underlying methods used to calculate the best paths based on network metrics.They are often implemented within routing protocols"
+              ],
+              "answer": 2,
+              "explain": "On the other hand, Routing Algorithms: the mathematical methods or procedures used to determine the best path for data packets through a network"
+            },
+            {
+              "type": "fill",
+              "q": "On the other hand, ____ Algorithms are the mathematical methods or procedures used to determine the best path for data packets through a network.",
+              "accept": [
+                "routing",
+                "routing",
+                "Routing"
+              ],
+              "explain": "Answer: routing. On the other hand, Routing Algorithms are the mathematical methods or procedures used to determine the best path for data packets through a network."
+            },
+            {
+              "type": "tf",
+              "q": "On the other hand, Routing Algorithms are the mathematical methods or procedures used to determine the best path for data packets through a network.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "characteristics algorithms are the underlying methods used to calculate the best paths based on network metrics.They are often implemented within routing protocols.",
+              "answer": false,
+              "explain": "Not quite — the material refers to routing, not characteristics."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "On the other hand, Routing Algorithms",
+                  "the mathematical methods or procedures used to determine the best path for data packets th"
+                ],
+                [
+                  "Routing algorithms",
+                  "the underlying methods used to calculate the best paths based on network metrics.They are "
+                ],
+                [
+                  "Key types of routing algorithms include",
+                  "(a) Distance-Vector Algorithms: Routers share their routing table with neighbours and upda"
+                ],
+                [
+                  "Routing Algorithm used",
+                  "Bellman- Ford algorithm"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-networks-u6",
+      "title": "(i) Plaintext: ATTACK. Ciphertext: DWWDFN (ii) Plaintext: HELLO.…",
+      "lessons": [
+        {
+          "id": "computer-networks-u6-l1",
+          "title": "Network Security Problems (Threats): Are the threats, vulnerabilities,…",
+          "cards": [
+            {
+              "front": "What is Network Security Problems (Threats)?",
+              "back": "the threats, vulnerabilities, and risks that can compromise the goal (integrity, confidentiality, and availability) of a network and its data"
+            },
+            {
+              "front": "Network Security Problems (Threats)",
+              "back": "the threats, vulnerabilities, and risks that can compromise the goal (integrity, confidentiality, and availability) of a network and its data"
+            },
+            {
+              "front": "What is Common network security problems?",
+              "back": "discussed below: (i) Data Breaches: Unauthorized access to confidential data, leading to exposure (disclosure) or theft of sensitive data"
+            },
+            {
+              "front": "Common network security problems",
+              "back": "discussed below: (i) Data Breaches: Unauthorized access to confidential data, leading to exposure (disclosure) or theft of sensitive data"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Network Security Problems (Threats)?",
+              "options": [
+                "Vulnerabilities in Internet of Things devices that can be exploited to gain access to the network",
+                "Security risks originating from within the organization, often involving employees or contractors misusing their access",
+                "the threats, vulnerabilities, and risks that can compromise the goal (integrity, confidentiality, and availability) of a network and its data",
+                "discussed below: (i) Data Breaches: Unauthorized access to confidential data, leading to exposure (disclosure) or theft of sensitive data"
+              ],
+              "answer": 2,
+              "explain": "Network Security Problems (Threats): the threats, vulnerabilities, and risks that can compromise the goal (integrity, confidentiality, and availability) of a network and its data"
+            },
+            {
+              "type": "fill",
+              "q": "Network Security Problems (Threats): Are the threats, vulnerabilities, and risks that can compromise the goal (integrity, confidentiality, and availability) of a network and its ____.",
+              "accept": [
+                "data",
+                "data",
+                "Data"
+              ],
+              "explain": "Answer: data. Network Security Problems (Threats): Are the threats, vulnerabilities, and risks that can compromise the goal (integrity, confidentiality, and availability) of a network and its da"
+            },
+            {
+              "type": "tf",
+              "q": "Common network security problems are discussed below: (i) network Breaches: Unauthorized access to confidential data, leading to exposure (disclosure) or theft of sensitive data.",
+              "answer": false,
+              "explain": "Not quite — the material refers to data, not network."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Network Security Problems (Threats)",
+                  "the threats, vulnerabilities, and risks that can compromise the goal (integrity, confident"
+                ],
+                [
+                  "Common network security problems",
+                  "discussed below: (i) Data Breaches: Unauthorized access to confidential data, leading to e"
+                ],
+                [
+                  "iii) Insecure IoT Devices",
+                  "Vulnerabilities in Internet of Things devices that can be exploited to gain access to the "
+                ],
+                [
+                  "iv) Insider Threats",
+                  "Security risks originating from within the organization, often involving employees or cont"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "computer-networks-u6-l2",
+          "title": "(i) Plaintext: ATTACK. Ciphertext: DWWDFN (ii) Plaintext: HELLO.… — Part 2",
+          "cards": [
+            {
+              "front": "What is Ciphertext?",
+              "back": "DWWDFN (ii) Plaintext: HELLO"
+            },
+            {
+              "front": "Ciphertext",
+              "back": "DWWDFN (ii) Plaintext: HELLO"
+            },
+            {
+              "front": "What is Solution?",
+              "back": "Transposition Cipher: Rearranges the letters of the plaintext according to a specific system"
+            },
+            {
+              "front": "Solution",
+              "back": "Transposition Cipher: Rearranges the letters of the plaintext according to a specific system"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Ciphertext?",
+              "options": [
+                "DWWDFN (ii) Plaintext: HELLO",
+                "Transposition Cipher: Rearranges the letters of the plaintext according to a specific system",
+                "ATTACK will be arranged into a matrix grid as a row(s), based on the number of bits in the key: Column 1 has AC Column 2 has TK Column 3 has T Column ",
+                "TKAACT (ii) The plaintext: HELLO will be arranged into a matrix grid as a row(s), based on the number of bits in the key: Column 1 has HO Column 2 has"
+              ],
+              "answer": 0,
+              "explain": "Ciphertext: DWWDFN (ii) Plaintext: HELLO"
+            },
+            {
+              "type": "fill",
+              "q": "____, 11mod 26 = 11 T T(19) + E(4) = (19 + 4) = 23.",
+              "accept": [
+                "therefore",
+                "therefore",
+                "Therefore"
+              ],
+              "explain": "Answer: therefore. Therefore, 11mod 26 = 11 T T(19) + E(4) = (19 + 4) = 23."
+            },
+            {
+              "type": "tf",
+              "q": "Ciphertext: KHOOR (b) Using Altered 2 (Substitution Cipher: Replaces each letter in the plaintext with a letter from a fixed substitution alphabet).",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Normal A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Altered 2 Z Y X W V U T S R Q P O N M L K J I H G F E D C B A (i) therefore: ATTACK.",
+              "answer": false,
+              "explain": "Not quite — the material refers to plaintext, not therefore."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Ciphertext",
+                  "DWWDFN (ii) Plaintext: HELLO"
+                ],
+                [
+                  "Solution",
+                  "Transposition Cipher: Rearranges the letters of the plaintext according to a specific syst"
+                ],
+                [
+                  "i) The plaintext",
+                  "ATTACK will be arranged into a matrix grid as a row(s), based on the number of bits in the"
+                ],
+                [
+                  "So, the ciphertext",
+                  "TKAACT (ii) The plaintext: HELLO will be arranged into a matrix grid as a row(s), based on"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "computer-networks-u6-l3",
+          "title": "(i) Plaintext: ATTACK. Ciphertext: DWWDFN (ii) Plaintext: HELLO.… — Part 3",
+          "cards": [
+            {
+              "front": "What is Affine cipher uses the formula?",
+              "back": "C = (aP + b)mod m Where: (i) C is the cipher text letter"
+            },
+            {
+              "front": "Affine cipher uses the formula",
+              "back": "C = (aP + b)mod m Where: (i) C is the cipher text letter"
+            },
+            {
+              "front": "What is ii) P?",
+              "back": "the plain text letter (numerically, A = 0, B = 1, ..., Z = 25 as shown above)"
+            },
+            {
+              "front": "ii) P",
+              "back": "the plain text letter (numerically, A = 0, B = 1, ..., Z = 25 as shown above)"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Affine cipher uses the formula?",
+              "options": [
+                "C = (aP + b)mod m Where: (i) C is the cipher text letter",
+                "the plain text letter (numerically, A = 0, B = 1, ..., Z = 25 as shown above)",
+                "the size of the alphabet (m = 26)",
+                "(5 * 7 + 8) mod 26"
+              ],
+              "answer": 0,
+              "explain": "Affine cipher uses the formula: C = (aP + b)mod m Where: (i) C is the cipher text letter"
+            },
+            {
+              "type": "fill",
+              "q": "____, 43mod 26 = 17 For E, we have: (5 * 4 + 8) mod 26.",
+              "accept": [
+                "therefore",
+                "therefore",
+                "Therefore"
+              ],
+              "explain": "Answer: therefore. Therefore, 43mod 26 = 17 For E, we have: (5 * 4 + 8) mod 26."
+            },
+            {
+              "type": "tf",
+              "q": "The Affine cipher uses the formula: C = (aP + b)mod m Where: (i) C is the cipher text letter.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Affine cipher uses the formula",
+                  "C = (aP + b)mod m Where: (i) C is the cipher text letter"
+                ],
+                [
+                  "ii) P",
+                  "the plain text letter (numerically, A = 0, B = 1, ..., Z = 25 as shown above)"
+                ],
+                [
+                  "iv) m",
+                  "the size of the alphabet (m = 26)"
+                ],
+                [
+                  "For H, we have",
+                  "(5 * 7 + 8) mod 26"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "built-in"
+}
