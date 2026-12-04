@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "voices": {
+    "en_US-amy-low": {
+      "name": "Amy (US English)",
+      "model": "voices/en_US-amy-low/model.onnx",
+      "config": "voices/en_US-amy-low/config.json",
+      "size": "22 MB"
+    }
+  }
+}
