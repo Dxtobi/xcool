@@ -6,8 +6,9 @@ window.XCOOL_CONFIG = {
   // Absolute URL of the published content folder (the one containing
   // manifest.json and pack.json). Leave empty to auto-detect GitHub Pages
   // deployments, or to stay fully bundled/offline.
-  // Example: "https://yourname.github.io/xcool/content"
-  contentBase: "",
+  // Published content for the Android app. Users can override this on
+  // the "You" screen. Set to "" to stay fully bundled/offline.
+  contentBase: "https://dxtobi.github.io/xcool/content",
   // Check for a newer content pack shortly after launch.
   checkOnLaunch: true,
   // How often to re-check while the app stays open (ms).

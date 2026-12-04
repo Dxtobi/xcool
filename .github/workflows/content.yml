@@ -8,14 +8,10 @@ on:
       - '*.pdf'
       - 'tools/build_content.py'
       - 'tools/requirements.txt'
-  pull_request:
-    branches: [master]
-    paths:
-      - '*.docx'
-      - '*.pdf'
-      - 'tools/build_content.py'
-      - 'tools/requirements.txt'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -44,27 +40,12 @@ jobs:
           git diff --quiet exam-prep-app/www/content/ exam-prep-app/www/js/data/content.generated.js || echo "changed=true" >> $GITHUB_OUTPUT
 
       - name: Commit changes
-        if: steps.check.outputs.changed == 'true' && github.event_name == 'push'
+        if: steps.check.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add exam-prep-app/www/content/ exam-prep-app/www/js/data/content.generated.js exam-prep-app/www/js/data/content.legacy.js
-          git commit -m "chore: regenerate content pack [skip ci]"
+          git commit -m "chore: regenerate content pack"
           git push
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Deploy content to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./exam-prep-app/www/content
-          publish_branch: gh-pages
-          cname: false
-          force_orphan: true
+        # This commit touches exam-prep-app/**, which triggers the publish
+        # workflow automatically. GITHUB_TOKEN cannot fire repository_dispatch.

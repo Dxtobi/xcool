@@ -1,19 +1,23 @@
-name: Build Android APK
+name: Build & Publish xcool
 
 on:
   push:
     branches: [master]
     paths:
       - 'exam-prep-app/**'
+      - 'site/**'
+      - '*.docx'
+      - '*.pdf'
+      - 'tools/**'
+      - 'README.md'
       - '.github/workflows/android.yml'
-  pull_request:
-    branches: [master]
-    paths:
-      - 'exam-prep-app/**'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -49,22 +53,54 @@ jobs:
         working-directory: exam-prep-app/android
         run: ./gradlew assembleDebug --no-daemon
 
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: xcool-debug
-          path: exam-prep-app/android/app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 30
-
-      - name: Build release APK (unsigned)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+      - name: Build signed release APK
         working-directory: exam-prep-app/android
+        env:
+          XCool_RELEASE_STORE_FILE: ${{ github.workspace }}/exam-prep-app/android/xcool-release.jks
+          XCool_RELEASE_STORE_PASSWORD: xcoolApp2026
+          XCool_RELEASE_KEY_ALIAS: xcool
+          XCool_RELEASE_KEY_PASSWORD: xcoolApp2026
         run: ./gradlew assembleRelease --no-daemon
 
-      - name: Upload release APK artifact
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+      - name: Assemble publish directory
+        run: |
+          mkdir -p publish/app publish/content
+          cp -R site/. publish/
+          cp exam-prep-app/android/app/build/outputs/apk/release/app-release.apk publish/xcool.apk
+          cp -R exam-prep-app/www/. publish/app/
+          cp -R exam-prep-app/www/content/. publish/content/
+          echo "Publish contents:" && find publish -maxdepth 2 -type f | sort | head -40
+
+      - name: Upload APK artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: xcool-release-unsigned
-          path: exam-prep-app/android/app/build/outputs/apk/release/app-release-unsigned.apk
+          name: xcool-apks
+          path: |
+            exam-prep-app/android/app/build/outputs/apk/debug/app-debug.apk
+            exam-prep-app/android/app/build/outputs/apk/release/app-release.apk
           retention-days: 90
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: xcool v1.0.0
+          body: |
+            ## xcool — study, locked in 🎯
+
+            **Download:** [xcool.apk](https://dxtobi.github.io/xcool/xcool.apk) · [browser app](https://dxtobi.github.io/xcool/app/)
+
+            Install the APK on Android (allow "unknown sources" when prompted), or open the browser app and add it to your home screen. Content is bundled, so the app works offline from the first launch and downloads new lessons silently when you're online.
+
+            Full instructions: https://dxtobi.github.io/xcool/
+          files: publish/xcool.apk
+          overwrite_files: true
+          fail_on_unmatched_files: true
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./publish
+          publish_branch: gh-pages
+          force_orphan: true

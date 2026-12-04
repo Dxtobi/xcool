@@ -16,10 +16,27 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // A stable signing key keeps the APK signature identical across builds,
+    // so people can install new versions over old ones without uninstalling.
+    // CI supplies the keystore through XCool_RELEASE_* environment variables.
+    signingConfigs {
+        release {
+            def store = System.getenv("XCool_RELEASE_STORE_FILE")
+            if (store) {
+                storeFile file(store)
+                storePassword System.getenv("XCool_RELEASE_STORE_PASSWORD")
+                keyAlias System.getenv("XCool_RELEASE_KEY_ALIAS")
+                keyPassword System.getenv("XCool_RELEASE_KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            if (System.getenv("XCool_RELEASE_STORE_FILE")) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 }

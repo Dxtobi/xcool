@@ -2,6 +2,7 @@
 exam-prep-app/node_modules/
 
 # Build outputs
+publish/
 exam-prep-app/www/dist/
 exam-prep-app/android/.gradle/
 exam-prep-app/android/app/build/
