@@ -719,6 +719,7 @@ window.Views = (function () {
     function stopAll() {
       repeatMode = "off";
       if (audioEl) { try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {} audioEl = null; }
+      if (window.PiperTTS) window.PiperTTS.stop();
       if (window.ElevenTTS) window.ElevenTTS.stop();
       window.TTS.stop();
       setStopped();
@@ -763,6 +764,36 @@ window.Views = (function () {
       });
     }
 
+    function playViaPiper() {
+      if (!window.PiperTTS) {
+        toast("Piper TTS not available", "warn");
+        return false;
+      }
+      var voice = Store.getPiperVoice();
+      status.textContent = "Loading AI voice…";
+      setPlaying();
+
+      window.PiperTTS.onDone(function () {
+        status.textContent = "";
+        onChapterDone();
+      });
+
+      window.PiperTTS.speak((t.paras || []).join("\\n\\n"), {
+        voice: voice,
+        onprogress: function (i, total) {
+          var per = Math.max(1, Math.ceil(total / Math.max(1, pEls.length)));
+          highlight(Math.min(pEls.length - 1, Math.floor(i / per)));
+          setPlaying();
+        },
+        onerror: function (e) {
+          toast("AI voice failed — using device voice", "warn");
+          console.error(e);
+          playTTS();
+        }
+      });
+      return true;
+    }
+
     function playViaEleven() {
       var key = Store.getElKey(), vid = Store.getElVoice();
       if (!key || !vid) { toast("Add an ElevenLabs key and voice ID in settings", "warn"); settings.classList.add("is-open"); return false; }
@@ -782,10 +813,19 @@ window.Views = (function () {
     }
 
     function play() {
-      if (Store.getEngine() === "eleven") {
+      var engine = Store.getEngine();
+
+      // Route to correct engine
+      if (engine === "eleven") {
         if (!playViaEleven()) return;
         return;
       }
+      if (engine === "piper") {
+        if (!playViaPiper()) return;
+        return;
+      }
+
+      // System TTS - check for audio file first
       var file = window.AUDIO_MANIFEST && window.AUDIO_MANIFEST[t.id];
       if (file) {
         window.TTS.stop();
@@ -803,24 +843,54 @@ window.Views = (function () {
     }
 
     function togglePlay() {
-      if (Store.getEngine() === "eleven" && window.ElevenTTS.isSpeaking()) {
-        if (window.ElevenTTS.isPaused()) window.ElevenTTS.resume(); else window.ElevenTTS.pause();
+      var engine = Store.getEngine();
+
+      // Handle Piper TTS
+      if (engine === "piper" && window.PiperTTS && window.PiperTTS.isSpeaking()) {
+        if (window.PiperTTS.isPaused()) window.PiperTTS.resume();
+        else window.PiperTTS.pause();
         updateDock();
         return;
       }
-      if (audioEl && !audioEl.paused) { audioEl.pause(); setPlaying(); return; }
-      if (audioEl && audioEl.paused) { audioEl.play(); setPlaying(); return; }
+
+      // Handle ElevenLabs TTS
+      if (engine === "eleven" && window.ElevenTTS.isSpeaking()) {
+        if (window.ElevenTTS.isPaused()) window.ElevenTTS.resume();
+        else window.ElevenTTS.pause();
+        updateDock();
+        return;
+      }
+
+      // Handle audio file
+      if (audioEl && !audioEl.paused) {
+        audioEl.pause();
+        setPlaying();
+        return;
+      }
+      if (audioEl && audioEl.paused) {
+        audioEl.play();
+        setPlaying();
+        return;
+      }
+
+      // Handle system TTS
       if (window.TTS.isSpeaking()) {
-        if (window.TTS.isPaused()) window.TTS.resume(); else window.TTS.pause();
+        if (window.TTS.isPaused()) window.TTS.resume();
+        else window.TTS.pause();
         updateDock();
         return;
       }
+
       play();
     }
 
     // Settings panel
     var settings = el("div", { class: "reader-settings" });
-    var engineSel = selectField("Engine", [["system", "Device voice · offline"], ["eleven", "ElevenLabs · online"]], Store.getEngine(), function (v) {
+    var engineSel = selectField("Engine", [
+      ["system", "Device voice · offline · free"],
+      ["piper", "Piper AI · offline · 20-40 MB"],
+      ["eleven", "ElevenLabs · online · $"]
+    ], Store.getEngine(), function (v) {
       Store.setEngine(v); syncEngine();
     });
     var rateSel = selectField("Speed", [[0.75, "0.75×"], [1, "1×"], [1.25, "1.25×"], [1.5, "1.5×"], [2, "2×"]], Store.getRate(), function (v) { Store.setRate(parseFloat(v)); });
@@ -829,21 +899,72 @@ window.Views = (function () {
     var elKey = fieldInput("ElevenLabs API key", Store.getElKey(), function (v) { Store.setElKey(v); });
     var elVoice = fieldInput("ElevenLabs voice ID", Store.getElVoice(), function (v) { Store.setElVoice(v); });
     var elevenBox = el("div", { class: "settings-sub" }, [elKey, elVoice]);
+
+    // Piper voice selector
+    var piperVoices = [["en_US-amy-low", "Amy · US · 22 MB"], ["en_US-amy-medium", "Amy Med · US · 42 MB"],
+                       ["en_GB-alba-low", "Alba · British · 20 MB"], ["en_US-lessac-low", "Lessac · US · 24 MB"]];
+    var piperSel = selectField("Piper voice", piperVoices, Store.getPiperVoice(), function (v) {
+      Store.setPiperVoice(v);
+    });
+    var piperBox = el("div", { class: "settings-sub" }, [piperSel]);
+
     function syncEngine() {
-      var isEl = Store.getEngine() === "eleven";
+      var engine = Store.getEngine();
+      var isEl = engine === "eleven";
+      var isPiper = engine === "piper";
+
       elevenBox.style.display = isEl ? "flex" : "none";
-      voiceSel.style.display = isEl ? "none" : "";
+      piperBox.style.display = isPiper ? "flex" : "none";
+
+      // Show voice/rate/pitch only for system engine
+      voiceSel.style.display = (isEl || isPiper) ? "none" : "";
       rateSel.style.display = isEl ? "none" : "";
-      pitchSel.style.display = isEl ? "none" : "";
+      pitchSel.style.display = (isEl || isPiper) ? "none" : "";
     }
     settings.appendChild(engineSel);
     settings.appendChild(rateSel);
     settings.appendChild(pitchSel);
     settings.appendChild(voiceSel);
+    settings.appendChild(piperBox);
     settings.appendChild(elevenBox);
     var settingsActions = el("div", { class: "settings-sub" }, [
       el("button", { class: "btn btn-secondary btn-sm", onclick: function () {
-        window.TTS.stop();
+        var engine = Store.getEngine();
+        stopAll();
+
+        if (engine === "piper") {
+          // Preview Piper voice
+          if (!window.PiperTTS) {
+            toast("Piper TTS is loading. Please wait.", "warn");
+            return;
+          }
+          var voice = Store.getPiperVoice();
+          var statusMsg = this.querySelector('span');
+          if (statusMsg) statusMsg.textContent = "Loading voice...";
+          window.PiperTTS.speak("Hello. This is how I will read your study material.", {
+            voice: voice,
+            onProgress: function (pct, msg) {
+              if (statusMsg) statusMsg.textContent = msg;
+            },
+            onerror: function (e) {
+              toast("Failed to load voice: " + e.message, "warn");
+              if (statusMsg) statusMsg.textContent = "Preview";
+            }
+          });
+        } else if (engine === "eleven") {
+          // Preview ElevenLabs
+          var key = Store.getElKey(), vid = Store.getElVoice();
+          if (!key || !vid) { toast("Add an ElevenLabs key and voice ID first", "warn"); return; }
+          window.ElevenTTS.speak("Hello. This is how I will read your study material.", {
+            apiKey: key, voiceId: vid, onerror: function (e) { toast(e.message || "Playback failed", "warn"); }
+          });
+        } else {
+          // Preview device TTS
+          window.TTS.speak("Hello. This is how I will read your study material.", {
+            rate: Store.getRate(), pitch: Store.getPitch(), voiceIdx: Store.getVoice()
+          });
+        }
+      } }, [icon("volume", "", 15), "Preview"]),
         window.TTS.speak("Hello. This is how I will read your study material.", { rate: Store.getRate(), pitch: Store.getPitch(), voiceIdx: Store.getVoice() });
       } }, [icon("volume", "", 15), "Preview"]),
       el("button", { class: "btn btn-ghost btn-sm", onclick: function () {

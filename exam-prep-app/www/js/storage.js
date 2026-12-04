@@ -30,6 +30,7 @@
       engine: "system",
       elKey: "",
       elVoice: "",
+      piperVoice: "en_US-amy-low",
       hfKey: "",
       geminiKey: "",
       groqKey: ""
@@ -79,7 +80,8 @@
     save: save,
     reset: function () {
       var keep = { dark: state.dark, strictMode: state.strictMode, unlimited: state.unlimited,
-        elKey: state.elKey, elVoice: state.elVoice, hfKey: state.hfKey, geminiKey: state.geminiKey, groqKey: state.groqKey,
+        elKey: state.elKey, elVoice: state.elVoice, piperVoice: state.piperVoice,
+        hfKey: state.hfKey, geminiKey: state.geminiKey, groqKey: state.groqKey,
         voiceIdx: state.voiceIdx, rate: state.rate, pitch: state.pitch, autoNext: state.autoNext, engine: state.engine };
       state = defaults();
       Object.keys(keep).forEach(function (k) { state[k] = keep[k]; });
@@ -172,6 +174,8 @@
     setElKey: function (k) { state.elKey = k; save(); },
     getElVoice: function () { return state.elVoice || ""; },
     setElVoice: function (v) { state.elVoice = v; save(); },
+    getPiperVoice: function () { return state.piperVoice || "en_US-amy-low"; },
+    setPiperVoice: function (v) { state.piperVoice = v; save(); },
     getHFKey: function () { return state.hfKey || ""; },
     setHFKey: function (k) { state.hfKey = k; save(); },
     getGeminiKey: function () { return state.geminiKey || ""; },
