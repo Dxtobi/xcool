@@ -133,8 +133,18 @@ window.Router = (function () {
     });
   }
 
-  window.addEventListener("DOMContentLoaded", boot);
-  if (document.readyState !== "loading") boot();
+  // Wait for all scripts to be ready before booting
+  function waitForBoot() {
+    // Ensure all critical globals are loaded
+    if (typeof Views === 'undefined' || typeof UI === 'undefined' || typeof Store === 'undefined') {
+      setTimeout(waitForBoot, 10);
+      return;
+    }
+    boot();
+  }
+
+  window.addEventListener("DOMContentLoaded", waitForBoot);
+  if (document.readyState !== "loading") waitForBoot();
 
   // Service worker: app shell offline + content refresh for the web build.
   // Skipped on loopback so local development never serves a stale shell.

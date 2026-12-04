@@ -22,7 +22,7 @@
   <div id="app"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Core dependencies (no defer - load synchronously) -->>
+  <!-- Core dependencies (load in order) -->
   <script src="js/config.js"></script>
   <script src="js/data/content.generated.js"></script>
   <script src="js/storage.js"></script>
@@ -31,17 +31,17 @@
   <script src="js/importer.js"></script>
   <script src="js/ai_generate.js"></script>
   <script src="js/sfx.js"></script>
-  
-  <!-- TTS engines (can defer) -->
-  <script defer src="js/ort-onnx.min.js"></script>
-  <script defer src="js/tts.js"></script>
-  <script defer src="js/audiocache.js"></script>
-  <script defer src="js/eleven.js"></script>
-  <script defer src="js/piper-tts.js"></script>
-  
-  <!-- UI (must load before app.js) -->
   <script src="js/icons.js"></script>
   <script src="js/components.js"></script>
+  
+  <!-- TTS engines (can load async) -->
+  <script async src="js/ort-onnx.min.js"></script>
+  <script async src="js/tts.js"></script>
+  <script async src="js/audiocache.js"></script>
+  <script async src="js/eleven.js"></script>
+  <script async src="js/piper-tts.js"></script>
+  
+  <!-- UI (depends on components.js being fully loaded) -->
   <script src="js/views.js"></script>
   <script src="js/player.js"></script>
   <script src="js/app.js"></script>
