@@ -24,12 +24,11 @@
       dark: false,
       strictMode: false,
       voiceIdx: 0,
+      voiceURI: "",
       rate: 1.0,
       pitch: 1.0,
       autoNext: true,
       engine: "system",
-      elKey: "",
-      elVoice: "",
       piperVoice: "en_US-amy-low",
       hfKey: "",
       geminiKey: "",
@@ -47,9 +46,11 @@
       if (parsed.maxHearts === 5) { parsed.maxHearts = 10; if (parsed.hearts === 5) parsed.hearts = 10; }
       if (parsed.maxHearts < 10) parsed.maxHearts = 10;
       if (!parsed.daily) parsed.daily = {};
-      // Never inherit a baked-in provider key from an older build.
-      if (parsed.elKey === "sk_37bce7c021eab00e0df081ee3663bec6284965a8279e7a94") parsed.elKey = "";
-      if (!parsed.elVoice) parsed.elVoice = "";
+      // ElevenLabs was removed; drop any leftover cloud-voice fields.
+      delete parsed.elKey;
+      delete parsed.elVoice;
+      if (parsed.engine === "eleven") parsed.engine = "system";
+      if (parsed.voiceURI == null) parsed.voiceURI = "";
       return parsed;
     } catch (e) {
       return defaults();
@@ -80,9 +81,9 @@
     save: save,
     reset: function () {
       var keep = { dark: state.dark, strictMode: state.strictMode, unlimited: state.unlimited,
-        elKey: state.elKey, elVoice: state.elVoice, piperVoice: state.piperVoice,
+        piperVoice: state.piperVoice,
         hfKey: state.hfKey, geminiKey: state.geminiKey, groqKey: state.groqKey,
-        voiceIdx: state.voiceIdx, rate: state.rate, pitch: state.pitch, autoNext: state.autoNext, engine: state.engine };
+        voiceIdx: state.voiceIdx, voiceURI: state.voiceURI, rate: state.rate, pitch: state.pitch, autoNext: state.autoNext, engine: state.engine };
       state = defaults();
       Object.keys(keep).forEach(function (k) { state[k] = keep[k]; });
       save();
@@ -162,6 +163,9 @@
     toggleStrict: function () { this.setStrict(!state.strictMode); return state.strictMode; },
     getVoice: function () { return state.voiceIdx == null ? 0 : state.voiceIdx; },
     setVoice: function (i) { state.voiceIdx = i; save(); },
+    // Preferred device voice by voiceURI ("" = auto: best installed neural).
+    getVoiceURI: function () { return state.voiceURI || ""; },
+    setVoiceURI: function (u) { state.voiceURI = u || ""; save(); },
     getRate: function () { return state.rate || 1.0; },
     setRate: function (r) { state.rate = r; save(); },
     getPitch: function () { return state.pitch == null ? 1.0 : state.pitch; },
@@ -170,10 +174,6 @@
     setAutoNext: function (v) { state.autoNext = !!v; save(); },
     getEngine: function () { return state.engine || "system"; },
     setEngine: function (e) { state.engine = e; save(); },
-    getElKey: function () { return state.elKey || ""; },
-    setElKey: function (k) { state.elKey = k; save(); },
-    getElVoice: function () { return state.elVoice || ""; },
-    setElVoice: function (v) { state.elVoice = v; save(); },
     getPiperVoice: function () { return state.piperVoice || "en_US-amy-low"; },
     setPiperVoice: function (v) { state.piperVoice = v; save(); },
     getHFKey: function () { return state.hfKey || ""; },

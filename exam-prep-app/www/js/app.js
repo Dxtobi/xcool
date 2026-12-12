@@ -2,6 +2,7 @@
 window.Router = (function () {
   var app = document.getElementById("app");
   var TK = null;
+  function toast(msg, kind) { if (window.UI && UI.toast) UI.toast(msg, kind); }
 
   function navBack(exitAtRoot) {
     var cur = location.hash.replace(/^#\/?/, "").split("?")[0] || "home";

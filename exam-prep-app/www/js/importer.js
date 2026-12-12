@@ -48,7 +48,7 @@ window.Importer = (function () {
     return new Promise(function (res, rej) {
       var r = new FileReader();
       r.onload = function () { res(r.result); };
-      r.onerror = rej;
+      r.onerror = function () { rej(new Error("Could not read " + (file && file.name ? file.name : "file") + ". Try picking the file again.")); };
       r.readAsArrayBuffer(file);
     });
   }
@@ -56,7 +56,7 @@ window.Importer = (function () {
     return new Promise(function (res, rej) {
       var r = new FileReader();
       r.onload = function () { res(r.result); };
-      r.onerror = rej;
+      r.onerror = function () { rej(new Error("Could not read " + (file && file.name ? file.name : "file") + ". Try picking the file again.")); };
       r.readAsText(file);
     });
   }

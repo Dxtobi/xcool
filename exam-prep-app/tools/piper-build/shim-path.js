@@ -1,0 +1,1 @@
+module.exports={join:(...a)=>a.join("/"),dirname:(p)=>p.split("/").slice(0,-1).join("/")||".",basename:(p)=>p.split("/").pop(),resolve:(...a)=>a.join("/"),extname:(p)=>{const m=p.match(/\.[^./]*$/);return m?m[0]:"";}};

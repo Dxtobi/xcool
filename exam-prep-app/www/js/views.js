@@ -706,9 +706,11 @@ window.Views = (function () {
     }, "aria-label": "Auto next chapter" }, [icon("skipForward", "", 18)]);
 
     function updateDock() {
-      var playing = (window.ElevenTTS && window.ElevenTTS.isSpeaking()) || (window.TTS && window.TTS.isSpeaking()) || (audioEl && !audioEl.paused);
-      playBtn.innerHTML = ""; playBtn.appendChild(icon(playing ? "pause" : "play", "", 20));
-      playLabel.textContent = playing ? "Pause" : "Play";
+      var playing = (window.PiperTTS && window.PiperTTS.isSpeaking()) || (window.TTS && window.TTS.isSpeaking()) || (audioEl && !audioEl.paused);
+      var pausedNow = (window.TTS && window.TTS.isPaused()) || (window.PiperTTS && window.PiperTTS.isPaused());
+      var showPause = playing && !pausedNow;
+      playBtn.innerHTML = ""; playBtn.appendChild(icon(showPause ? "pause" : "play", "", 20));
+      playLabel.textContent = showPause ? "Pause" : "Play";
       repBtn.classList.toggle("is-on", repeatMode !== "off");
       autoBtn.classList.toggle("is-on", autoNext);
     }
@@ -720,7 +722,6 @@ window.Views = (function () {
       repeatMode = "off";
       if (audioEl) { try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {} audioEl = null; }
       if (window.PiperTTS) window.PiperTTS.stop();
-      if (window.ElevenTTS) window.ElevenTTS.stop();
       window.TTS.stop();
       setStopped();
       updateDock();
@@ -755,7 +756,7 @@ window.Views = (function () {
       window.TTS.speak(full, {
         rate: Store.getRate(),
         pitch: Store.getPitch(),
-        voiceIdx: Store.getVoice(),
+        voiceURI: Store.getVoiceURI(),
         onprogress: function (i, total) {
           var per = Math.max(1, Math.ceil(total / Math.max(1, pEls.length)));
           highlight(Math.min(pEls.length - 1, Math.floor(i / per)));
@@ -778,7 +779,7 @@ window.Views = (function () {
         onChapterDone();
       });
 
-      window.PiperTTS.speak((t.paras || []).join("\\n\\n"), {
+      window.PiperTTS.speak((t.paras || []).join("\n\n"), {
         voice: voice,
         onprogress: function (i, total) {
           var per = Math.max(1, Math.ceil(total / Math.max(1, pEls.length)));
@@ -794,32 +795,10 @@ window.Views = (function () {
       return true;
     }
 
-    function playViaEleven() {
-      var key = Store.getElKey(), vid = Store.getElVoice();
-      if (!key || !vid) { toast("Add an ElevenLabs key and voice ID in settings", "warn"); settings.classList.add("is-open"); return false; }
-      status.textContent = "Loading cloud voice…";
-      setPlaying();
-      window.ElevenTTS.onDone(function () { status.textContent = ""; onChapterDone(); });
-      window.ElevenTTS.speak((t.paras || []).join("\n\n"), {
-        apiKey: key, voiceId: vid,
-        onprogress: function () { setPlaying(); },
-        onerror: function (e) {
-          toast("Cloud voice failed — using device voice", "warn");
-          console.warn(e);
-          playTTS();
-        }
-      });
-      return true;
-    }
-
     function play() {
       var engine = Store.getEngine();
 
       // Route to correct engine
-      if (engine === "eleven") {
-        if (!playViaEleven()) return;
-        return;
-      }
       if (engine === "piper") {
         if (!playViaPiper()) return;
         return;
@@ -853,14 +832,6 @@ window.Views = (function () {
         return;
       }
 
-      // Handle ElevenLabs TTS
-      if (engine === "eleven" && window.ElevenTTS.isSpeaking()) {
-        if (window.ElevenTTS.isPaused()) window.ElevenTTS.resume();
-        else window.ElevenTTS.pause();
-        updateDock();
-        return;
-      }
-
       // Handle audio file
       if (audioEl && !audioEl.paused) {
         audioEl.pause();
@@ -888,45 +859,34 @@ window.Views = (function () {
     var settings = el("div", { class: "reader-settings" });
     var engineSel = selectField("Engine", [
       ["system", "Device voice · offline · free"],
-      ["piper", "Piper AI · offline · 20-40 MB"],
-      ["eleven", "ElevenLabs · online · $"]
+      ["piper", "Piper AI voice · offline · built-in"]
     ], Store.getEngine(), function (v) {
       Store.setEngine(v); syncEngine();
     });
     var rateSel = selectField("Speed", [[0.75, "0.75×"], [1, "1×"], [1.25, "1.25×"], [1.5, "1.5×"], [2, "2×"]], Store.getRate(), function (v) { Store.setRate(parseFloat(v)); });
     var pitchSel = selectField("Tone", [[0.6, "Deep"], [0.8, "Low"], [1, "Natural"], [1.2, "Bright"], [1.5, "High"]], Store.getPitch(), function (v) { Store.setPitch(parseFloat(v)); });
-    var voiceSel = selectField("Voice", [["0", "Default voice"]], Store.getVoice(), function (v) { Store.setVoice(parseInt(v, 10)); });
-    var elKey = fieldInput("ElevenLabs API key", Store.getElKey(), function (v) { Store.setElKey(v); });
-    var elVoice = fieldInput("ElevenLabs voice ID", Store.getElVoice(), function (v) { Store.setElVoice(v); });
-    var elevenBox = el("div", { class: "settings-sub" }, [elKey, elVoice]);
+    var voiceSel = selectField("Voice", [["", "Auto (best neural voice)"]], Store.getVoiceURI(), function (v) { Store.setVoiceURI(v); });
 
-    // Piper voice selector
-    var piperVoices = [["en_US-amy-low", "Amy · US · 22 MB"], ["en_US-amy-medium", "Amy Med · US · 42 MB"],
-                       ["en_GB-alba-low", "Alba · British · 20 MB"], ["en_US-lessac-low", "Lessac · US · 24 MB"]];
+    // Piper voice selector (only bundled voices are available offline)
+    var piperVoices = [["en_US-amy-low", "Amy · US English · built-in"]];
     var piperSel = selectField("Piper voice", piperVoices, Store.getPiperVoice(), function (v) {
       Store.setPiperVoice(v);
     });
     var piperBox = el("div", { class: "settings-sub" }, [piperSel]);
 
     function syncEngine() {
-      var engine = Store.getEngine();
-      var isEl = engine === "eleven";
-      var isPiper = engine === "piper";
-
-      elevenBox.style.display = isEl ? "flex" : "none";
+      var isPiper = Store.getEngine() === "piper";
       piperBox.style.display = isPiper ? "flex" : "none";
-
-      // Show voice/rate/pitch only for system engine
-      voiceSel.style.display = (isEl || isPiper) ? "none" : "";
-      rateSel.style.display = isEl ? "none" : "";
-      pitchSel.style.display = (isEl || isPiper) ? "none" : "";
+      // Voice/speed/tone apply to the device voice; Piper uses its own voice.
+      voiceSel.style.display = isPiper ? "none" : "";
+      rateSel.style.display = isPiper ? "none" : "";
+      pitchSel.style.display = isPiper ? "none" : "";
     }
     settings.appendChild(engineSel);
     settings.appendChild(rateSel);
     settings.appendChild(pitchSel);
     settings.appendChild(voiceSel);
     settings.appendChild(piperBox);
-    settings.appendChild(elevenBox);
     var settingsActions = el("div", { class: "settings-sub" }, [
       el("button", { class: "btn btn-secondary btn-sm", onclick: function () {
         var engine = Store.getEngine();
@@ -951,55 +911,41 @@ window.Views = (function () {
               if (statusMsg) statusMsg.textContent = "Preview";
             }
           });
-        } else if (engine === "eleven") {
-          // Preview ElevenLabs
-          var key = Store.getElKey(), vid = Store.getElVoice();
-          if (!key || !vid) { toast("Add an ElevenLabs key and voice ID first", "warn"); return; }
-          window.ElevenTTS.speak("Hello. This is how I will read your study material.", {
-            apiKey: key, voiceId: vid, onerror: function (e) { toast(e.message || "Playback failed", "warn"); }
-          });
         } else {
           // Preview device TTS
           window.TTS.speak("Hello. This is how I will read your study material.", {
-            rate: Store.getRate(), pitch: Store.getPitch(), voiceIdx: Store.getVoice()
+            rate: Store.getRate(), pitch: Store.getPitch(), voiceURI: Store.getVoiceURI()
           });
         }
-      } }, [icon("volume", "", 15), "Preview"]),
-        window.TTS.speak("Hello. This is how I will read your study material.", { rate: Store.getRate(), pitch: Store.getPitch(), voiceIdx: Store.getVoice() });
-      } }, [icon("volume", "", 15), "Preview"]),
-      el("button", { class: "btn btn-ghost btn-sm", onclick: function () {
-        if (Store.getEngine() !== "eleven") { toast("Switch engine to ElevenLabs first", "warn"); return; }
-        if (!Store.getElKey() || !Store.getElVoice()) { toast("Add a key and voice ID first", "warn"); return; }
-        var all = (window.READER || []).slice();
-        var i = 0;
-        status.textContent = "Saving audio 0/" + all.length + "…";
-        (function next() {
-          if (i >= all.length) { status.textContent = "Audio saved on device"; toast("Audio saved", "ok"); return; }
-          var tp = all[i++];
-          window.ElevenTTS.precache((tp.paras || []).join("\n\n"), Store.getElKey(), Store.getElVoice(), null, null, function () {
-            status.textContent = "Saving audio " + i + "/" + all.length + "…";
-            next();
-          });
-        })();
-      } }, [icon("download", "", 15), "Save audio"]),
-      el("button", { class: "btn btn-ghost btn-sm", onclick: function () {
-        if (window.AudioCache) window.AudioCache.clearAll().then(function () { toast("Saved audio cleared"); });
-      } }, [icon("trash", "", 15), "Clear audio"])
+      } }, [icon("volume", "", 15), "Preview"])
     ]);
     settings.appendChild(settingsActions);
     root.appendChild(settings);
     syncEngine();
 
-    // populate voices
+    // populate voices — selectField returns a <label> wrapping the <select>
     if (window.TTS.getVoices) {
       window.TTS.getVoices(function (list) {
-        list.sort(function (a, b) { return ((a.lang || "").indexOf("en") === 0 ? 0 : 1) - ((b.lang || "").indexOf("en") === 0 ? 0 : 1); });
-        clear(voiceSel);
-        voiceSel.appendChild(el("option", { value: "0", text: "Default voice" }));
-        list.forEach(function (v) {
-          var o = el("option", { value: String(v.idx), text: v.name + (v.lang ? " · " + v.lang : "") });
-          if (Store.getVoice() === v.idx) o.selected = true;
-          voiceSel.appendChild(o);
+        var sel = voiceSel.querySelector("select");
+        if (!sel) return;
+        var langName = { "en-US": "English (US)", "en-GB": "English (UK)", "en-AU": "English (AU)", "en-IN": "English (IN)", "en-NG": "English (NG)" };
+        // English voices only; installed neural ("-x-...-local") voices first.
+        var en = list.filter(function (v) { return /^en[-_]/i.test(v.lang || ""); });
+        en.sort(function (a, b) {
+          var an = /-x-.+-local$/i.test(a.voiceURI || "") ? 0 : 1;
+          var bn = /-x-.+-local$/i.test(b.voiceURI || "") ? 0 : 1;
+          if (an !== bn) return an - bn;
+          return ((a.voiceURI || "").localeCompare(b.voiceURI || ""));
+        });
+        clear(sel);
+        sel.appendChild(el("option", { value: "", text: "Auto (best neural voice)" }));
+        en.forEach(function (v) {
+          var neural = /-x-.+-local$/i.test(v.voiceURI || "");
+          var label = (langName[v.lang] || v.lang || v.name) + " · " + (v.voiceURI || v.name) +
+            (neural ? " · neural" : "") + (v.localService ? "" : " · online");
+          var o = el("option", { value: v.voiceURI || "", text: label });
+          if (Store.getVoiceURI() === (v.voiceURI || "")) o.selected = true;
+          sel.appendChild(o);
         });
       });
     }

@@ -48,7 +48,7 @@ When you *are* online, the app quietly checks whether the lecture notes have bee
 - **Course search** — filter units and lessons by title or code, e.g. `cryptography`
 - **Practice arena** — endless mixed questions, no hearts, no fail state
 - **Spaced review** — everything you get wrong is saved and shown again
-- **Listen & read** — 97 chapters with a persistent audio dock; uses the on-device voice, so it works offline
+- **Listen & read** — 97 chapters with a persistent audio dock; uses the device's neural voice or the built-in Piper AI voice, so it works offline
 - **Exam mode** — a 20-question run per course with a score at the end
 - **Dark mode**, focus mode (lessons in order) and unlimited hearts
 - **Progress tracking**: XP, levels, streaks, weekly activity and six achievements
@@ -89,7 +89,7 @@ The `∞` counter means you have unlimited hearts, so mistakes never kick you ou
 
 ### 6. Listen & read
 
-Tap **Listen** to browse chapters grouped by course. Open a chapter to read it, then press play on the dock at the bottom. The dock stays in place while you scroll, shows progress, and can speed up or slow down playback. It uses the device's built-in speech engine, so no internet is needed. Cloud voices are optional and not configured by default.
+Tap **Listen** to browse chapters grouped by course. Open a chapter to read it, then press play on the dock at the bottom. The dock stays in place while you scroll, shows progress, and can speed up or slow down playback. Two offline voices are available — no account, API key or internet needed: the **device voice** uses your phone's installed neural speech voices automatically, and the **Piper AI voice** is a tiny neural model bundled in the app that generates speech on-device (no audio files are shipped). On low-end phones the device voice starts instantly; Piper synthesis can be slower on older hardware.
 
 ### 7. Review
 
@@ -301,7 +301,7 @@ Both can be run manually from **Actions → Run workflow**.
 ## Privacy
 
 - No accounts, no login, no analytics, no ads.
-- No hardcoded API keys. Speech synthesis uses the on-device engine.
+- No hardcoded API keys and no cloud voice service. Speech synthesis runs entirely on-device (system neural voice or the bundled Piper model).
 - Progress, notes and settings stay in local storage on your device.
 - The only network request the app makes is an optional check for a newer content manifest/pack.
 

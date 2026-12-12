@@ -1,0 +1,1 @@
+module.exports={readFile:(p,cb)=>cb(new Error("fs unavailable in browser")),writeFile:(p,d,cb)=>cb&&cb(new Error("fs unavailable")),existsSync:()=>false,statSync:()=>{throw new Error("fs unavailable")},readdirSync:()=>[],mkdirSync:()=>{}};
