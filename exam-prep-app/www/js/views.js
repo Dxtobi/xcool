@@ -594,7 +594,7 @@ window.Views = (function () {
     root.appendChild(el("header", { class: "page-head" }, [
       el("div", { class: "eyebrow", text: "LISTEN & READ" }),
       el("h1", { class: "page-title", text: "Your notes, out loud." }),
-      el("p", { class: "page-sub", text: "Every chapter works with the on-device voice offline. Cloud voices are optional." })
+      el("p", { class: "page-sub", text: "Every chapter works offline with the device voice or the built-in Piper AI voice." })
     ]));
 
     if (!window.READER || !window.READER.length) {
@@ -899,8 +899,9 @@ window.Views = (function () {
             return;
           }
           var voice = Store.getPiperVoice();
-          var statusMsg = this.querySelector('span');
+          var statusMsg = this.querySelector('.preview-label');
           if (statusMsg) statusMsg.textContent = "Loading voice...";
+          window.PiperTTS.onDone(function () { if (statusMsg) statusMsg.textContent = "Preview"; });
           window.PiperTTS.speak("Hello. This is how I will read your study material.", {
             voice: voice,
             onProgress: function (pct, msg) {
@@ -912,12 +913,13 @@ window.Views = (function () {
             }
           });
         } else {
-          // Preview device TTS
+          // Preview device TTS (clear any stale chapter-done callback first)
+          window.TTS.onDone(function () {});
           window.TTS.speak("Hello. This is how I will read your study material.", {
             rate: Store.getRate(), pitch: Store.getPitch(), voiceURI: Store.getVoiceURI()
           });
         }
-      } }, [icon("volume", "", 15), "Preview"])
+      } }, [icon("volume", "", 15), el("span", { class: "preview-label", text: "Preview" })])
     ]);
     settings.appendChild(settingsActions);
     root.appendChild(settings);

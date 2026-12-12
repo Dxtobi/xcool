@@ -167,7 +167,9 @@ window.PiperTTS = (function () {
 
   function speak(text, opts) {
     opts = opts || {};
+    var savedCb = DONE_CB; // stop() clears it; restore so onDone-set-before-speak still fires
     stop();
+    DONE_CB = savedCb;
     var voiceId = opts.voice || "en_US-amy-low";
     var chunks = splitChunks(text);
     if (!chunks.length) return;
@@ -219,6 +221,7 @@ window.PiperTTS = (function () {
     PAUSED = false;
     QUEUE = [];
     QI = 0;
+    DONE_CB = null; // a user stop must not fire a stale chapter-done callback later
     clearAudio();
   }
 

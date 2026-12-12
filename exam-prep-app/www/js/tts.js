@@ -171,7 +171,9 @@ window.TTS = (function () {
   }
 
   function speak(text, opts) {
+    var savedCb = doneCb; // stop() clears it; restore so onDone-set-before-speak still fires
     stop();
+    doneCb = savedCb;
     opts = opts || {};
     var chunks = splitChunks(text);
     if (!chunks.length) return;
@@ -213,6 +215,7 @@ window.TTS = (function () {
 
   function stop() {
     speaking = false; paused = false; queue = []; curIdx = -1; ctx = null;
+    doneCb = null; // a user stop must not fire a stale chapter-done callback later
     gen++;
     nativeStop();
   }
