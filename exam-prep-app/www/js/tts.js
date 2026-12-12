@@ -1,24 +1,29 @@
 // Text-to-speech abstraction.
 // Prefers the native Capacitor TTS plugin on Android; falls back to Web Speech API.
 //
-// Reading flow: a chapter is normalized (paragraphs joined with blank lines)
-// and sent to the engine as one continuous utterance whenever possible. That
-// keeps punctuation/prosody natural and removes the stop/start and ~2 s silence
-// we used to get at every paragraph boundary. Very long chapters are split
-// (only at sentence ends) into large chunks that are queued back-to-back.
+// Reading flow (device voice): paragraphs are pre-rendered to cached WAV files
+// by the native TtsFile plugin (synthesizeToFile) and played back-to-back as
+// plain audio files. Live-speak on this class of phone is not viable for
+// fluent reading: the on-device engine synthesizes barely at real time and
+// stalls 1-2 s whenever it falls behind playback under memory pressure, even
+// for a single continuous utterance. Rendering to disk is several times
+// faster than real time, so the next paragraph is always ready before the
+// current one ends — gapless, with punctuation flow intact. Rendering starts
+// when the reader opens (prefetch) and results are cached, so replays start
+// instantly. If rendering fails, playback falls back to the live engine.
 //
-// Highlighting and pause/resume use the characters the engine reports as it
-// speaks: each word's offset maps back to its paragraph, and resume continues
-// a few words before the last spoken word.
+// Highlighting: in file mode each unit's paragraph is reported as its audio
+// starts; in live mode the engine's spoken-word offsets map back to paragraphs
+// (and double as the resume point after a pause).
 //
 // Voice selection: Google's on-device voices include modern neural ones
-// (voiceURI like "en-us-x-sfg-local" / "en-us-x-tpf-local"). "Auto" picks the
-// best installed English neural voice instead of the bare language default.
+// (voiceURI like "en-us-x-tpf-local"). "Auto" picks the best installed English
+// neural voice instead of the bare language default.
 window.TTS = (function () {
   var native = null;
   var web = typeof window.speechSynthesis !== "undefined" ? window.speechSynthesis : null;
   var speaking = false, paused = false;
-  var ctx = null; // { opts, resolved, layout, chunks, cur, lastAbs, lastPara, resumeAbs }
+  var ctx = null; // { opts, resolved, layout, chunks, units, cur, lastAbs, lastPara, resumeAbs, mode, audio, audioStarted }
   var gen = 0; // bumped on pause/stop so in-flight callbacks are ignored
   var doneCb = null;
   var voicesPromise = null; // cached native voice list
@@ -26,11 +31,21 @@ window.TTS = (function () {
   var warmed = {}; // voiceURI -> true once the engine has loaded that voice
   var rangeListener = null;
 
+  // --- Pre-rendered file playback -------------------------------------------
+  var rendered = {}; // fileKey -> absolute wav path
+  var inFlight = {}; // fileKey -> Promise<path> (dedupes prefetch + playback)
+  var activeRenders = 0;
+  var renderTail = Promise.resolve(); // serializes engine renders (one at a time)
+  var synthDiag = { started: 0, done: 0, failed: 0, errors: [] };
+
   var QUEUE_ADD = 1; // @capacitor-community/text-to-speech QueueStrategy.Add
   // The engine accepts ~4000 chars per utterance. Staying well below that
-  // keeps one chapter to a single utterance (no internal boundary at all).
+  // keeps one chapter to a single utterance in live fallback mode.
   var MAX_CHUNK = 3200;
   var MAX_PART = 2800;
+  var MAX_FILE_PART = 280; // longest paragraph piece rendered to one file
+  // (smaller pieces = first audio sooner on a cold cache; renders still run
+  // ahead of playback, so gaps stay inaudible)
   var ENQUEUE_DELAY = 1200; // ms before queueing the rest of a long chapter
 
   // Fastest reliable neural voices on low-end devices first. On the TECNO KF6i
@@ -52,6 +67,13 @@ window.TTS = (function () {
   }
 
   function nativePlugin() { return window.Capacitor.Plugins.TextToSpeech; }
+
+  function getFilePlugin() {
+    try {
+      var p = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TtsFile;
+      return p && typeof p.synthesize === "function" ? p : null;
+    } catch (e) { return null; }
+  }
 
   // ---- Text layout ------------------------------------------------------
   // Normalised text plus each paragraph's character range, so an engine
@@ -103,8 +125,8 @@ window.TTS = (function () {
     return start;
   }
 
-  // Split a long paragraph at sentence boundaries without exceeding MAX_PART.
-  function longSegments(text, start, end) {
+  // Split a long paragraph at sentence boundaries without exceeding maxPart.
+  function longSegments(text, start, end, maxPart) {
     var segs = [];
     var body = text.slice(start, end);
     var parts = body.split(/(?<=[.!?])\s+/);
@@ -112,21 +134,21 @@ window.TTS = (function () {
     for (var i = 0; i < parts.length; i++) {
       var p = parts[i];
       var pieces = [p];
-      if (p.length > MAX_PART) {
+      if (p.length > maxPart) {
         // A single monster sentence: wrap at spaces so nothing overflows.
         pieces = [];
         var words = p.split(" ");
         var line = "";
         for (var k = 0; k < words.length; k++) {
           var nx = line ? line + " " + words[k] : words[k];
-          if (line && nx.length > MAX_PART) { pieces.push(line); line = words[k]; }
+          if (line && nx.length > maxPart) { pieces.push(line); line = words[k]; }
           else line = nx;
         }
         if (line) pieces.push(line);
       }
       for (var q = 0; q < pieces.length; q++) {
         var piece = pieces[q];
-        if (curLen && curLen + 1 + piece.length > MAX_PART) {
+        if (curLen && curLen + 1 + piece.length > maxPart) {
           segs.push([curStart, curStart + curLen]);
           curStart = pos;
           curLen = piece.length;
@@ -140,7 +162,8 @@ window.TTS = (function () {
     return segs.filter(function (s) { return s[1] > s[0]; });
   }
 
-  // Chunks are large slices of the normalised text, starting at `from`.
+  // Chunks are large slices of the normalised text, starting at `from`
+  // (used by the live fallback path).
   function chunksFrom(layout, from) {
     var segs = [];
     for (var i = 0; i < layout.paras.length; i++) {
@@ -150,7 +173,7 @@ window.TTS = (function () {
       if (p.end - s <= MAX_CHUNK) {
         segs.push([s, p.end]);
       } else {
-        var subs = longSegments(layout.text, s, p.end);
+        var subs = longSegments(layout.text, s, p.end, MAX_PART);
         for (var k = 0; k < subs.length; k++) segs.push(subs[k]);
       }
     }
@@ -164,6 +187,25 @@ window.TTS = (function () {
     if (cur) chunks.push(cur);
     for (var c = 0; c < chunks.length; c++) chunks[c].text = layout.text.slice(chunks[c].start, chunks[c].end);
     return chunks;
+  }
+
+  // One unit per paragraph (very long paragraphs split at sentence ends).
+  function fileUnits(layout, from) {
+    var units = [];
+    for (var i = 0; i < layout.paras.length; i++) {
+      var p = layout.paras[i];
+      var s = Math.max(p.start, from || 0);
+      if (s >= p.end) continue;
+      if (p.end - s <= MAX_FILE_PART) {
+        units.push({ para: p.idx, start: s, end: p.end, text: layout.text.slice(s, p.end) });
+      } else {
+        var subs = longSegments(layout.text, s, p.end, MAX_FILE_PART);
+        for (var k = 0; k < subs.length; k++) {
+          units.push({ para: p.idx, start: subs[k][0], end: subs[k][1], text: layout.text.slice(subs[k][0], subs[k][1]) });
+        }
+      }
+    }
+    return units;
   }
 
   // ---- Voices -----------------------------------------------------------
@@ -269,7 +311,187 @@ window.TTS = (function () {
     return p;
   }
 
-  // ---- Playback ---------------------------------------------------------
+  // ---- Pre-rendering ----------------------------------------------------
+
+  function hashStr(s) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return ("0000000" + h.toString(16)).slice(-8);
+  }
+
+  function voiceURIOf(opts, resolved) {
+    return (resolved && resolved.voice && resolved.voice.voiceURI) || opts.voiceURI || "auto";
+  }
+
+  function fileKey(text, opts, resolved) {
+    return "tts-" + hashStr(text + "|" + voiceURIOf(opts, resolved) + "|" +
+      (opts.rate || 1) + "|" + (opts.pitch || 1));
+  }
+
+  function enqueueRender(taskFn) {
+    var run = renderTail.then(taskFn, taskFn);
+    renderTail = run.then(function () {}, function () {});
+    return run;
+  }
+
+  function delay(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  // Render one unit to its cached WAV (deduped + serialized). Resolves path.
+  function renderUnit(text, opts, resolved) {
+    var key = fileKey(text, opts, resolved);
+    if (rendered[key]) return Promise.resolve(rendered[key]);
+    if (inFlight[key]) return inFlight[key];
+    var plugin = getFilePlugin();
+    if (!plugin) return Promise.reject(new Error("TtsFile plugin unavailable"));
+
+    var job = enqueueRender(function () {
+      if (rendered[key]) return rendered[key]; // rendered while queued
+      synthDiag.started++;
+      activeRenders++;
+      var attempt = function () {
+        return Promise.resolve(plugin.synthesize({
+          text: text, name: key,
+          rate: opts.rate || 1, pitch: opts.pitch || 1,
+          voice: voiceURIOf(opts, resolved) === "auto" ? "" : voiceURIOf(opts, resolved)
+        })).then(function (r) {
+          rendered[key] = r && r.path;
+          synthDiag.done++;
+          return rendered[key];
+        });
+      };
+      return attempt().catch(function (err) {
+        var m = String(err && (err.message || err));
+        if (/cancel/i.test(m)) throw err; // user stopped: do not retry
+        // Engine still loading (cold start) or a transient drop: retry once.
+        return delay(1200).then(attempt);
+      }).then(function (path) {
+        activeRenders--;
+        return path;
+      }, function (err) {
+        activeRenders--;
+        synthDiag.failed++;
+        var m2 = String(err && (err.message || err));
+        if (synthDiag.errors.length < 5) synthDiag.errors.push(m2);
+        console.warn("[TTS] paragraph render failed:", m2);
+        throw err;
+      });
+    });
+    inFlight[key] = job;
+    job.then(function () { if (inFlight[key] === job) delete inFlight[key]; },
+             function () { if (inFlight[key] === job) delete inFlight[key]; });
+    return job;
+  }
+
+  // Warm the file cache for a chapter without playing anything: sequential
+  // renders while the user is looking at the reader, so Play starts from
+  // disk whenever the chapter was opened a few seconds earlier.
+  function prefetch(text, opts) {
+    var plugin = getFilePlugin();
+    if (!getNative() || !plugin) return;
+    opts = opts || {};
+    var layout = layoutText(text);
+    if (!layout.text) return;
+    var key = cacheKey(opts);
+    var ready = resolvedCache[key]
+      ? Promise.resolve(resolvedCache[key])
+      : resolveVoice(opts).then(function (r) { resolvedCache[key] = r; return r; });
+    ready.then(function (resolved) {
+      var units = fileUnits(layout, 0);
+      var chain = Promise.resolve();
+      units.forEach(function (u) {
+        chain = chain.then(function () {
+          return renderUnit(u.text, opts, resolved).then(function () {}, function () {});
+        });
+      });
+      return chain;
+    }).catch(function () {});
+  }
+
+  // ---- File playback ------------------------------------------------------
+
+  function audioSrc(path) {
+    try {
+      if (window.Capacitor && typeof window.Capacitor.convertFileSrc === "function") {
+        return window.Capacitor.convertFileSrc(path);
+      }
+    } catch (e) {}
+    return path;
+  }
+
+  function playFiles(myGen) {
+    var opts = ctx.opts, resolved = ctx.resolved;
+    var units = ctx.units;
+    var total = units.length;
+    ctx.mode = "file";
+    // Kick off every render now; the queue serializes them and the first
+    // paragraph is usually already done or finishes within a few seconds.
+    units.forEach(function (u) { renderUnit(u.text, opts, resolved).then(function () {}, function () {}); });
+
+    function step(i) {
+      if (myGen !== gen || !speaking || !ctx) return;
+      if (i >= total) { finish(); return; }
+      ctx.cur = i;
+      if (paused) return; // resume() re-enters step(ctx.cur)
+      var unit = units[i];
+      renderUnit(unit.text, opts, resolved).then(function (path) {
+        if (myGen !== gen || !speaking || !ctx || paused) return;
+        startAudio(i, path);
+      }, function () {
+        if (myGen !== gen || !speaking || !ctx || paused) return;
+        // This paragraph would not render: continue live from here.
+        console.warn("[TTS] falling back to live voice at paragraph", unit.para);
+        fallbackToLive(myGen, unit.start);
+      });
+    }
+
+    function startAudio(i, path) {
+      var unit = units[i];
+      var audio = new Audio(audioSrc(path));
+      ctx.audio = audio;
+      ctx.audioStarted = false;
+      audio.onended = function () {
+        if (myGen !== gen || !speaking || !ctx) return;
+        ctx.audio = null; ctx.audioStarted = false;
+        step(i + 1);
+      };
+      audio.onerror = function () {
+        if (myGen !== gen || !speaking || !ctx) return;
+        fallbackToLive(myGen, unit.start);
+      };
+      ctx.lastPara = unit.para;
+      if (opts.onprogress) opts.onprogress(i, total, unit.para);
+      var pr = audio.play();
+      if (pr && pr.then) pr.then(function () {
+        if (myGen !== gen || !ctx || ctx.audio !== audio) return;
+        ctx.audioStarted = true;
+      }, function (e) {
+        if (myGen !== gen || !speaking || paused) return;
+        console.warn("[TTS] audio play failed:", e && e.message ? e.message : e);
+        fallbackToLive(myGen, unit.start);
+      });
+      if (audio.paused === false) ctx.audioStarted = true;
+    }
+
+    step(0);
+  }
+
+  function fallbackToLive(myGen, fromAbs) {
+    if (!ctx) return;
+    if (ctx.audio) { try { ctx.audio.pause(); } catch (e) {} ctx.audio = null; ctx.audioStarted = false; }
+    ctx.mode = "live";
+    ctx.retried = false;
+    ctx.lastAbs = fromAbs || 0;
+    ctx.resumeAbs = fromAbs || 0;
+    ctx.chunks = chunksFrom(ctx.layout, fromAbs || 0);
+    ctx.cur = 0;
+    if (!ctx.chunks.length) { finish(); return; }
+    playNative(myGen);
+  }
+
+  // ---- Live playback (fallback + browser) --------------------------------
 
   function clearEnqueueTimer() {
     if (ctx && ctx.enqueueTimer) { clearTimeout(ctx.enqueueTimer); ctx.enqueueTimer = null; }
@@ -380,6 +602,11 @@ window.TTS = (function () {
   }
 
   function begin(myGen) {
+    if (getNative() && getFilePlugin()) {
+      ctx.units = fileUnits(ctx.layout, 0);
+      if (ctx.units.length) { playFiles(myGen); return; }
+      finish(); return;
+    }
     if (getNative()) playNative(myGen);
     else if (web) playWeb(myGen);
     else finish();
@@ -394,7 +621,7 @@ window.TTS = (function () {
     var key = cacheKey(opts);
     resolveVoice(opts).then(function (resolved) {
       resolvedCache[key] = resolved;
-      if (speaking || paused) return;
+      if (speaking || paused || activeRenders > 0) return; // engine busy rendering
       var vkey = (resolved && resolved.voice && resolved.voice.voiceURI) || "default";
       if (warmed[vkey]) return;
       warmed[vkey] = true;
@@ -416,8 +643,9 @@ window.TTS = (function () {
     speaking = true; paused = false;
     ctx = {
       opts: opts, resolved: null, layout: layout,
-      chunks: chunksFrom(layout, 0), cur: 0,
-      lastAbs: 0, lastPara: -1, resumeAbs: 0, retried: false
+      chunks: chunksFrom(layout, 0), units: null, cur: 0,
+      lastAbs: 0, lastPara: -1, resumeAbs: 0, retried: false,
+      mode: "pending", audio: null, audioStarted: false
     };
     var myGen = ++gen;
     var key = cacheKey(opts);
@@ -440,6 +668,7 @@ window.TTS = (function () {
 
   function finish() {
     clearEnqueueTimer();
+    if (ctx && ctx.audio) { try { ctx.audio.pause(); } catch (e) {} }
     speaking = false; paused = false; ctx = null;
     var f = doneCb; doneCb = null; if (f) f();
   }
@@ -453,28 +682,95 @@ window.TTS = (function () {
     if (!speaking || paused) return;
     paused = true;
     clearEnqueueTimer();
-    if (ctx) ctx.resumeAbs = wordBackoff(ctx.layout, ctx.lastAbs || 0, 3);
-    gen++; // invalidate the in-flight utterance callbacks
-    nativeStop();
+    gen++; // invalidate in-flight callbacks (render waits / utterance ends)
+    if (ctx && ctx.mode === "file") {
+      // Exact pause: the audio element keeps its position. Renders continue
+      // in the background (they only fill the cache; playback resumes later).
+      if (ctx.audio && !ctx.audio.paused) { try { ctx.audio.pause(); } catch (e) {} }
+    } else {
+      if (ctx) ctx.resumeAbs = wordBackoff(ctx.layout, ctx.lastAbs || 0, 3);
+      nativeStop();
+    }
   }
 
   function resume() {
     if (!speaking || !paused || !ctx) return;
     paused = false;
+    var myGen = ++gen;
+    if (ctx.mode === "file") {
+      if (ctx.audio && ctx.audioStarted) {
+        var pr = ctx.audio.play();
+        if (pr && pr.catch) pr.catch(function () {});
+        return;
+      }
+      ctx.audio = null; ctx.audioStarted = false;
+      // Re-enter file playback at the current unit with the new generation.
+      playFilesResume(myGen);
+      return;
+    }
     var from = ctx.resumeAbs || 0;
     ctx.chunks = chunksFrom(ctx.layout, from);
     ctx.cur = 0;
     ctx.retried = false;
     if (!ctx.chunks.length) { finish(); return; }
-    playNative(++gen);
+    playNative(myGen);
+  }
+
+  // Resume file playback without re-kicking renders from scratch is handled
+  // by renderUnit dedupe inside playFiles; this just re-runs it at ctx.cur.
+  function playFilesResume(myGen) {
+    var opts = ctx.opts, resolved = ctx.resolved;
+    var units = ctx.units;
+    var total = units.length;
+    function step(i) {
+      if (myGen !== gen || !speaking || !ctx) return;
+      if (i >= total) { finish(); return; }
+      ctx.cur = i;
+      if (paused) return;
+      var unit = units[i];
+      renderUnit(unit.text, opts, resolved).then(function (path) {
+        if (myGen !== gen || !speaking || !ctx || paused) return;
+        var audio = new Audio(audioSrc(path));
+        ctx.audio = audio; ctx.audioStarted = false;
+        audio.onended = function () {
+          if (myGen !== gen || !speaking || !ctx) return;
+          ctx.audio = null; ctx.audioStarted = false;
+          step(i + 1);
+        };
+        audio.onerror = function () {
+          if (myGen !== gen || !speaking || !ctx) return;
+          fallbackToLive(myGen, unit.start);
+        };
+        ctx.lastPara = unit.para;
+        if (opts.onprogress) opts.onprogress(i, total, unit.para);
+        var pr = audio.play();
+        if (pr && pr.then) pr.then(function () {
+          if (myGen === gen && ctx && ctx.audio === audio) ctx.audioStarted = true;
+        }, function () {
+          if (myGen === gen && speaking && !paused) fallbackToLive(myGen, unit.start);
+        });
+      }, function () {
+        if (myGen !== gen || !speaking || !ctx || paused) return;
+        fallbackToLive(myGen, unit.start);
+      });
+    }
+    step(ctx.cur);
   }
 
   function stop() {
     clearEnqueueTimer();
+    if (ctx && ctx.audio) { try { ctx.audio.pause(); } catch (e) {} }
+    var wasFile = !!(ctx && ctx.mode === "file");
     speaking = false; paused = false; ctx = null;
     doneCb = null; // a user stop must not fire a stale chapter-done callback later
     gen++;
     nativeStop();
+    // Cancel any in-flight render so a stopped chapter stops consuming the
+    // engine; already-rendered paragraphs stay cached for the next play.
+    if (wasFile) {
+      var plugin = getFilePlugin();
+      if (plugin) { try { plugin.stop(); } catch (e) {} }
+    }
   }
 
   function isSpeaking() { return speaking; }
@@ -484,7 +780,19 @@ window.TTS = (function () {
   return {
     speak: speak, pause: pause, resume: resume, stop: stop,
     isSpeaking: isSpeaking, isPaused: isPaused, onDone: onDone,
-    getVoices: getVoices, prime: prime,
+    getVoices: getVoices, prime: prime, prefetch: prefetch,
+    _diag: function () {
+      return {
+        synth: synthDiag,
+        mode: ctx ? ctx.mode : null,
+        cur: ctx ? ctx.cur : -1,
+        units: ctx && ctx.units ? ctx.units.length : 0,
+        renderedKeys: Object.keys(rendered).length,
+        inFlight: Object.keys(inFlight).length,
+        audio: !!(ctx && ctx.audio),
+        audioTime: ctx && ctx.audio ? ctx.audio.currentTime : null
+      };
+    },
     pickPreferredURI: function (cb) {
       if (!getNative()) { cb(null); return; }
       loadNativeVoices().then(function (list) {

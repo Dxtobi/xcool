@@ -750,7 +750,9 @@ window.Views = (function () {
 
     function playTTS() {
       var full = (t.paras || []).join("\n\n");
-      status.textContent = "Playing with the device voice";
+      // First play of a chapter renders its opening audio files first; say so
+      // until the first paragraph actually starts (onprogress below).
+      status.textContent = "Preparing voice\u2026";
       setPlaying();
       window.TTS.onDone(onChapterDone);
       window.TTS.speak(full, {
@@ -758,8 +760,9 @@ window.Views = (function () {
         pitch: Store.getPitch(),
         voiceURI: Store.getVoiceURI(),
         onprogress: function (i, total, para) {
-          // tts.js queues whole paragraphs, so "para" maps straight to the
-          // paragraph element being spoken (fall back to a ratio if absent).
+          status.textContent = "Playing with the device voice";
+          // tts.js reports the paragraph being spoken, so "para" maps straight
+          // to the paragraph element (fall back to a ratio if absent).
           var per = Math.max(1, Math.ceil(total / Math.max(1, pEls.length)));
           highlight(typeof para === "number" ? Math.min(pEls.length - 1, para)
             : Math.min(pEls.length - 1, Math.floor(i / per)));
@@ -877,6 +880,9 @@ window.Views = (function () {
     var voiceSel = selectField("Voice", [["", "Auto (best neural voice)"]], Store.getVoiceURI(), function (v) {
       Store.setVoiceURI(v);
       if (window.TTS.prime) window.TTS.prime(v);
+      if (window.TTS.prefetch) window.TTS.prefetch((t.paras || []).join("\n\n"), {
+        rate: Store.getRate(), pitch: Store.getPitch(), voiceURI: v
+      });
     });
 
     // Piper voice selector (only bundled voices are available offline)
@@ -937,8 +943,15 @@ window.Views = (function () {
     root.appendChild(settings);
     syncEngine();
 
-    // Warm the selected voice (loads the neural pack + voice list) so the first
-    // tap on Play starts speaking immediately instead of after a pause.
+    // Warm the selected voice (loads the neural pack + voice list) and start
+    // pre-rendering this chapter's paragraphs to audio files in the
+    // background, so Play is gapless (device voice) instead of stalling
+    // mid-sentence while the engine synthesizes live.
+    if (Store.getEngine() === "system" && window.TTS.prefetch) {
+      window.TTS.prefetch((t.paras || []).join("\n\n"), {
+        rate: Store.getRate(), pitch: Store.getPitch(), voiceURI: Store.getVoiceURI()
+      });
+    }
     if (Store.getEngine() === "system" && window.TTS.prime) window.TTS.prime(Store.getVoiceURI());
 
     // populate voices — selectField returns a <label> wrapping the <select>
