@@ -769,6 +769,10 @@ window.Views = (function () {
           setPlaying();
         }
       });
+      // speak() flips isSpeaking synchronously, so refresh the dock now:
+      // during the first render ("Preparing voice…") the button must already
+      // show Pause, or a second tap would pause instead of just waiting.
+      setPlaying();
     }
 
     function playViaPiper() {
