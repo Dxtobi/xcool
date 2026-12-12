@@ -1,0 +1,27 @@
+{
+  "name": "xcool — study, locked in",
+  "short_name": "xcool",
+  "description": "An offline-first study app for focused exam prep. Lessons, flashcards and audio for your courses.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#F3F4EF",
+  "theme_color": "#C9F04B",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Practice", "short_name": "Practice", "url": "./#/practice", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Listen", "short_name": "Listen", "url": "./#/readers", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Your progress", "short_name": "Progress", "url": "./#/stats", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

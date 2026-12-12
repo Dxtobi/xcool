@@ -1,0 +1,1744 @@
+{
+  "id": "artificial-intelligence",
+  "title": "Artificial Intelligence",
+  "code": "AI",
+  "short": "AI",
+  "icon": "cpu",
+  "color": "#9b6bff",
+  "big": "23 lessons · 105 questions · offline study pack",
+  "units": [
+    {
+      "id": "artificial-intelligence-u1",
+      "title": "Introduction to Artificial Intelligence",
+      "lessons": [
+        {
+          "id": "artificial-intelligence-u1-l1",
+          "title": "Introduction to Artificial Intelligence",
+          "cards": [
+            {
+              "front": "____ (AI) refers to the simulation of human intelligence in machines that are programmed to think, learn, reason, solve problems, and make decisions.",
+              "back": "Artificial Intelligence (AI) refers to the simulation of human intelligence in machines that are programmed to think, learn, reason, solve problems, and make decisions."
+            }
+          ],
+          "questions": [
+            {
+              "type": "tf",
+              "q": "Artificial Intelligence (AI) refers to the simulation of human intelligence in machines that are programmed to think, learn, reason, solve problems, and make decisions.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "mc",
+              "q": "Which topic does this lesson introduce?",
+              "options": [
+                "Introduction to Artificial Intelligence",
+                "Artificial Intelligence",
+                "Intelligence",
+                "Making"
+              ],
+              "answer": 0,
+              "explain": "This lesson introduces Introduction to Artificial Intelligence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artificial-intelligence-u2",
+      "title": "History & Evolution of AI",
+      "lessons": [
+        {
+          "id": "artificial-intelligence-u2-l1",
+          "title": "Early Foundations (1940s–1950s)",
+          "cards": [
+            {
+              "front": "What is Early Foundations (1940s?",
+              "back": "1950s) Key developments included: Development of electronic computers, Research on machine reasoning, mthematical models of intelligence Alan Turing – Proposed the concept of machine intelligence and the famous Turing Te"
+            },
+            {
+              "front": "Early Foundations (1940s",
+              "back": "1950s) Key developments included: Development of electronic computers, Research on machine reasoning, mthematical models of intelligence Alan Turing – Proposed the concept of machine intelligence and the famous Turing Te"
+            },
+            {
+              "front": "What is John McCarthy?",
+              "back": "Coined the term Artificial Intelligence in 1956"
+            },
+            {
+              "front": "John McCarthy",
+              "back": "Coined the term Artificial Intelligence in 1956"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Early Foundations (1940s?",
+              "options": [
+                "Coined the term Artificial Intelligence in 1956",
+                "Early Foundations (1940s–1950s) Key developments included: Development of electronic computers, Research on machine reasoning, mthematical models of i",
+                "John McCarthy – Coined the term Artificial Intelligence in 1956.",
+                "1950s) Key developments included: Development of electronic computers, Research on machine reasoning, mthematical models of intelligence Alan Turing –"
+              ],
+              "answer": 3,
+              "explain": "Early Foundations (1940s: 1950s) Key developments included: Development of electronic computers, Research on machine reasoning, mthematical models of intelligence Alan Turing – Proposed the concept of machine intelligence and the famous Turing Te"
+            },
+            {
+              "type": "fill",
+              "q": "John McCarthy – Coined the term Artificial ____ in 1956.",
+              "accept": [
+                "intelligence",
+                "intelligence",
+                "Intelligence"
+              ],
+              "explain": "Answer: intelligence. John McCarthy – Coined the term Artificial Intelligence in 1956."
+            },
+            {
+              "type": "tf",
+              "q": "John McCarthy – Coined the term Artificial Intelligence in 1956.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Important Contributors to Artificial turing Alan Turing – Widely regarded as one of the founding figures of computer science and artificial intelligence.",
+              "answer": false,
+              "explain": "Not quite — the material refers to intelligence, not turing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artificial-intelligence-u3",
+      "title": "Characteristics of AI",
+      "lessons": [
+        {
+          "id": "artificial-intelligence-u3-l1",
+          "title": "Acquire knowledge from data and experiences",
+          "cards": [
+            {
+              "front": "____ logical decisions based on available information.",
+              "back": "Reason Make logical decisions based on available information."
+            },
+            {
+              "front": "____ solutions to complex tasks.",
+              "back": "Solve Problems Identify solutions to complex tasks."
+            },
+            {
+              "front": "____ images, speech, and environmental inputs.",
+              "back": "Perceive Interpret images, speech, and environmental inputs."
+            }
+          ],
+          "questions": [
+            {
+              "type": "fill",
+              "q": "____ knowledge from data and experiences.",
+              "accept": [
+                "acquire",
+                "acquire",
+                "Acquire"
+              ],
+              "explain": "Answer: acquire. Acquire knowledge from data and experiences."
+            },
+            {
+              "type": "fill",
+              "q": "____ Improve performance over time.",
+              "accept": [
+                "adapt",
+                "adapt",
+                "Adapt"
+              ],
+              "explain": "Answer: adapt. Adapt Improve performance over time."
+            },
+            {
+              "type": "tf",
+              "q": "Reason Make logical decisions based on available information.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "acquire solutions to complex tasks.",
+              "answer": false,
+              "explain": "Not quite — the material refers to solve problems identify, not acquire."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artificial-intelligence-u4",
+      "title": "Types of Artificial Intelligence",
+      "lessons": [
+        {
+          "id": "artificial-intelligence-u4-l1",
+          "title": "The following are types of artificial intelligence",
+          "cards": [
+            {
+              "front": "What is following?",
+              "back": "types of artificial intelligence 4.1 Narrow AI (Weak AI) - refers to artificial intelligence systems that are designed and trained to perform specific tasks or solve particular problems"
+            },
+            {
+              "front": "following",
+              "back": "types of artificial intelligence 4.1 Narrow AI (Weak AI) - refers to artificial intelligence systems that are designed and trained to perform specific tasks or solve particular problems"
+            },
+            {
+              "front": "What is Narrow AI?",
+              "back": "the most common type of AI in use today"
+            },
+            {
+              "front": "Narrow AI",
+              "back": "the most common type of AI in use today"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is following?",
+              "options": [
+                "types of artificial intelligence 4.1 Narrow AI (Weak AI) - refers to artificial intelligence systems that are designed and trained to perform specific",
+                "the most common type of AI in use today",
+                "Siri, Google Assistant, Recommendation systems 4.2 General AI (Strong AI) - refers to a theoretical form of artificial intelligence that possesses hum",
+                "designed for specific tasks, General AI would be able to learn, understand, reason, solve problems, adapt to new situations, and apply knowledge acros"
+              ],
+              "answer": 0,
+              "explain": "following: types of artificial intelligence 4.1 Narrow AI (Weak AI) - refers to artificial intelligence systems that are designed and trained to perform specific tasks or solve particular problems"
+            },
+            {
+              "type": "fill",
+              "q": "The following are types of artificial intelligence 4.1 ____ AI (Weak AI) - refers to artificial intelligence systems that are designed and trained to perform specific tasks or solve particular problems.",
+              "accept": [
+                "narrow",
+                "narrow",
+                "Narrow"
+              ],
+              "explain": "Answer: narrow. The following are types of artificial intelligence 4.1 Narrow AI (Weak AI) - refers to artificial intelligence systems that are designed and trained to perform specific tasks or so"
+            },
+            {
+              "type": "tf",
+              "q": "Unlike human intelligence, Narrow AI cannot think, reason, or learn beyond the task for which it was created.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "It operates within a limited set of predefined functions and narrow transfer its knowledge to unrelated activities without additional programming or training.",
+              "answer": false,
+              "explain": "Not quite — the material refers to cannot, not narrow."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "following",
+                  "types of artificial intelligence 4.1 Narrow AI (Weak AI) - refers to artificial intelligen"
+                ],
+                [
+                  "Narrow AI",
+                  "the most common type of AI in use today"
+                ],
+                [
+                  "Examples",
+                  "Siri, Google Assistant, Recommendation systems 4.2 General AI (Strong AI) - refers to a th"
+                ],
+                [
+                  "Unlike Narrow AI, which",
+                  "designed for specific tasks, General AI would be able to learn, understand, reason, solve "
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "artificial-intelligence-u4-l2",
+          "title": "Types of Artificial Intelligence — Part 2",
+          "cards": [
+            {
+              "front": "What is Technical complexity: Creating human-level intelligence?",
+              "back": "an unsolved scientific and engineering challenge"
+            },
+            {
+              "front": "Technical complexity: Creating human-level intelligence",
+              "back": "an unsolved scientific and engineering challenge"
+            },
+            {
+              "front": "What is Ethical issues?",
+              "back": "Questions about fairness, accountability, transparency, and responsible use"
+            },
+            {
+              "front": "Ethical issues",
+              "back": "Questions about fairness, accountability, transparency, and responsible use"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Technical complexity: Creating human-level intelligence?",
+              "options": [
+                "an unsolved scientific and engineering challenge",
+                "Questions about fairness, accountability, transparency, and responsible use",
+                "Ensuring that General AI behaves reliably and aligns with human values",
+                "Automation of many cognitive jobs could reshape labor markets"
+              ],
+              "answer": 0,
+              "explain": "Technical complexity: Creating human-level intelligence: an unsolved scientific and engineering challenge"
+            },
+            {
+              "type": "fill",
+              "q": "Safety and control: Ensuring that ____ AI behaves reliably and aligns with human values.",
+              "accept": [
+                "general",
+                "general",
+                "General"
+              ],
+              "explain": "Answer: general. Safety and control: Ensuring that General AI behaves reliably and aligns with human values."
+            },
+            {
+              "type": "tf",
+              "q": "Can perform any intellectual task that a human can perform.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Learns and applies knowledge general multiple disciplines.",
+              "answer": false,
+              "explain": "Not quite — the material refers to across, not general."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Technical complexity: Creating human-level intelligence",
+                  "an unsolved scientific and engineering challenge"
+                ],
+                [
+                  "Ethical issues",
+                  "Questions about fairness, accountability, transparency, and responsible use"
+                ],
+                [
+                  "Safety and control",
+                  "Ensuring that General AI behaves reliably and aligns with human values"
+                ],
+                [
+                  "Employment impact",
+                  "Automation of many cognitive jobs could reshape labor markets"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "artificial-intelligence-u4-l3",
+          "title": "Types of Artificial Intelligence — Part 3",
+          "cards": [
+            {
+              "front": "What is Today's AI systems?",
+              "back": "examples of Narrow AI, designed for specific tasks, rather than possessing broad or superhuman intelligence"
+            },
+            {
+              "front": "Today's AI systems",
+              "back": "examples of Narrow AI, designed for specific tasks, rather than possessing broad or superhuman intelligence"
+            },
+            {
+              "front": "What is Solves problems that?",
+              "back": "beyond current human capabilities"
+            },
+            {
+              "front": "Solves problems that",
+              "back": "beyond current human capabilities"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Today's AI systems?",
+              "options": [
+                "Developing methods to ensure humans remain able to guide and oversee highly capable AI systems",
+                "examples of Narrow AI, designed for specific tasks, rather than possessing broad or superhuman intelligence",
+                "beyond current human capabilities",
+                "Determining how such systems should make decisions that affect people and society"
+              ],
+              "answer": 1,
+              "explain": "Today's AI systems: examples of Narrow AI, designed for specific tasks, rather than possessing broad or superhuman intelligence"
+            },
+            {
+              "type": "fill",
+              "q": "At present, ____ AI does not exist and remains a theoretical concept.",
+              "accept": [
+                "super",
+                "super",
+                "Super"
+              ],
+              "explain": "Answer: super. At present, Super AI does not exist and remains a theoretical concept."
+            },
+            {
+              "type": "tf",
+              "q": "At present, Super AI does not exist and remains a theoretical concept.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Today's AI super are examples of Narrow AI, designed for specific tasks, rather than possessing broad or superhuman intelligence.",
+              "answer": false,
+              "explain": "Not quite — the material refers to systems, not super."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Today's AI systems",
+                  "examples of Narrow AI, designed for specific tasks, rather than possessing broad or superh"
+                ],
+                [
+                  "Solves problems that",
+                  "beyond current human capabilities"
+                ],
+                [
+                  "Ethical Issues",
+                  "Determining how such systems should make decisions that affect people and society"
+                ],
+                [
+                  "Control",
+                  "Developing methods to ensure humans remain able to guide and oversee highly capable AI sys"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artificial-intelligence-u5",
+      "title": "Branches of Artificial Intelligence",
+      "lessons": [
+        {
+          "id": "artificial-intelligence-u5-l1",
+          "title": "The following are branching of AI",
+          "cards": [
+            {
+              "front": "What is following?",
+              "back": "branching of AI Machine Learning (ML) is a branch of Artificial Intelligence (AI) that enables computers and software systems to learn from data and improve their performance without being explicitly programmed for every"
+            },
+            {
+              "front": "following",
+              "back": "branching of AI Machine Learning (ML) is a branch of Artificial Intelligence (AI) that enables computers and software systems to learn from data and improve their performance without being explicitly programmed for every"
+            },
+            {
+              "front": "What is As they?",
+              "back": "exposed to more high-quality data, they can often improve their accuracy and performance over time"
+            },
+            {
+              "front": "As they",
+              "back": "exposed to more high-quality data, they can often improve their accuracy and performance over time"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is following?",
+              "options": [
+                "branching of AI Machine Learning (ML) is a branch of Artificial Intelligence (AI) that enables computers and software systems to learn from data and i",
+                "exposed to more high-quality data, they can often improve their accuracy and performance over time",
+                "one of the most important technologies driving modern AI applications and is widely used in industries such as healthcare, finance, transportation, ed",
+                "Clean, organize, and format the data by removing errors, duplicates, and missing values"
+              ],
+              "answer": 0,
+              "explain": "following: branching of AI Machine Learning (ML) is a branch of Artificial Intelligence (AI) that enables computers and software systems to learn from data and improve their performance without being explicitly programmed for every"
+            },
+            {
+              "type": "fill",
+              "q": "The following are branching of AI Machine ____ (ML) is a branch of Artificial Intelligence (AI) that enables computers and software systems to learn from data and improve their performance without being explicitly programmed for every task.",
+              "accept": [
+                "learning",
+                "learning",
+                "Learning"
+              ],
+              "explain": "Answer: learning. The following are branching of AI Machine Learning (ML) is a branch of Artificial Intelligence (AI) that enables computers and software systems to learn from data and improve their"
+            },
+            {
+              "type": "tf",
+              "q": "Traditional computer programs require detailed instructions for every situation.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "In contrast, machine machine systems learn from examples and experience.",
+              "answer": false,
+              "explain": "Not quite — the material refers to learning, not machine."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "following",
+                  "branching of AI Machine Learning (ML) is a branch of Artificial Intelligence (AI) that ena"
+                ],
+                [
+                  "As they",
+                  "exposed to more high-quality data, they can often improve their accuracy and performance o"
+                ],
+                [
+                  "Machine learning",
+                  "one of the most important technologies driving modern AI applications and is widely used i"
+                ],
+                [
+                  "Data Preparation",
+                  "Clean, organize, and format the data by removing errors, duplicates, and missing values"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "artificial-intelligence-u5-l2",
+          "title": "Branches of Artificial Intelligence — Part 2",
+          "cards": [
+            {
+              "front": "What is Email Filtering?",
+              "back": "Spam filters automatically identify unwanted emails"
+            },
+            {
+              "front": "Email Filtering",
+              "back": "Spam filters automatically identify unwanted emails"
+            },
+            {
+              "front": "What is Social Media Analysis?",
+              "back": "Businesses analyze customer opinions and trends using sentiment analysis"
+            },
+            {
+              "front": "Social Media Analysis",
+              "back": "Businesses analyze customer opinions and trends using sentiment analysis"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Email Filtering?",
+              "options": [
+                "Spam filters automatically identify unwanted emails",
+                "Businesses analyze customer opinions and trends using sentiment analysis",
+                "NLP extracts useful information from electronic health records and medical reports",
+                "Intelligent tutoring systems provide personalized feedback and language-learning support"
+              ],
+              "answer": 0,
+              "explain": "Email Filtering: Spam filters automatically identify unwanted emails"
+            },
+            {
+              "type": "fill",
+              "q": "The goal of ____ vision is to allow machines to \"see\" and understand the visual world in a way that is similar to human vision.",
+              "accept": [
+                "computer",
+                "computer",
+                "Computer"
+              ],
+              "explain": "Answer: computer. The goal of computer vision is to allow machines to \"see\" and understand the visual world in a way that is similar to human vision."
+            },
+            {
+              "type": "tf",
+              "q": "Email Filtering – Spam filters automatically identify unwanted emails.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Social Media computer – Businesses analyze customer opinions and trends using sentiment analysis.",
+              "answer": false,
+              "explain": "Not quite — the material refers to analysis, not computer."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Email Filtering",
+                  "Spam filters automatically identify unwanted emails"
+                ],
+                [
+                  "Social Media Analysis",
+                  "Businesses analyze customer opinions and trends using sentiment analysis"
+                ],
+                [
+                  "Healthcare",
+                  "NLP extracts useful information from electronic health records and medical reports"
+                ],
+                [
+                  "Education",
+                  "Intelligent tutoring systems provide personalized feedback and language-learning support"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "artificial-intelligence-u5-l3",
+          "title": "Branches of Artificial Intelligence — Part 3",
+          "cards": [
+            {
+              "front": "What is Robotics?",
+              "back": "an interdisciplinary field that combines Artificial Intelligence (AI), mechanical engineering, electrical engineering, electronics, and computer science to design, build, and operate robots capable of performing tasks au"
+            },
+            {
+              "front": "Robotics",
+              "back": "an interdisciplinary field that combines Artificial Intelligence (AI), mechanical engineering, electrical engineering, electronics, and computer science to design, build, and operate robots capable of performing tasks au"
+            },
+            {
+              "front": "What is Explore environments that?",
+              "back": "inaccessible or dangerous for humans, including planets, moons, and space stations"
+            },
+            {
+              "front": "Explore environments that",
+              "back": "inaccessible or dangerous for humans, including planets, moons, and space stations"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Robotics?",
+              "options": [
+                "inaccessible or dangerous for humans, including planets, moons, and space stations",
+                "integrated into robotics, robots become more autonomous, adaptable, and capable of performing complex tasks in changing environments",
+                "Reduces human error in image analysis.",
+                "an interdisciplinary field that combines Artificial Intelligence (AI), mechanical engineering, electrical engineering, electronics, and computer scien"
+              ],
+              "answer": 3,
+              "explain": "Robotics: an interdisciplinary field that combines Artificial Intelligence (AI), mechanical engineering, electrical engineering, electronics, and computer science to design, build, and operate robots capable of performing tasks au"
+            },
+            {
+              "type": "fill",
+              "q": "When integrated with AI, ____ can perceive their environment, make decisions, learn from experience, and perform tasks with greater accuracy, efficiency, and adaptability.",
+              "accept": [
+                "robots",
+                "robots",
+                "Robots"
+              ],
+              "explain": "Answer: robots. When integrated with AI, robots can perceive their environment, make decisions, learn from experience, and perform tasks with greater accuracy, efficiency, and adaptability."
+            },
+            {
+              "type": "tf",
+              "q": "Improves productivity in industries such as healthcare and manufacturing.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Limitations of Computer robots Requires large amounts of high-quality training data.",
+              "answer": false,
+              "explain": "Not quite — the material refers to vision, not robots."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Robotics",
+                  "an interdisciplinary field that combines Artificial Intelligence (AI), mechanical engineer"
+                ],
+                [
+                  "Explore environments that",
+                  "inaccessible or dangerous for humans, including planets, moons, and space stations"
+                ],
+                [
+                  "However, when AI",
+                  "integrated into robotics, robots become more autonomous, adaptable, and capable of perform"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artificial-intelligence-u7",
+      "title": "Benefits & Challenges of AI",
+      "lessons": [
+        {
+          "id": "artificial-intelligence-u7-l1",
+          "title": "Challenges of Artificial Intelligence",
+          "cards": [
+            {
+              "front": "Key idea: Challenges of Artificial Intelligence",
+              "back": "Increased Efficiency - AI can perform tasks faster than humans."
+            },
+            {
+              "front": "Improved Accuracy - ____ human error in repetitive tasks.",
+              "back": "Improved Accuracy - Reduces human error in repetitive tasks."
+            },
+            {
+              "front": "____ - Handles routine and repetitive activities.",
+              "back": "Automation - Handles routine and repetitive activities."
+            }
+          ],
+          "questions": [
+            {
+              "type": "fill",
+              "q": "____ - Handles routine and repetitive activities.",
+              "accept": [
+                "automation",
+                "automation",
+                "Automation"
+              ],
+              "explain": "Answer: automation. Automation - Handles routine and repetitive activities."
+            },
+            {
+              "type": "fill",
+              "q": "24/7 Availability - AI ____ can operate continuously.",
+              "accept": [
+                "systems",
+                "systems",
+                "Systems"
+              ],
+              "explain": "Answer: systems. 24/7 Availability - AI systems can operate continuously."
+            },
+            {
+              "type": "tf",
+              "q": "Increased Efficiency - AI can perform tasks faster than humans.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Improved Accuracy - automation human error in repetitive tasks.",
+              "answer": false,
+              "explain": "Not quite — the material refers to reduces, not automation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artificial-intelligence-u8",
+      "title": "Ethics in Artificial Intelligence",
+      "lessons": [
+        {
+          "id": "artificial-intelligence-u8-l1",
+          "title": "Privacy - Protecting personal information",
+          "cards": [
+            {
+              "front": "What is Future of Artificial Intelligence?",
+              "back": "AI Future trends include: Advanced generative AI, Autonomous systems, AI-assisted healthcare, Smart cities, Human-AI collaboration, Explainable AI, Sustainable AI technologies AI is expected to continue transforming indu"
+            },
+            {
+              "front": "Future of Artificial Intelligence",
+              "back": "AI Future trends include: Advanced generative AI, Autonomous systems, AI-assisted healthcare, Smart cities, Human-AI collaboration, Explainable AI, Sustainable AI technologies AI is expected to continue transforming indu"
+            },
+            {
+              "front": "What is What ethical concerns?",
+              "back": "associated with AI?"
+            },
+            {
+              "front": "What ethical concerns",
+              "back": "associated with AI?"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Future of Artificial Intelligence?",
+              "options": [
+                "AI Future trends include: Advanced generative AI, Autonomous systems, AI-assisted healthcare, Smart cities, Human-AI collaboration, Explainable AI, Su",
+                "associated with AI?",
+                "designed to make decisions, solve problems, and perform tasks autonomously or semi-autonomously",
+                "anything that can perceive its environment through sensors and act upon that environment through actuators"
+              ],
+              "answer": 0,
+              "explain": "Future of Artificial Intelligence: AI Future trends include: Advanced generative AI, Autonomous systems, AI-assisted healthcare, Smart cities, Human-AI collaboration, Explainable AI, Sustainable AI technologies AI is expected to continue transforming indu"
+            },
+            {
+              "type": "fill",
+              "q": "Discuss the ____ opportunities and challenges of AI.",
+              "accept": [
+                "future",
+                "future",
+                "Future"
+              ],
+              "explain": "Answer: future. Discuss the future opportunities and challenges of AI."
+            },
+            {
+              "type": "tf",
+              "q": "Transparency - Understanding how AI makes decisions.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "future -Determining responsibility for AI actions.",
+              "answer": false,
+              "explain": "Not quite — the material refers to accountability, not future."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Future of Artificial Intelligence",
+                  "AI Future trends include: Advanced generative AI, Autonomous systems, AI-assisted healthca"
+                ],
+                [
+                  "What ethical concerns",
+                  "associated with AI?"
+                ],
+                [
+                  "In Artificial Intelligence, agents",
+                  "designed to make decisions, solve problems, and perform tasks autonomously or semi-autonom"
+                ],
+                [
+                  "agent",
+                  "anything that can perceive its environment through sensors and act upon that environment t"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artificial-intelligence-u9",
+      "title": "Intelligent Agents",
+      "lessons": [
+        {
+          "id": "artificial-intelligence-u9-l1",
+          "title": "Agent: AI decision-making system",
+          "cards": [
+            {
+              "front": "What is Examples?",
+              "back": "Cameras, Microphones, Temperature sensors, GPS devices Agent Program: - Processes inputs and determines appropriate actions"
+            },
+            {
+              "front": "Examples",
+              "back": "Cameras, Microphones, Temperature sensors, GPS devices Agent Program: - Processes inputs and determines appropriate actions"
+            },
+            {
+              "front": "What is Functions?",
+              "back": "Decision-making, Problem-solving, Learning Knowledge Base - Stores information used by the agent"
+            },
+            {
+              "front": "Functions",
+              "back": "Decision-making, Problem-solving, Learning Knowledge Base - Stores information used by the agent"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Examples?",
+              "options": [
+                "Cameras, Microphones, Temperature sensors, GPS devices Agent Program: - Processes inputs and determines appropriate actions",
+                "Decision-making, Problem-solving, Learning Knowledge Base - Stores information used by the agent",
+                "Maps perceptions to actions",
+                "Characteristics of Intelligent Agents 3.1 Autonomy - The agent operates without constant human intervention."
+              ],
+              "answer": 0,
+              "explain": "Examples: Cameras, Microphones, Temperature sensors, GPS devices Agent Program: - Processes inputs and determines appropriate actions"
+            },
+            {
+              "type": "fill",
+              "q": "3.3 Proactiveness - The ____ takes initiative to achieve goals.",
+              "accept": [
+                "agent",
+                "agent",
+                "Agent"
+              ],
+              "explain": "Answer: agent. 3.3 Proactiveness - The agent takes initiative to achieve goals."
+            },
+            {
+              "type": "tf",
+              "q": "Characteristics of Intelligent Agents 3.1 Autonomy - The agent operates without constant human intervention.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Examples",
+                  "Cameras, Microphones, Temperature sensors, GPS devices Agent Program: - Processes inputs a"
+                ],
+                [
+                  "Functions",
+                  "Decision-making, Problem-solving, Learning Knowledge Base - Stores information used by the"
+                ],
+                [
+                  "Agent Function",
+                  "Maps perceptions to actions"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "artificial-intelligence-u9-l2",
+          "title": "Intelligent Agents — Part 2",
+          "cards": [
+            {
+              "front": "What is AI systems often employ intelligent agents to?",
+              "back": "Examples include: Virtual assistants, Autonomous robots, Recommendation systems, Self-driving cars 12"
+            },
+            {
+              "front": "AI systems often employ intelligent agents to",
+              "back": "Examples include: Virtual assistants, Autonomous robots, Recommendation systems, Self-driving cars 12"
+            },
+            {
+              "front": "Ride-sharing ____ selecting optimal routes.",
+              "back": "Ride-sharing applications selecting optimal routes."
+            },
+            {
+              "front": "Email spam filters ____ from user feedback.",
+              "back": "Email spam filters learning from user feedback."
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is AI systems often employ intelligent agents to?",
+              "options": [
+                "Email spam filters learning from user feedback.",
+                "Examples include: Virtual assistants, Autonomous robots, Recommendation systems, Self-driving cars 12",
+                "Ride-sharing applications selecting optimal routes.",
+                "Improve performance through experience."
+              ],
+              "answer": 1,
+              "explain": "AI systems often employ intelligent agents to: Examples include: Virtual assistants, Autonomous robots, Recommendation systems, Self-driving cars 12"
+            },
+            {
+              "type": "fill",
+              "q": "Applications of Intelligent ____ Product recommendation systems 9.",
+              "accept": [
+                "agents",
+                "agents",
+                "Agents"
+              ],
+              "explain": "Answer: agents. Applications of Intelligent Agents Product recommendation systems 9."
+            },
+            {
+              "type": "tf",
+              "q": "Ride-sharing applications selecting optimal routes.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Structure of a Learning Agent A learning agent contains four major components: agents Element Selects actions.",
+              "answer": false,
+              "explain": "Not quite — the material refers to performance, not agents."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artificial-intelligence-u10",
+      "title": "Search & Problem Solving",
+      "lessons": [
+        {
+          "id": "artificial-intelligence-u10-l1",
+          "title": "Initial State: Current location",
+          "cards": [
+            {
+              "front": "What is search problem?",
+              "back": "a problem in which an AI agent must find a path or sequence of actions from an initial state to a goal state"
+            },
+            {
+              "front": "search problem",
+              "back": "a problem in which an AI agent must find a path or sequence of actions from an initial state to a goal state"
+            },
+            {
+              "front": "What is Initial State?",
+              "back": "Current location Goal State: Desired destination Actions: Roads and routes available Solution: Shortest or fastest route Problem-solving by search involves systematically exploring possible states until a solution is fou"
+            },
+            {
+              "front": "Initial State",
+              "back": "Current location Goal State: Desired destination Actions: Roads and routes available Solution: Shortest or fastest route Problem-solving by search involves systematically exploring possible states until a solution is fou"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is search problem?",
+              "options": [
+                "to find a path from the initial node to the goal node",
+                "A search problem is a problem in which an AI agent must find a path or sequence of actions from an initial state to a goal state.",
+                "a problem in which an AI agent must find a path or sequence of actions from an initial state to a goal state",
+                "Current location Goal State: Desired destination Actions: Roads and routes available Solution: Shortest or fastest route Problem-solving by search inv"
+              ],
+              "answer": 2,
+              "explain": "search problem: a problem in which an AI agent must find a path or sequence of actions from an initial state to a goal state"
+            },
+            {
+              "type": "fill",
+              "q": "A ____ problem is a problem in which an AI agent must find a path or sequence of actions from an initial state to a goal state.",
+              "accept": [
+                "search",
+                "search",
+                "Search"
+              ],
+              "explain": "Answer: search. A search problem is a problem in which an AI agent must find a path or sequence of actions from an initial state to a goal state."
+            },
+            {
+              "type": "tf",
+              "q": "A search problem is a problem in which an AI agent must find a path or sequence of actions from an initial state to a goal state.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Steps in Problem Solving by example Search for a path to the goal.",
+              "answer": false,
+              "explain": "Not quite — the material refers to search, not example."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "search problem",
+                  "a problem in which an AI agent must find a path or sequence of actions from an initial sta"
+                ],
+                [
+                  "Initial State",
+                  "Current location Goal State: Desired destination Actions: Roads and routes available Solut"
+                ],
+                [
+                  "objective",
+                  "to find a path from the initial node to the goal node"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "artificial-intelligence-u10-l2",
+          "title": "Search & Problem Solving — Part 2",
+          "cards": [
+            {
+              "front": "What is Step 2?",
+              "back": "Specify Initial State - Determine the starting point"
+            },
+            {
+              "front": "Step 2",
+              "back": "Specify Initial State - Determine the starting point"
+            },
+            {
+              "front": "What is Step 3?",
+              "back": "Define Actions - List available operations"
+            },
+            {
+              "front": "Step 3",
+              "back": "Define Actions - List available operations"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Step 2?",
+              "options": [
+                "Specify Initial State - Determine the starting point",
+                "Define Actions - List available operations",
+                "Define Goal State - Specify the desired outcome",
+                "Define Cost Function - Measure solution quality"
+              ],
+              "answer": 0,
+              "explain": "Step 2: Specify Initial State - Determine the starting point"
+            },
+            {
+              "type": "fill",
+              "q": "Examples of Problem Solving by ____ Problem: Find the shortest route between two cities.",
+              "accept": [
+                "search",
+                "search",
+                "Search"
+              ],
+              "explain": "Answer: search. Examples of Problem Solving by Search Problem: Find the shortest route between two cities."
+            },
+            {
+              "type": "tf",
+              "q": "Never overestimate actual cost (for optimality) Number of misplaced tiles in a puzzle 11.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Problem Formulation in AI problem - To solve a problem using search: Step 1: Define the State Space - Identify all possible states.",
+              "answer": false,
+              "explain": "Not quite — the material refers to search, not problem."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Step 2",
+                  "Specify Initial State - Determine the starting point"
+                ],
+                [
+                  "Step 3",
+                  "Define Actions - List available operations"
+                ],
+                [
+                  "Step 4",
+                  "Define Goal State - Specify the desired outcome"
+                ],
+                [
+                  "Step 5",
+                  "Define Cost Function - Measure solution quality"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artificial-intelligence-u11",
+      "title": "AI Program Structures",
+      "lessons": [
+        {
+          "id": "artificial-intelligence-u11-l1",
+          "title": "Major Structures Used in AI Programs",
+          "cards": [
+            {
+              "front": "What is AI program structures?",
+              "back": "frameworks or models used to store knowledge, process information, and generate intelligent behavior"
+            },
+            {
+              "front": "AI program structures",
+              "back": "frameworks or models used to store knowledge, process information, and generate intelligent behavior"
+            },
+            {
+              "front": "What is robot moving through rooms?",
+              "back": "Room A → Room B → Room C Semantic networks represent knowledge using nodes and relationships"
+            },
+            {
+              "front": "robot moving through rooms",
+              "back": "Room A → Room B → Room C Semantic networks represent knowledge using nodes and relationships"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is AI program structures?",
+              "options": [
+                "Room A → Room B → Room C Semantic networks represent knowledge using nodes and relationships",
+                "a → Animal Animal → has → Life Easy visualization of relationships Natural Language Processing (NLP) Frames are data structures used to represent ster",
+                "Earth is a planet",
+                "frameworks or models used to store knowledge, process information, and generate intelligent behavior"
+              ],
+              "answer": 3,
+              "explain": "AI program structures: frameworks or models used to store knowledge, process information, and generate intelligent behavior"
+            },
+            {
+              "type": "fill",
+              "q": "AI program ____ are frameworks or models used to store knowledge, process information, and generate intelligent behavior.",
+              "accept": [
+                "structures",
+                "structures",
+                "Structures"
+              ],
+              "explain": "Answer: structures. AI program structures are frameworks or models used to store knowledge, process information, and generate intelligent behavior."
+            },
+            {
+              "type": "tf",
+              "q": "AI program structures are frameworks or models used to store knowledge, process information, and generate intelligent behavior.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Major room Used in AI Programs The major structures commonly used in AI programs include: A rule-based system uses a set of IF–THEN rules to make decisions.",
+              "answer": false,
+              "explain": "Not quite — the material refers to structures, not room."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "AI program structures",
+                  "frameworks or models used to store knowledge, process information, and generate intelligen"
+                ],
+                [
+                  "robot moving through rooms",
+                  "Room A → Room B → Room C Semantic networks represent knowledge using nodes and relationshi"
+                ],
+                [
+                  "Dog →",
+                  "a → Animal Animal → has → Life Easy visualization of relationships Natural Language Proces"
+                ],
+                [
+                  "Knowledge Base",
+                  "Earth is a planet"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "artificial-intelligence-u11-l2",
+          "title": "AI Program Structures — Part 2",
+          "cards": [
+            {
+              "front": "What is For example, we understand that a dog?",
+              "back": "an animal, that animals can eat, and that a dog can bark"
+            },
+            {
+              "front": "For example, we understand that a dog",
+              "back": "an animal, that animals can eat, and that a dog can bark"
+            },
+            {
+              "front": "What is Knowledge representation (KR)?",
+              "back": "a major area of AI that focuses on developing methods for storing and organizing information so that intelligent systems can use it to perform tasks"
+            },
+            {
+              "front": "Knowledge representation (KR)",
+              "back": "a major area of AI that focuses on developing methods for storing and organizing information so that intelligent systems can use it to perform tasks"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is For example, we understand that a dog?",
+              "options": [
+                "a major area of AI that focuses on developing methods for storing and organizing information so that intelligent systems can use it to perform tasks",
+                "Store information: AI systems can store facts, concepts, rules, and relationships about a particular domain",
+                "Knowledge representation allows AI systems to derive new information from existing facts and rules",
+                "an animal, that animals can eat, and that a dog can bark"
+              ],
+              "answer": 3,
+              "explain": "For example, we understand that a dog: an animal, that animals can eat, and that a dog can bark"
+            },
+            {
+              "type": "fill",
+              "q": "____ bases and rules must be updated regularly.",
+              "accept": [
+                "knowledge",
+                "knowledge",
+                "Knowledge"
+              ],
+              "explain": "Answer: knowledge. Knowledge bases and rules must be updated regularly."
+            },
+            {
+              "type": "tf",
+              "q": "Challenges of AI Structures Some structures require extensive design.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "For example, we understand that a dog",
+                  "an animal, that animals can eat, and that a dog can bark"
+                ],
+                [
+                  "Knowledge representation (KR)",
+                  "a major area of AI that focuses on developing methods for storing and organizing informati"
+                ],
+                [
+                  "Knowledge representation enables AI systems to",
+                  "Store information: AI systems can store facts, concepts, rules, and relationships about a "
+                ],
+                [
+                  "Make logical inferences",
+                  "Knowledge representation allows AI systems to derive new information from existing facts a"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artificial-intelligence-u12",
+      "title": "Semantic Networks",
+      "lessons": [
+        {
+          "id": "artificial-intelligence-u12-l1",
+          "title": "Semantic Networks",
+          "cards": [
+            {
+              "front": "What is Semantic Network (Semantic Net)?",
+              "back": "a graphical method of representing knowledge in which concepts, objects, or entities are represented as nodes, while the relationships between those concepts are represented as links or arcs"
+            },
+            {
+              "front": "Semantic Network (Semantic Net)",
+              "back": "a graphical method of representing knowledge in which concepts, objects, or entities are represented as nodes, while the relationships between those concepts are represented as links or arcs"
+            },
+            {
+              "front": "What is main idea behind a semantic network?",
+              "back": "that knowledge does not exist as isolated facts"
+            },
+            {
+              "front": "main idea behind a semantic network",
+              "back": "that knowledge does not exist as isolated facts"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Semantic Network (Semantic Net)?",
+              "options": [
+                "that knowledge does not exist as isolated facts",
+                "connected to one another through meaningful relationships",
+                "an animal, an animal is a living thing, and a dog has a tail can be represented as: Animal ── IS-A ─────> Living Thing This structure makes it easier ",
+                "a graphical method of representing knowledge in which concepts, objects, or entities are represented as nodes, while the relationships between those c"
+              ],
+              "answer": 3,
+              "explain": "Semantic Network (Semantic Net): a graphical method of representing knowledge in which concepts, objects, or entities are represented as nodes, while the relationships between those concepts are represented as links or arcs"
+            },
+            {
+              "type": "fill",
+              "q": "The main idea behind a ____ network is that knowledge does not exist as isolated facts.",
+              "accept": [
+                "semantic",
+                "semantic",
+                "Semantic"
+              ],
+              "explain": "Answer: semantic. The main idea behind a semantic network is that knowledge does not exist as isolated facts."
+            },
+            {
+              "type": "tf",
+              "q": "The main idea behind a semantic network is that knowledge does not exist as isolated facts.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Instead, semantic are connected to one another through meaningful relationships.",
+              "answer": false,
+              "explain": "Not quite — the material refers to concepts, not semantic."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Semantic Network (Semantic Net)",
+                  "a graphical method of representing knowledge in which concepts, objects, or entities are r"
+                ],
+                [
+                  "main idea behind a semantic network",
+                  "that knowledge does not exist as isolated facts"
+                ],
+                [
+                  "Instead, concepts",
+                  "connected to one another through meaningful relationships"
+                ],
+                [
+                  "For example, the knowledge that a dog",
+                  "an animal, an animal is a living thing, and a dog has a tail can be represented as: Animal"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "artificial-intelligence-u12-l2",
+          "title": "Semantic Networks — Part 2",
+          "cards": [
+            {
+              "front": "What is Inheritance in Semantic Networks Inheritance?",
+              "back": "an important reasoning mechanism in semantic networks"
+            },
+            {
+              "front": "Inheritance in Semantic Networks Inheritance",
+              "back": "an important reasoning mechanism in semantic networks"
+            },
+            {
+              "front": "What is main principle?",
+              "back": "that when one concept is connected to another using an IS-A relationship, the more specific concept may inherit properties associated with the more general concept"
+            },
+            {
+              "front": "main principle",
+              "back": "that when one concept is connected to another using an IS-A relationship, the more specific concept may inherit properties associated with the more general concept"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Inheritance in Semantic Networks Inheritance?",
+              "options": [
+                "that when one concept is connected to another using an IS-A relationship, the more specific concept may inherit properties associated with the more ge",
+                "an example of knowledge inheritance",
+                "A clearer hierarchical representation is: From this structure, the Eagle inherits properties from the concepts above it",
+                "an important reasoning mechanism in semantic networks"
+              ],
+              "answer": 3,
+              "explain": "Inheritance in Semantic Networks Inheritance: an important reasoning mechanism in semantic networks"
+            },
+            {
+              "type": "fill",
+              "q": "Consider the following ____ network: A clearer hierarchical representation is: From this structure, the Eagle inherits properties from the concepts above it.",
+              "accept": [
+                "semantic",
+                "semantic",
+                "Semantic"
+              ],
+              "explain": "Answer: semantic. Consider the following semantic network: A clearer hierarchical representation is: From this structure, the Eagle inherits properties from the concepts above it."
+            },
+            {
+              "type": "tf",
+              "q": "The network can therefore represent a chain of related events.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Inheritance in relationships Networks Inheritance is an important reasoning mechanism in semantic networks.",
+              "answer": false,
+              "explain": "Not quite — the material refers to semantic, not relationships."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Inheritance in Semantic Networks Inheritance",
+                  "an important reasoning mechanism in semantic networks"
+                ],
+                [
+                  "main principle",
+                  "that when one concept is connected to another using an IS-A relationship, the more specifi"
+                ],
+                [
+                  "Therefore, the system can infer that: This",
+                  "an example of knowledge inheritance"
+                ],
+                [
+                  "Consider the following semantic network",
+                  "A clearer hierarchical representation is: From this structure, the Eagle inherits properti"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "artificial-intelligence-u12-l3",
+          "title": "Semantic Networks — Part 3",
+          "cards": [
+            {
+              "front": "What is Scientific knowledge management The fundamental idea?",
+              "back": "closely related to the semantic-network concept: knowledge is represented as interconnected entities and meaningful relationships"
+            },
+            {
+              "front": "Scientific knowledge management The fundamental idea",
+              "back": "closely related to the semantic-network concept: knowledge is represented as interconnected entities and meaningful relationships"
+            },
+            {
+              "front": "What is idea of representing knowledge as?",
+              "back": "Entities + Relationships + Properties continues to be used in knowledge graphs, ontologies, semantic databases, and other AI systems"
+            },
+            {
+              "front": "idea of representing knowledge as",
+              "back": "Entities + Relationships + Properties continues to be used in knowledge graphs, ontologies, semantic databases, and other AI systems"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Scientific knowledge management The fundamental idea?",
+              "options": [
+                "an important technique for knowledge representation in Artificial Intelligence",
+                "connected, making it possible for an AI system to use existing relationships to derive new information",
+                "closely related to the semantic-network concept: knowledge is represented as interconnected entities and meaningful relationships",
+                "Entities + Relationships + Properties continues to be used in knowledge graphs, ontologies, semantic databases, and other AI systems"
+              ],
+              "answer": 2,
+              "explain": "Scientific knowledge management The fundamental idea: closely related to the semantic-network concept: knowledge is represented as interconnected entities and meaningful relationships"
+            },
+            {
+              "type": "fill",
+              "q": "Scientific knowledge management The fundamental idea is closely related to the ____-network concept: knowledge is represented as interconnected entities and meaningful relationships.",
+              "accept": [
+                "semantic",
+                "semantic",
+                "Semantic"
+              ],
+              "explain": "Answer: semantic. Scientific knowledge management The fundamental idea is closely related to the semantic-network concept: knowledge is represented as interconnected entities and meaningful relation"
+            },
+            {
+              "type": "tf",
+              "q": "Scientific knowledge management The fundamental idea is closely related to the semantic-network concept: knowledge is represented as interconnected entities and meaningful relationships.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Importance of knowledge Networks in Modern AI Although semantic networks are an older knowledge representation technique, their fundamental principles remain relevant in modern AI.",
+              "answer": false,
+              "explain": "Not quite — the material refers to semantic, not knowledge."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Scientific knowledge management The fundamental idea",
+                  "closely related to the semantic-network concept: knowledge is represented as interconnecte"
+                ],
+                [
+                  "idea of representing knowledge as",
+                  "Entities + Relationships + Properties continues to be used in knowledge graphs, ontologies"
+                ],
+                [
+                  "Semantic networks",
+                  "an important technique for knowledge representation in Artificial Intelligence"
+                ],
+                [
+                  "show how facts",
+                  "connected, making it possible for an AI system to use existing relationships to derive new"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artificial-intelligence-u13",
+      "title": "Frames, NLP & Expert Systems",
+      "lessons": [
+        {
+          "id": "artificial-intelligence-u13-l1",
+          "title": "Information Management Systems",
+          "cards": [
+            {
+              "front": "What is Frame?",
+              "back": "a data structure used for representing knowledge about an object, event, situation, or concept"
+            },
+            {
+              "front": "Frame",
+              "back": "a data structure used for representing knowledge about an object, event, situation, or concept"
+            },
+            {
+              "front": "What is Knowledge?",
+              "back": "stored in an organized manner"
+            },
+            {
+              "front": "Knowledge",
+              "back": "stored in an organized manner"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Frame?",
+              "options": [
+                "stored in an organized manner",
+                "a branch of AI that enables computers to understand, interpret, analyze, and generate human language",
+                "an AI program designed to simulate the decision-making ability of a human expert in a specific domain",
+                "a data structure used for representing knowledge about an object, event, situation, or concept"
+              ],
+              "answer": 3,
+              "explain": "Frame: a data structure used for representing knowledge about an object, event, situation, or concept"
+            },
+            {
+              "type": "fill",
+              "q": "____ systems use stored knowledge and reasoning techniques to solve problems.",
+              "accept": [
+                "expert",
+                "expert",
+                "Expert"
+              ],
+              "explain": "Answer: expert. Expert systems use stored knowledge and reasoning techniques to solve problems."
+            },
+            {
+              "type": "tf",
+              "q": "A Frame is a data structure used for representing knowledge about an object, event, situation, or concept.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "expert organize information into structured units that contain attributes and their values.",
+              "answer": false,
+              "explain": "Not quite — the material refers to frames, not expert."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Frame",
+                  "a data structure used for representing knowledge about an object, event, situation, or con"
+                ],
+                [
+                  "Knowledge",
+                  "stored in an organized manner"
+                ],
+                [
+                  "Natural Language Processing (NLP)",
+                  "a branch of AI that enables computers to understand, interpret, analyze, and generate huma"
+                ],
+                [
+                  "Automation of customer support An Expert System",
+                  "an AI program designed to simulate the decision-making ability of a human expert in a spec"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "artificial-intelligence-u13-l2",
+          "title": "Frames, NLP & Expert Systems — Part 2",
+          "cards": [
+            {
+              "front": "What is Determine what?",
+              "back": "present in the image"
+            },
+            {
+              "front": "Determine what",
+              "back": "present in the image"
+            },
+            {
+              "front": "What is following?",
+              "back": "some major applications"
+            },
+            {
+              "front": "following",
+              "back": "some major applications"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Determine what?",
+              "options": [
+                "some major applications",
+                "one of the most important areas in which AI is being applied",
+                "Supporting clinical decision-making",
+                "present in the image"
+              ],
+              "answer": 3,
+              "explain": "Determine what: present in the image"
+            },
+            {
+              "type": "fill",
+              "q": "AI is currently applied in areas such as ____, education, business, security, transportation, agriculture, finance, entertainment, and communication.",
+              "accept": [
+                "healthcare",
+                "healthcare",
+                "Healthcare"
+              ],
+              "explain": "Answer: healthcare. AI is currently applied in areas such as healthcare, education, business, security, transportation, agriculture, finance, entertainment, and communication."
+            },
+            {
+              "type": "tf",
+              "q": "How Image Recognition Works Capture an image using a camera or sensor.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Techniques Used in healthcare Recognition Recognizes recurring patterns.",
+              "answer": false,
+              "explain": "Not quite — the material refers to image, not healthcare."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Determine what",
+                  "present in the image"
+                ],
+                [
+                  "following",
+                  "some major applications"
+                ],
+                [
+                  "Healthcare",
+                  "one of the most important areas in which AI is being applied"
+                ],
+                [
+                  "AI diagnostic systems can be useful for",
+                  "Supporting clinical decision-making"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "artificial-intelligence-u13-l3",
+          "title": "Frames, NLP & Expert Systems — Part 3",
+          "cards": [
+            {
+              "front": "What is intelligent tutoring system may?",
+              "back": "Adjust the difficulty of questions"
+            },
+            {
+              "front": "intelligent tutoring system may",
+              "back": "Adjust the difficulty of questions"
+            },
+            {
+              "front": "What is Automated grading can be used for?",
+              "back": "Some forms of essay evaluation"
+            },
+            {
+              "front": "Automated grading can be used for",
+              "back": "Some forms of essay evaluation"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is intelligent tutoring system may?",
+              "options": [
+                "Adjust the difficulty of questions",
+                "Some forms of essay evaluation",
+                "that it can reduce the amount of time educators spend on repetitive assessment tasks",
+                "Because facial recognition involves highly sensitive biometric information, its use raises important issues concerning privacy, accuracy, consent, bia"
+              ],
+              "answer": 0,
+              "explain": "intelligent tutoring system may: Adjust the difficulty of questions"
+            },
+            {
+              "type": "fill",
+              "q": "AI-powered chatbots can interact with customers through websites, messaging platforms, and ____.",
+              "accept": [
+                "applications",
+                "applications",
+                "Applications"
+              ],
+              "explain": "Answer: applications. AI-powered chatbots can interact with customers through websites, messaging platforms, and applications."
+            },
+            {
+              "type": "tf",
+              "q": "An intelligent tutoring system may: Adjust the difficulty of questions.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "intelligent tutoring system may",
+                  "Adjust the difficulty of questions"
+                ],
+                [
+                  "Automated grading can be used for",
+                  "Some forms of essay evaluation"
+                ],
+                [
+                  "major benefit",
+                  "that it can reduce the amount of time educators spend on repetitive assessment tasks"
+                ],
+                [
+                  "Potential applications include",
+                  "Because facial recognition involves highly sensitive biometric information, its use raises"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "built-in"
+}

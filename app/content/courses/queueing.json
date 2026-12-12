@@ -1,0 +1,474 @@
+{
+  "id": "queueing",
+  "title": "Queueing Theory",
+  "code": "CSC 4xx",
+  "short": "Queues",
+  "icon": "activity",
+  "color": "#ec4899",
+  "big": "5 lessons · 25 questions · offline study pack",
+  "units": [
+    {
+      "id": "queueing-u1",
+      "title": "Queueing Fundamentals",
+      "lessons": [
+        {
+          "id": "queueing-u1-l1",
+          "title": "Notation & Queue Measures",
+          "cards": [
+            {
+              "front": "Arrival rate (λ)",
+              "back": "Mean number of arrivals per unit time. λ = 1 / E[inter-arrival time]."
+            },
+            {
+              "front": "Service rate (μ)",
+              "back": "Mean number of customers served per unit time. μ = 1 / E[service time]."
+            },
+            {
+              "front": "Utilisation (ρ)",
+              "back": "ρ = λ / (cμ). It is the probability the server is busy and the proportion of time it is busy."
+            },
+            {
+              "front": "Kendall notation A/B/c/K",
+              "back": "A = inter-arrival distribution, B = service distribution, c = number of servers, K = system capacity (∞ if omitted)."
+            },
+            {
+              "front": "What is Thus, if a random variable?",
+              "back": "denoted by X, the ﬁrst moment, E[X], is the mean, while the variance is E[X2] −(E[X])2, where E[X2] is the so-called second moment"
+            },
+            {
+              "front": "Thus, if a random variable",
+              "back": "denoted by X, the ﬁrst moment, E[X], is the mean, while the variance is E[X2] −(E[X])2, where E[X2] is the so-called second moment"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Thus, if a random variable?",
+              "options": [
+                "denoted by X, the ﬁrst moment, E[X], is the mean, while the variance is E[X2] −(E[X])2, where E[X2] is the so-called second moment",
+                "not the second moment, but rather the second moment minus the square of the mean",
+                "technically called two-moment approximations, we really only need the mean and the variance, and the calculation of the second moment is not needed",
+                "W = Wq + 1 µ; (1) the above is intuitive (we prove it later): it says the mean wait in the system is the sum of the mean wait in the queue and the ser"
+              ],
+              "answer": 0,
+              "explain": "Thus, if a random variable: denoted by X, the ﬁrst moment, E[X], is the mean, while the variance is E[X2] −(E[X])2, where E[X2] is the so-called second moment"
+            },
+            {
+              "type": "fill",
+              "q": "Note that the ____ is the so-called ﬁrst moment.",
+              "accept": [
+                "mean",
+                "mean",
+                "Mean"
+              ],
+              "explain": "Answer: mean. Note that the mean is the so-called ﬁrst moment."
+            },
+            {
+              "type": "tf",
+              "q": "1 Notation We assume that we have a single-channel queue, i.e., there is only one waiting line.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Thus, if a random variable",
+                  "denoted by X, the ﬁrst moment, E[X], is the mean, while the variance is E[X2] −(E[X])2, wh"
+                ],
+                [
+                  "Thus, the variance",
+                  "not the second moment, but rather the second moment minus the square of the mean"
+                ],
+                [
+                  "While the approximations studied in this tutorial",
+                  "technically called two-moment approximations, we really only need the mean and the varianc"
+                ],
+                [
+                  "Another useful relationship in the queue is",
+                  "W = Wq + 1 µ; (1) the above is intuitive (we prove it later): it says the mean wait in the"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "queueing-u1-l2",
+          "title": "Little's Law & Basic Formulas",
+          "cards": [
+            {
+              "front": "Little's Law",
+              "back": "L = λW (system) and Lq = λWq (queue)."
+            },
+            {
+              "front": "Time in system",
+              "back": "W = Wq + 1/μ. The mean wait in the system is queue wait plus service time."
+            },
+            {
+              "front": "M/M/1 queue",
+              "back": "One server, exponential inter-arrival and service times. ρ = λ/μ."
+            },
+            {
+              "front": "M/M/1: probability of zero customers",
+              "back": "P0 = 1 − ρ."
+            },
+            {
+              "front": "What is one server in which the inter-arrival time?",
+              "back": "exponentially distributed and the service time is generally distributed, i.e., the service time has any given distribution"
+            },
+            {
+              "front": "one server in which the inter-arrival time",
+              "back": "exponentially distributed and the service time is generally distributed, i.e., the service time has any given distribution"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is one server in which the inter-arrival time?",
+              "options": [
+                "popular in industry: Lq ≈ρ2(1 + C2 s)(C2 a + ρ2C2 s) 2(1 −ρ)(1 + ρ2C2 s) ",
+                "constants, ρ > 1 implies instability",
+                "exponentially distributed and the service time is generally distributed, i.e., the service time has any given distribution",
+                "one with one server in which both service and the inter-arrival time have any given distribution"
+              ],
+              "answer": 2,
+              "explain": "one server in which the inter-arrival time: exponentially distributed and the service time is generally distributed, i.e., the service time has any given distribution"
+            },
+            {
+              "type": "fill",
+              "q": "A G/G/1 queue is one with one server in which both service and the inter-arrival ____ have any given distribution.",
+              "accept": [
+                "time",
+                "time",
+                "Time"
+              ],
+              "explain": "Answer: time. A G/G/1 queue is one with one server in which both service and the inter-arrival time have any given distribution."
+            },
+            {
+              "type": "tf",
+              "q": "one server in which the inter-arrival time is exponentially distributed and the service time is generally distributed, i.e., the service time has any given distribution.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "A G/G/1 queue is one with one server in which both service and the inter-arrival queue have any given distribution.",
+              "answer": false,
+              "explain": "Not quite — the material refers to time, not queue."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "one server in which the inter-arrival time",
+                  "exponentially distributed and the service time is generally distributed, i.e., the service"
+                ],
+                [
+                  "G/G/1 queue",
+                  "one with one server in which both service and the inter-arrival time have any given distri"
+                ],
+                [
+                  "following approximation (derived in Marchal (1976))",
+                  "popular in industry: Lq ≈ρ2(1 + C2 s)(C2 a + ρ2C2 s) 2(1 −ρ)(1 + ρ2C2 s) "
+                ],
+                [
+                  "If both",
+                  "constants, ρ > 1 implies instability"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "queueing-u1-l3",
+          "title": "Single-Server Queues & Worked Examples",
+          "cards": [
+            {
+              "front": "M/M/1: mean queue length",
+              "back": "Lq = ρ² / (1 − ρ)."
+            },
+            {
+              "front": "M/M/1: mean number in system",
+              "back": "L = ρ / (1 − ρ)."
+            },
+            {
+              "front": "M/M/1: mean queue wait",
+              "back": "Wq = λ / [μ(μ − λ)]."
+            },
+            {
+              "front": "M/M/1: mean time in system",
+              "back": "W = 1 / (μ − λ)."
+            },
+            {
+              "front": "What is Solution?",
+              "back": "We have an M/M/1 system"
+            },
+            {
+              "front": "Solution",
+              "back": "We have an M/M/1 system"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Solution?",
+              "options": [
+                "Number in the Queue via Equation (2) = Lq = ρ2(1 + C2 s)(C2 a + ρ2C2 s) 2(1 −ρ)(1 + ρ2C2 s) = 0.8010",
+                "We have an M/M/1 system",
+                "λ = 1/10; µ = 1/8",
+                "idle = 1 −ρ = 0.2"
+              ],
+              "answer": 1,
+              "explain": "Solution: We have an M/M/1 system"
+            },
+            {
+              "type": "fill",
+              "q": "Then: ____ in the Queue = Lq = ρ2 1 −ρ = 0.82 1 −0.8 = 3.2.",
+              "accept": [
+                "number",
+                "number",
+                "Number"
+              ],
+              "explain": "Answer: number. Then: Number in the Queue = Lq = ρ2 1 −ρ = 0.82 1 −0.8 = 3.2."
+            },
+            {
+              "type": "tf",
+              "q": "Then: Number in the Queue = Lq = ρ2 1 −ρ = 0.82 1 −0.8 = 3.2.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Proportion of number the server is idle = 1 −ρ = 0.2.",
+              "answer": false,
+              "explain": "Not quite — the material refers to time, not number."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Solution",
+                  "We have an M/M/1 system"
+                ],
+                [
+                  "also have",
+                  "λ = 1/10; µ = 1/8"
+                ],
+                [
+                  "Proportion of time the server",
+                  "idle = 1 −ρ = 0.2"
+                ],
+                [
+                  "Now using Marchal’s approximation",
+                  "Number in the Queue via Equation (2) = Lq = ρ2(1 + C2 s)(C2 a + ρ2C2 s) 2(1 −ρ)(1 + ρ2C2 s"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "queueing-u1-l4",
+          "title": "Multiple-Server Queues",
+          "cards": [
+            {
+              "front": "M/M/c: utilisation",
+              "back": "ρ = λ / (cμ). The queue is stable when ρ < 1."
+            },
+            {
+              "front": "M/M/c: probability of zero customers",
+              "back": "P0 = [ Σ(cρ)^m/m! for m=0..c−1 + (cρ)^c/(c!(1−ρ)) ]⁻¹."
+            },
+            {
+              "front": "M/M/c: mean queue length",
+              "back": "Lq = P0 (cρ)^c ρ / [c!(1 − ρ)²]."
+            },
+            {
+              "front": "What is When the distributions?",
+              "back": "known, it is often possible to deduce expressions for these metrics, but they often involve calculus and computational methods (see Kahraman and Gosavi (2011) for one such situation in bulk queues and Medhi (2003) for ge"
+            },
+            {
+              "front": "When the distributions",
+              "back": "known, it is often possible to deduce expressions for these metrics, but they often involve calculus and computational methods (see Kahraman and Gosavi (2011) for one such situation in bulk queues and Medhi (2003) for ge"
+            },
+            {
+              "front": "What is Results from discrete-event simulation, which?",
+              "back": "known to be very accurate, show that the mean waiting time in the queue is 9.5693 minutes"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is When the distributions?",
+              "options": [
+                "an M/G/2 system",
+                "|9.9376 −9.5693| 9.9376 × 100% = 3.07%",
+                "known, it is often possible to deduce expressions for these metrics, but they often involve calculus and computational methods (see Kahraman and Gosav",
+                "known to be very accurate, show that the mean waiting time in the queue is 9.5693 minutes"
+              ],
+              "answer": 2,
+              "explain": "When the distributions: known, it is often possible to deduce expressions for these metrics, but they often involve calculus and computational methods (see Kahraman and Gosavi (2011) for one such situation in bulk queues and Medhi (2003) for ge"
+            },
+            {
+              "type": "fill",
+              "q": "Then, for the G/G/c queue, we have the following approximation (Whitt, 1976; Medhi, 2003): W G/G/c q ≈W M/M/c q C2 a + C2 s 2 , (8) where W A/B/c q denotes the waiting ____ in the queue for the A/B/c queue.",
+              "accept": [
+                "time",
+                "time",
+                "Time"
+              ],
+              "explain": "Answer: time. Then, for the G/G/c queue, we have the following approximation (Whitt, 1976; Medhi, 2003): W G/G/c q ≈W M/M/c q C2 a + C2 s 2 , (8) where W A/B/c q denotes the waiting time in the "
+            },
+            {
+              "type": "tf",
+              "q": "(7) Note that P0 denotes the probability that there are 0 customers in the system.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "The above works well for M/G/c queues, but does not always work well when the inter-arrival wq is not exponentially distributed.",
+              "answer": false,
+              "explain": "Not quite — the material refers to time, not wq."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "When the distributions",
+                  "known, it is often possible to deduce expressions for these metrics, but they often involv"
+                ],
+                [
+                  "Results from discrete-event simulation, which",
+                  "known to be very accurate, show that the mean waiting time in the queue is 9.5693 minutes"
+                ],
+                [
+                  "Solution: This",
+                  "an M/G/2 system"
+                ],
+                [
+                  "error in the approximation is",
+                  "|9.9376 −9.5693| 9.9376 × 100% = 3.07%"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "queueing-u2",
+      "title": "Exam Practice",
+      "lessons": [
+        {
+          "id": "queueing-u2-l1",
+          "title": "Exam Practice Questions",
+          "cards": [
+            {
+              "front": "In a bank, 20 customers on the average are served by a cashier in an hour. If the service time has exponential distribution, what is the probability that,",
+              "back": "Use λ, μ, ρ = λ/μ and Little's Law. Work the arithmetic, then check the formula lesson."
+            },
+            {
+              "front": "It will take more than 10mins to serve a customer.",
+              "back": "Use λ, μ, ρ = λ/μ and Little's Law. Work the arithmetic, then check the formula lesson."
+            },
+            {
+              "front": "A customer shall be free within four minutes.",
+              "back": "Use λ, μ, ρ = λ/μ and Little's Law. Work the arithmetic, then check the formula lesson."
+            },
+            {
+              "front": "(i) When can we say a waiting line problem arises? (ii) Describe the general solution to the waiting line problem",
+              "back": "Use λ, μ, ρ = λ/μ and Little's Law. Work the arithmetic, then check the formula lesson."
+            },
+            {
+              "front": "Give examples of live queue.",
+              "back": "Use λ, μ, ρ = λ/μ and Little's Law. Work the arithmetic, then check the formula lesson."
+            },
+            {
+              "front": "Differentiate among the following",
+              "back": "Use λ, μ, ρ = λ/μ and Little's Law. Work the arithmetic, then check the formula lesson."
+            },
+            {
+              "front": "(i) Transient queue (ii) Steady queue (iii) Explosive queue",
+              "back": "Use λ, μ, ρ = λ/μ and Little's Law. Work the arithmetic, then check the formula lesson."
+            },
+            {
+              "front": "5. Describe the operating characteristics of a queue",
+              "back": "Use λ, μ, ρ = λ/μ and Little's Law. Work the arithmetic, then check the formula lesson."
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "Customers arrive at 9 per hour and are served at 10 per hour. What is the utilisation factor ρ?",
+              "options": [
+                "0.90",
+                "0.10",
+                "1.11",
+                "9.00"
+              ],
+              "answer": 0,
+              "explain": "ρ = λ/μ = 9/10 = 0.90."
+            },
+            {
+              "type": "mc",
+              "q": "With λ = 9/hour and μ = 10/hour in an M/M/1 queue, what is the probability the system is empty?",
+              "options": [
+                "0.10",
+                "0.90",
+                "0.81",
+                "0.09"
+              ],
+              "answer": 0,
+              "explain": "P0 = 1 − ρ = 1 − 0.90 = 0.10."
+            },
+            {
+              "type": "fill",
+              "q": "With λ = 9/hour and μ = 10/hour, the average number in the system is L = ____ customers.",
+              "accept": [
+                "9",
+                "9.0",
+                "nine"
+              ],
+              "explain": "L = ρ/(1 − ρ) = 0.9/0.1 = 9 customers."
+            },
+            {
+              "type": "mc",
+              "q": "A single-server queue has mean inter-arrival time 10 minutes and mean service time 8 minutes. What is the mean wait in the queue?",
+              "options": [
+                "32 minutes",
+                "8 minutes",
+                "40 minutes",
+                "3.2 minutes"
+              ],
+              "answer": 0,
+              "explain": "λ = 6/hour, μ = 7.5/hour. Wq = λ/[μ(μ−λ)] = 0.533 hour = 32 minutes."
+            },
+            {
+              "type": "mc",
+              "q": "A cashier serves 20 customers per hour with exponentially distributed service time. What is the probability service takes more than 10 minutes?",
+              "options": [
+                "e^(−10/3) ≈ 0.036",
+                "1 − e^(−10/3) ≈ 0.964",
+                "0.50",
+                "0.20"
+              ],
+              "answer": 0,
+              "explain": "Mean service time = 1/20 hour = 3 minutes. P(T > 10) = e^(−10/3)."
+            },
+            {
+              "type": "tf",
+              "q": "Kendall notation A/B/c/K uses c for the number of servers and K for system capacity.",
+              "answer": true,
+              "explain": "A and B describe inter-arrival and service distributions; c is server count; K is capacity."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "built-in"
+}

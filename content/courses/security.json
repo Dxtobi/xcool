@@ -1,0 +1,2594 @@
+{
+  "id": "security",
+  "title": "Computer & Information Security",
+  "code": "CSC 409",
+  "short": "Security",
+  "icon": "shield",
+  "color": "#4f7cff",
+  "big": "33 lessons · 156 questions · offline study pack",
+  "units": [
+    {
+      "id": "security-u1",
+      "title": "Definition of Information Security",
+      "lessons": [
+        {
+          "id": "security-u1-l1",
+          "title": "Definition of Information Security",
+          "cards": [
+            {
+              "front": "What is purpose?",
+              "back": "to ensure that sensitive information remains secure and accessible only to authorized individuals"
+            },
+            {
+              "front": "purpose",
+              "back": "to ensure that sensitive information remains secure and accessible only to authorized individuals"
+            },
+            {
+              "front": "What is primary aim of information security?",
+              "back": "to maintain the confidentiality, integrity, and availability of information"
+            },
+            {
+              "front": "primary aim of information security",
+              "back": "to maintain the confidentiality, integrity, and availability of information"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is purpose?",
+              "options": [
+                "collectively known as the CIA Triad",
+                "maintained through methods such as passwords, encryption, biometric systems, and access controls",
+                "to ensure that sensitive information remains secure and accessible only to authorized individuals",
+                "to maintain the confidentiality, integrity, and availability of information"
+              ],
+              "answer": 2,
+              "explain": "purpose: to ensure that sensitive information remains secure and accessible only to authorized individuals"
+            },
+            {
+              "type": "fill",
+              "q": "In the modern digital age, ____ has become one of the most valuable assets owned by individuals, businesses, organizations, and governments.",
+              "accept": [
+                "information",
+                "information",
+                "Information"
+              ],
+              "explain": "Answer: information. In the modern digital age, information has become one of the most valuable assets owned by individuals, businesses, organizations, and governments."
+            },
+            {
+              "type": "tf",
+              "q": "In the modern digital age, information has become one of the most valuable assets owned by individuals, businesses, organizations, and governments.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "confidentiality security involves the use of policies, technologies, procedures, and controls to safeguard data and information systems.",
+              "answer": false,
+              "explain": "Not quite — the material refers to information, not confidentiality."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "purpose",
+                  "to ensure that sensitive information remains secure and accessible only to authorized indi"
+                ],
+                [
+                  "primary aim of information security",
+                  "to maintain the confidentiality, integrity, and availability of information"
+                ],
+                [
+                  "three principles",
+                  "collectively known as the CIA Triad"
+                ],
+                [
+                  "Confidentiality",
+                  "maintained through methods such as passwords, encryption, biometric systems, and access co"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "security-u1-l2",
+          "title": "Definition of Information Security — Part 2",
+          "cards": [
+            {
+              "front": "What is Information?",
+              "back": "only useful if it can be accessed at the right time"
+            },
+            {
+              "front": "Information",
+              "back": "only useful if it can be accessed at the right time"
+            },
+            {
+              "front": "What is Availability?",
+              "back": "important in sectors such as healthcare, banking, education, communication, and e-commerce where systems are expected to operate continuously"
+            },
+            {
+              "front": "Availability",
+              "back": "important in sectors such as healthcare, banking, education, communication, and e-commerce where systems are expected to operate continuously"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Information?",
+              "options": [
+                "only useful if it can be accessed at the right time",
+                "important in sectors such as healthcare, banking, education, communication, and e-commerce where systems are expected to operate continuously",
+                "important because cyber threats continue to increase worldwide",
+                "For example, in a banking system, customers’ account balances must remain correct at all times."
+              ],
+              "answer": 0,
+              "explain": "Information: only useful if it can be accessed at the right time"
+            },
+            {
+              "type": "fill",
+              "q": "Availability means ensuring that ____ and systems are accessible to authorized users whenever needed.",
+              "accept": [
+                "information",
+                "information",
+                "Information"
+              ],
+              "explain": "Answer: information. Availability means ensuring that information and systems are accessible to authorized users whenever needed."
+            },
+            {
+              "type": "tf",
+              "q": "For example, in a banking system, customers’ account balances must remain correct at all times.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Information",
+                  "only useful if it can be accessed at the right time"
+                ],
+                [
+                  "Availability",
+                  "important in sectors such as healthcare, banking, education, communication, and e-commerce"
+                ],
+                [
+                  "Information security",
+                  "important because cyber threats continue to increase worldwide"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-u2",
+      "title": "Security Policy & Security Models",
+      "lessons": [
+        {
+          "id": "security-u2-l1",
+          "title": "Security Policy & Security Models",
+          "cards": [
+            {
+              "front": "What is security policy?",
+              "back": "a formal set of rules, guidelines, and procedures that defines how an organization protects its information resources, computer systems, networks, and data from unauthorized access, misuse, damage, or theft"
+            },
+            {
+              "front": "security policy",
+              "back": "a formal set of rules, guidelines, and procedures that defines how an organization protects its information resources, computer systems, networks, and data from unauthorized access, misuse, damage, or theft"
+            },
+            {
+              "front": "What is Security policies?",
+              "back": "important because they provide clear instructions on how information systems should be used and protected"
+            },
+            {
+              "front": "Security policies",
+              "back": "important because they provide clear instructions on how information systems should be used and protected"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is security policy?",
+              "options": [
+                "a formal set of rules, guidelines, and procedures that defines how an organization protects its information resources, computer systems, networks, and",
+                "important because they provide clear instructions on how information systems should be used and protected",
+                "It defines authorized users and determines the level of access granted to each person or department",
+                "allowed – It outlines permitted and prohibited activities on organizational systems and networks"
+              ],
+              "answer": 0,
+              "explain": "security policy: a formal set of rules, guidelines, and procedures that defines how an organization protects its information resources, computer systems, networks, and data from unauthorized access, misuse, damage, or theft"
+            },
+            {
+              "type": "fill",
+              "q": "A ____ policy is a formal set of rules, guidelines, and procedures that defines how an organization protects its information resources, computer systems, networks, and data from unauthorized access, misuse, damage, or theft.",
+              "accept": [
+                "security",
+                "security",
+                "Security"
+              ],
+              "explain": "Answer: security. A security policy is a formal set of rules, guidelines, and procedures that defines how an organization protects its information resources, computer systems, networks, and data fro"
+            },
+            {
+              "type": "tf",
+              "q": "It serves as a framework for managing security within an organization and helps ensure that all users understand their responsibilities regarding information security.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "information policies are important because they provide clear instructions on how information systems should be used and protected.",
+              "answer": false,
+              "explain": "Not quite — the material refers to security, not information."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "security policy",
+                  "a formal set of rules, guidelines, and procedures that defines how an organization protect"
+                ],
+                [
+                  "Security policies",
+                  "important because they provide clear instructions on how information systems should be use"
+                ],
+                [
+                  "Who can access data",
+                  "It defines authorized users and determines the level of access granted to each person or d"
+                ],
+                [
+                  "What actions",
+                  "allowed – It outlines permitted and prohibited activities on organizational systems and ne"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "security-u2-l2",
+          "title": "Security Policy & Security Models — Part 2",
+          "cards": [
+            {
+              "front": "What is Bell-LaPadula model?",
+              "back": "mainly concerned with maintaining confidentiality rather than integrity"
+            },
+            {
+              "front": "Bell-LaPadula model",
+              "back": "mainly concerned with maintaining confidentiality rather than integrity"
+            },
+            {
+              "front": "What is Biba model?",
+              "back": "useful in environments where data accuracy is extremely important such as: Protects data accuracy and trustworthiness Prevents unauthorized modifications Suitable for commercial systems Does not focus on confidentiality"
+            },
+            {
+              "front": "Biba model",
+              "back": "useful in environments where data accuracy is extremely important such as: Protects data accuracy and trustworthiness Prevents unauthorized modifications Suitable for commercial systems Does not focus on confidentiality"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Bell-LaPadula model?",
+              "options": [
+                "This rule means that users cannot write information to lower security levels.",
+                "mainly concerned with maintaining confidentiality rather than integrity",
+                "useful in environments where data accuracy is extremely important such as: Protects data accuracy and trustworthiness Prevents unauthorized modificati",
+                "This prevents lower-level users from viewing highly sensitive information."
+              ],
+              "answer": 1,
+              "explain": "Bell-LaPadula model: mainly concerned with maintaining confidentiality rather than integrity"
+            },
+            {
+              "type": "fill",
+              "q": "The Bell-LaPadula ____ is mainly concerned with maintaining confidentiality rather than integrity.",
+              "accept": [
+                "model",
+                "model",
+                "Model"
+              ],
+              "explain": "Answer: model. The Bell-LaPadula model is mainly concerned with maintaining confidentiality rather than integrity."
+            },
+            {
+              "type": "tf",
+              "q": "This prevents lower-level users from viewing highly sensitive information.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "This rule means that model cannot write information to lower security levels.",
+              "answer": false,
+              "explain": "Not quite — the material refers to users, not model."
+            }
+          ]
+        },
+        {
+          "id": "security-u2-l3",
+          "title": "Security Policy & Security Models — Part 3",
+          "cards": [
+            {
+              "front": "What is Clark-Wilson model?",
+              "back": "commonly used in: Advantages of Clark-Wilson Model Strong protection of data integrity Prevents fraud and insider threats Suitable for business environments Requires strict monitoring and procedures Can increase administ"
+            },
+            {
+              "front": "Clark-Wilson model",
+              "back": "commonly used in: Advantages of Clark-Wilson Model Strong protection of data integrity Prevents fraud and insider threats Suitable for business environments Requires strict monitoring and procedures Can increase administ"
+            },
+            {
+              "front": "What is model?",
+              "back": "represented in the form of a table or matrix: Rows represent users or subjects Columns represent resources or objects The entries show permitted actions This model helps organizations manage permissions and control acces"
+            },
+            {
+              "front": "model",
+              "back": "represented in the form of a table or matrix: Rows represent users or subjects Columns represent resources or objects The entries show permitted actions This model helps organizations manage permissions and control acces"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Clark-Wilson model?",
+              "options": [
+                "Prevent unauthorized activities Maintain confidentiality and integrity Different security models are designed for different purposes",
+                "A well-formed transaction means that users cannot directly modify sensitive data.",
+                "commonly used in: Advantages of Clark-Wilson Model Strong protection of data integrity Prevents fraud and insider threats Suitable for business enviro",
+                "represented in the form of a table or matrix: Rows represent users or subjects Columns represent resources or objects The entries show permitted actio"
+              ],
+              "answer": 2,
+              "explain": "Clark-Wilson model: commonly used in: Advantages of Clark-Wilson Model Strong protection of data integrity Prevents fraud and insider threats Suitable for business environments Requires strict monitoring and procedures Can increase administ"
+            },
+            {
+              "type": "fill",
+              "q": "The model is represented in the form of a table or ____: Rows represent users or subjects Columns represent resources or objects The entries show permitted actions This model helps organizations manage permissions and control access effectively.",
+              "accept": [
+                "matrix",
+                "matrix",
+                "Matrix"
+              ],
+              "explain": "Answer: matrix. The model is represented in the form of a table or matrix: Rows represent users or subjects Columns represent resources or objects The entries show permitted actions This model hel"
+            },
+            {
+              "type": "tf",
+              "q": "A well-formed transaction means that users cannot directly modify sensitive data.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Clark-Wilson model",
+                  "commonly used in: Advantages of Clark-Wilson Model Strong protection of data integrity Pre"
+                ],
+                [
+                  "model",
+                  "represented in the form of a table or matrix: Rows represent users or subjects Columns rep"
+                ],
+                [
+                  "help organizations",
+                  "Prevent unauthorized activities Maintain confidentiality and integrity Different security "
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-u3",
+      "title": "Principles of a Secured System",
+      "lessons": [
+        {
+          "id": "security-u3-l1",
+          "title": "Principles of a Secured System",
+          "cards": [
+            {
+              "front": "What is secured system?",
+              "back": "a computer system, network, or information system designed to protect data and resources from unauthorized access, misuse, damage, or attacks"
+            },
+            {
+              "front": "secured system",
+              "back": "a computer system, network, or information system designed to protect data and resources from unauthorized access, misuse, damage, or attacks"
+            },
+            {
+              "front": "What is major principles of a secured system?",
+              "back": "based on the CIA Triad, which consists of Confidentiality, Integrity, and Availability"
+            },
+            {
+              "front": "major principles of a secured system",
+              "back": "based on the CIA Triad, which consists of Confidentiality, Integrity, and Availability"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is secured system?",
+              "options": [
+                "a computer system, network, or information system designed to protect data and resources from unauthorized access, misuse, damage, or attacks",
+                "based on the CIA Triad, which consists of Confidentiality, Integrity, and Availability",
+                "the foundation of information security",
+                "important because organizations often store private and confidential information such as passwords, financial records, examination results, medical re"
+              ],
+              "answer": 0,
+              "explain": "secured system: a computer system, network, or information system designed to protect data and resources from unauthorized access, misuse, damage, or attacks"
+            },
+            {
+              "type": "fill",
+              "q": "A secured system is a computer system, network, or ____ system designed to protect data and resources from unauthorized access, misuse, damage, or attacks.",
+              "accept": [
+                "information",
+                "information",
+                "Information"
+              ],
+              "explain": "Answer: information. A secured system is a computer system, network, or information system designed to protect data and resources from unauthorized access, misuse, damage, or attacks."
+            },
+            {
+              "type": "tf",
+              "q": "A secured system is a computer system, network, or information system designed to protect data and resources from unauthorized access, misuse, damage, or attacks.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "The effectiveness of any security information depends on certain fundamental principles known as the tenets or principles of a secured system.",
+              "answer": false,
+              "explain": "Not quite — the material refers to system, not information."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "secured system",
+                  "a computer system, network, or information system designed to protect data and resources f"
+                ],
+                [
+                  "major principles of a secured system",
+                  "based on the CIA Triad, which consists of Confidentiality, Integrity, and Availability"
+                ],
+                [
+                  "CIA Triad",
+                  "the foundation of information security"
+                ],
+                [
+                  "Confidentiality",
+                  "important because organizations often store private and confidential information such as p"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "security-u3-l2",
+          "title": "Principles of a Secured System — Part 2",
+          "cards": [
+            {
+              "front": "What is Authentication?",
+              "back": "the process of verifying the identity of a user, device, or system before granting access"
+            },
+            {
+              "front": "Authentication",
+              "back": "the process of verifying the identity of a user, device, or system before granting access"
+            },
+            {
+              "front": "What is Common authentication methods include?",
+              "back": "For example, when a user enters a username and password to access an email account, the system verifies the identity before allowing access"
+            },
+            {
+              "front": "Common authentication methods include",
+              "back": "For example, when a user enters a username and password to access an email account, the system verifies the identity before allowing access"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Authentication?",
+              "options": [
+                "For example, when a user enters a username and password to access an email account, the system verifies the identity before allowing access",
+                "you?”, authorization answers the question “What are you allowed to do?” A student may have permission to view results but not modify them",
+                "usually implemented through: Role-Based Access Control (RBAC) Proper authorization prevents users from accessing resources beyond their privileges",
+                "the process of verifying the identity of a user, device, or system before granting access"
+              ],
+              "answer": 3,
+              "explain": "Authentication: the process of verifying the identity of a user, device, or system before granting access"
+            },
+            {
+              "type": "fill",
+              "q": "____ refers to granting users permission to access certain resources or perform specific actions after authentication has been completed.",
+              "accept": [
+                "authorization",
+                "authorization",
+                "Authorization"
+              ],
+              "explain": "Answer: authorization. Authorization refers to granting users permission to access certain resources or perform specific actions after authentication has been completed."
+            },
+            {
+              "type": "tf",
+              "q": "Other Principles of a Secured System In addition to the CIA Triad, several other principles are important in maintaining a secure system.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Authentication is the process of verifying the identity of a user, device, or authorization before granting access.",
+              "answer": false,
+              "explain": "Not quite — the material refers to system, not authorization."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Authentication",
+                  "the process of verifying the identity of a user, device, or system before granting access"
+                ],
+                [
+                  "Common authentication methods include",
+                  "For example, when a user enters a username and password to access an email account, the sy"
+                ],
+                [
+                  "While authentication answers the question “Who",
+                  "you?”, authorization answers the question “What are you allowed to do?” A student may have"
+                ],
+                [
+                  "Authorization",
+                  "usually implemented through: Role-Based Access Control (RBAC) Proper authorization prevent"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-u4",
+      "title": "Forms of Security Attacks",
+      "lessons": [
+        {
+          "id": "security-u4-l1",
+          "title": "Characteristics of Passive Attacks",
+          "cards": [
+            {
+              "front": "What is Security attacks?",
+              "back": "actions carried out by individuals or groups with the intention of compromising the confidentiality, integrity, or availability of information systems and networks"
+            },
+            {
+              "front": "Security attacks",
+              "back": "actions carried out by individuals or groups with the intention of compromising the confidentiality, integrity, or availability of information systems and networks"
+            },
+            {
+              "front": "What is attacks?",
+              "back": "major threats to organizations, governments, businesses, and individuals because they can lead to data theft, financial losses, disruption of services, and damage to reputation"
+            },
+            {
+              "front": "attacks",
+              "back": "major threats to organizations, governments, businesses, and individuals because they can lead to data theft, financial losses, disruption of services, and damage to reputation"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Security attacks?",
+              "options": [
+                "usually to obtain confidential information rather than damage the system directly",
+                "actions carried out by individuals or groups with the intention of compromising the confidentiality, integrity, or availability of information systems",
+                "major threats to organizations, governments, businesses, and individuals because they can lead to data theft, financial losses, disruption of services",
+                "important in designing effective security measures and protecting information resources"
+              ],
+              "answer": 1,
+              "explain": "Security attacks: actions carried out by individuals or groups with the intention of compromising the confidentiality, integrity, or availability of information systems and networks"
+            },
+            {
+              "type": "fill",
+              "q": "Security ____ are actions carried out by individuals or groups with the intention of compromising the confidentiality, integrity, or availability of information systems and networks.",
+              "accept": [
+                "attacks",
+                "attacks",
+                "Attacks"
+              ],
+              "explain": "Answer: attacks. Security attacks are actions carried out by individuals or groups with the intention of compromising the confidentiality, integrity, or availability of information systems and netw"
+            },
+            {
+              "type": "tf",
+              "q": "Security attacks are actions carried out by individuals or groups with the intention of compromising the confidentiality, integrity, or availability of information systems and networks.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "With the rapid growth of computer attacks and internet technologies, cybercriminals continue to develop new methods of attacking systems.",
+              "answer": false,
+              "explain": "Not quite — the material refers to networks, not attacks."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Security attacks",
+                  "actions carried out by individuals or groups with the intention of compromising the confid"
+                ],
+                [
+                  "attacks",
+                  "major threats to organizations, governments, businesses, and individuals because they can "
+                ],
+                [
+                  "Understanding the various forms of security attacks",
+                  "important in designing effective security measures and protecting information resources"
+                ],
+                [
+                  "In passive attacks, the attacker’s goal",
+                  "usually to obtain confidential information rather than damage the system directly"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "security-u4-l2",
+          "title": "Forms of Security Attacks — Part 2",
+          "cards": [
+            {
+              "front": "What is goal of active attacks?",
+              "back": "to compromise: Active attacks can cause serious damage including data loss, financial theft, and system downtime"
+            },
+            {
+              "front": "goal of active attacks",
+              "back": "to compromise: Active attacks can cause serious damage including data loss, financial theft, and system downtime"
+            },
+            {
+              "front": "What is Replay attacks?",
+              "back": "common in authentication systems and online transactions"
+            },
+            {
+              "front": "Replay attacks",
+              "back": "common in authentication systems and online transactions"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is goal of active attacks?",
+              "options": [
+                "common in authentication systems and online transactions",
+                "the Distributed Denial of Service (DDoS) attack, where multiple compromised devices are used to launch the attack simultaneously",
+                "For example, attackers may flood an e-commerce website with fake requests during a sales event, preventing real customers from accessing the site",
+                "to compromise: Active attacks can cause serious damage including data loss, financial theft, and system downtime"
+              ],
+              "answer": 3,
+              "explain": "goal of active attacks: to compromise: Active attacks can cause serious damage including data loss, financial theft, and system downtime"
+            },
+            {
+              "type": "fill",
+              "q": "Introduce dummy traffic to hide patterns Active ____ occur when attackers attempt to modify, disrupt, damage, or destroy information systems and communication channels.",
+              "accept": [
+                "attacks",
+                "attacks",
+                "Attacks"
+              ],
+              "explain": "Answer: attacks. Introduce dummy traffic to hide patterns Active attacks occur when attackers attempt to modify, disrupt, damage, or destroy information systems and communication channels."
+            },
+            {
+              "type": "tf",
+              "q": "Introduce dummy traffic to hide patterns Active attacks occur when attackers attempt to modify, disrupt, damage, or destroy information systems and communication channels.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Unlike passive active, active attacks directly affect system operations and are usually easier to detect.",
+              "answer": false,
+              "explain": "Not quite — the material refers to attacks, not active."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "goal of active attacks",
+                  "to compromise: Active attacks can cause serious damage including data loss, financial thef"
+                ],
+                [
+                  "Replay attacks",
+                  "common in authentication systems and online transactions"
+                ],
+                [
+                  "more advanced form",
+                  "the Distributed Denial of Service (DDoS) attack, where multiple compromised devices are us"
+                ],
+                [
+                  "Effects of DoS attacks include",
+                  "For example, attackers may flood an e-commerce website with fake requests during a sales e"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "security-u4-l3",
+          "title": "Forms of Security Attacks — Part 3",
+          "cards": [
+            {
+              "front": "What is Phishing?",
+              "back": "a social engineering attack where attackers trick users into revealing sensitive information such as passwords, credit card numbers, or personal details"
+            },
+            {
+              "front": "Phishing",
+              "back": "a social engineering attack where attackers trick users into revealing sensitive information such as passwords, credit card numbers, or personal details"
+            },
+            {
+              "front": "What is SQL Injection?",
+              "back": "an attack that targets databases through vulnerable web applications"
+            },
+            {
+              "front": "SQL Injection",
+              "back": "an attack that targets databases through vulnerable web applications"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Phishing?",
+              "options": [
+                "a social engineering attack where attackers trick users into revealing sensitive information such as passwords, credit card numbers, or personal detai",
+                "an attack that targets databases through vulnerable web applications",
+                "common in poorly secured web applications",
+                "Changing transaction amounts in online banking Altering email content during transmission Message modification compromises data integrity and trustwor"
+              ],
+              "answer": 0,
+              "explain": "Phishing: a social engineering attack where attackers trick users into revealing sensitive information such as passwords, credit card numbers, or personal details"
+            },
+            {
+              "type": "fill",
+              "q": "SQL Injection is an ____ that targets databases through vulnerable web applications.",
+              "accept": [
+                "attack",
+                "attack",
+                "Attack"
+              ],
+              "explain": "Answer: attack. SQL Injection is an attack that targets databases through vulnerable web applications."
+            },
+            {
+              "type": "tf",
+              "q": "Changing transaction amounts in online banking Altering email content during transmission Message modification compromises data integrity and trustworthiness.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Prevention of Message Modification Secure communication protocols Apart from passive and active attacks, there are several other common forms of cyberattacks used by attack.",
+              "answer": false,
+              "explain": "Not quite — the material refers to attackers, not attack."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Phishing",
+                  "a social engineering attack where attackers trick users into revealing sensitive informati"
+                ],
+                [
+                  "SQL Injection",
+                  "an attack that targets databases through vulnerable web applications"
+                ],
+                [
+                  "SQL injection attacks",
+                  "common in poorly secured web applications"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-u5",
+      "title": "Overview of Cryptography",
+      "lessons": [
+        {
+          "id": "security-u5-l1",
+          "title": "Overview of Cryptography",
+          "cards": [
+            {
+              "front": "What is Cryptography?",
+              "back": "the science and art of securing information using mathematical techniques and algorithms"
+            },
+            {
+              "front": "Cryptography",
+              "back": "the science and art of securing information using mathematical techniques and algorithms"
+            },
+            {
+              "front": "What is word “cryptography” comes from two Greek words?",
+              "back": "Therefore, cryptography means “hidden writing.” It involves transforming readable information into an unreadable form so that only authorized persons can understand it"
+            },
+            {
+              "front": "word “cryptography” comes from two Greek words",
+              "back": "Therefore, cryptography means “hidden writing.” It involves transforming readable information into an unreadable form so that only authorized persons can understand it"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Cryptography?",
+              "options": [
+                "Therefore, cryptography means “hidden writing.” It involves transforming readable information into an unreadable form so that only authorized persons ",
+                "Cryptography mainly works through two important processes known as encryption and decryption",
+                "the process of converting readable information known as plaintext into an unreadable form called ciphertext",
+                "the science and art of securing information using mathematical techniques and algorithms"
+              ],
+              "answer": 3,
+              "explain": "Cryptography: the science and art of securing information using mathematical techniques and algorithms"
+            },
+            {
+              "type": "fill",
+              "q": "____ is the science and art of securing information using mathematical techniques and algorithms.",
+              "accept": [
+                "cryptography",
+                "cryptography",
+                "Cryptography"
+              ],
+              "explain": "Answer: cryptography. Cryptography is the science and art of securing information using mathematical techniques and algorithms."
+            },
+            {
+              "type": "tf",
+              "q": "Cryptography is the science and art of securing information using mathematical techniques and algorithms.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "It is one of the most important components of cryptography security because it helps protect sensitive data from unauthorized access, disclosure, modification, and theft.",
+              "answer": false,
+              "explain": "Not quite — the material refers to information, not cryptography."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Cryptography",
+                  "the science and art of securing information using mathematical techniques and algorithms"
+                ],
+                [
+                  "word “cryptography” comes from two Greek words",
+                  "Therefore, cryptography means “hidden writing.” It involves transforming readable informat"
+                ],
+                [
+                  "major objectives of cryptography include",
+                  "Cryptography mainly works through two important processes known as encryption and decrypti"
+                ],
+                [
+                  "Encryption",
+                  "the process of converting readable information known as plaintext into an unreadable form "
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "security-u5-l2",
+          "title": "Overview of Cryptography — Part 2",
+          "cards": [
+            {
+              "front": "What is Although DES was once widely used, it?",
+              "back": "now considered less secure because modern computers can break it through brute-force attacks"
+            },
+            {
+              "front": "Although DES was once widely used, it",
+              "back": "now considered less secure because modern computers can break it through brute-force attacks"
+            },
+            {
+              "front": "What is public key?",
+              "back": "shared openly, while the private key is kept secret by the owner"
+            },
+            {
+              "front": "public key",
+              "back": "shared openly, while the private key is kept secret by the owner"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Although DES was once widely used, it?",
+              "options": [
+                "one of the most popular public-key cryptography algorithms",
+                "Examples of Symmetric Algorithms AES (Advanced Encryption Standard) AES is one of the most widely used encryption algorithms in the world.",
+                "now considered less secure because modern computers can break it through brute-force attacks",
+                "shared openly, while the private key is kept secret by the owner"
+              ],
+              "answer": 2,
+              "explain": "Although DES was once widely used, it: now considered less secure because modern computers can break it through brute-force attacks"
+            },
+            {
+              "type": "fill",
+              "q": "____ encrypted with the public key can only be decrypted using the private key.",
+              "accept": [
+                "data",
+                "data",
+                "Data"
+              ],
+              "explain": "Answer: data. Data encrypted with the public key can only be decrypted using the private key."
+            },
+            {
+              "type": "tf",
+              "q": "Examples of Symmetric Algorithms AES (Advanced Encryption Standard) AES is one of the most widely used encryption algorithms in the world.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Although DES was once widely key, it is now considered less secure because modern computers can break it through brute-force attacks.",
+              "answer": false,
+              "explain": "Not quite — the material refers to used, not key."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Although DES was once widely used, it",
+                  "now considered less secure because modern computers can break it through brute-force attac"
+                ],
+                [
+                  "public key",
+                  "shared openly, while the private key is kept secret by the owner"
+                ],
+                [
+                  "Examples of Asymmetric Algorithms RSA",
+                  "one of the most popular public-key cryptography algorithms"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "security-u5-l3",
+          "title": "Overview of Cryptography — Part 3",
+          "cards": [
+            {
+              "front": "What is Unlike encryption, hashing?",
+              "back": "a one-way process"
+            },
+            {
+              "front": "Unlike encryption, hashing",
+              "back": "a one-way process"
+            },
+            {
+              "front": "What is Hash functions?",
+              "back": "mainly used for: Even a small change in the original data produces a completely different hash value"
+            },
+            {
+              "front": "Hash functions",
+              "back": "mainly used for: Even a small change in the original data produces a completely different hash value"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Unlike encryption, hashing?",
+              "options": [
+                "vulnerable to attacks Cannot recover original data from the hash value Cryptography is used in many areas of modern computing and communication",
+                "a one-way process",
+                "mainly used for: Even a small change in the original data produces a completely different hash value",
+                "a highly secure hash algorithm widely used in: It produces a 256-bit hash value"
+              ],
+              "answer": 1,
+              "explain": "Unlike encryption, hashing: a one-way process"
+            },
+            {
+              "type": "fill",
+              "q": "The original data cannot easily be recovered from the ____ value.",
+              "accept": [
+                "hash",
+                "hash",
+                "Hash"
+              ],
+              "explain": "Answer: hash. The original data cannot easily be recovered from the hash value."
+            },
+            {
+              "type": "tf",
+              "q": "ECC is a modern public-key cryptography technique based on elliptic curve mathematics.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "The original data cannot easily be recovered from the cryptography value.",
+              "answer": false,
+              "explain": "Not quite — the material refers to hash, not cryptography."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Unlike encryption, hashing",
+                  "a one-way process"
+                ],
+                [
+                  "Hash functions",
+                  "mainly used for: Even a small change in the original data produces a completely different "
+                ],
+                [
+                  "SHA-256 (Secure Hash Algorithm 256-bit) SHA-256",
+                  "a highly secure hash algorithm widely used in: It produces a 256-bit hash value"
+                ],
+                [
+                  "Disadvantages of Hash Functions Some older algorithms",
+                  "vulnerable to attacks Cannot recover original data from the hash value Cryptography is use"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-u6",
+      "title": "Digital Signatures & Authentication",
+      "lessons": [
+        {
+          "id": "security-u6-l1",
+          "title": "Digital Signatures & Authentication",
+          "cards": [
+            {
+              "front": "What is Digital signatures and authentication protocols?",
+              "back": "important security mechanisms used to verify identities, protect data integrity, and prevent unauthorized access to systems and information"
+            },
+            {
+              "front": "Digital signatures and authentication protocols",
+              "back": "important security mechanisms used to verify identities, protect data integrity, and prevent unauthorized access to systems and information"
+            },
+            {
+              "front": "What is Digital signatures?",
+              "back": "mainly used to verify the authenticity of electronic messages and documents, while authentication protocols are used to confirm the identity of users, devices, or systems before granting access"
+            },
+            {
+              "front": "Digital signatures",
+              "back": "mainly used to verify the authenticity of electronic messages and documents, while authentication protocols are used to confirm the identity of users, devices, or systems before granting access"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Digital signatures and authentication protocols?",
+              "options": [
+                "mainly used to verify the authenticity of electronic messages and documents, while authentication protocols are used to confirm the identity of users,",
+                "a cryptographic technique used to verify the authenticity and integrity of digital messages, documents, or transactions",
+                "linked to the sender’s private key, it serves as proof of origin",
+                "important security mechanisms used to verify identities, protect data integrity, and prevent unauthorized access to systems and information"
+              ],
+              "answer": 3,
+              "explain": "Digital signatures and authentication protocols: important security mechanisms used to verify identities, protect data integrity, and prevent unauthorized access to systems and information"
+            },
+            {
+              "type": "fill",
+              "q": "____ signatures and authentication protocols are important security mechanisms used to verify identities, protect data integrity, and prevent unauthorized access to systems and information.",
+              "accept": [
+                "digital",
+                "digital",
+                "Digital"
+              ],
+              "explain": "Answer: digital. Digital signatures and authentication protocols are important security mechanisms used to verify identities, protect data integrity, and prevent unauthorized access to systems and "
+            },
+            {
+              "type": "tf",
+              "q": "In modern computer networks and communication systems, protecting information and verifying the identity of users are very important aspects of cybersecurity.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Digital signatures and authentication protocols",
+                  "important security mechanisms used to verify identities, protect data integrity, and preve"
+                ],
+                [
+                  "Digital signatures",
+                  "mainly used to verify the authenticity of electronic messages and documents, while authent"
+                ],
+                [
+                  "digital signature",
+                  "a cryptographic technique used to verify the authenticity and integrity of digital message"
+                ],
+                [
+                  "Because the signature",
+                  "linked to the sender’s private key, it serves as proof of origin"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "security-u6-l2",
+          "title": "Digital Signatures & Authentication — Part 2",
+          "cards": [
+            {
+              "front": "What is If a private key?",
+              "back": "stolen, attackers can create fake signatures"
+            },
+            {
+              "front": "If a private key",
+              "back": "stolen, attackers can create fake signatures"
+            },
+            {
+              "front": "What is Authentication protocols?",
+              "back": "security mechanisms used to verify the identity of users, devices, or systems before granting access to resources"
+            },
+            {
+              "front": "Authentication protocols",
+              "back": "security mechanisms used to verify the identity of users, devices, or systems before granting access to resources"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is If a private key?",
+              "options": [
+                "security mechanisms used to verify the identity of users, devices, or systems before granting access to resources",
+                "important because it prevents unauthorized users from accessing confidential systems and information",
+                "several methods of authentication used in modern systems",
+                "stolen, attackers can create fake signatures"
+              ],
+              "answer": 3,
+              "explain": "If a private key: stolen, attackers can create fake signatures"
+            },
+            {
+              "type": "fill",
+              "q": "____ protocols are security mechanisms used to verify the identity of users, devices, or systems before granting access to resources.",
+              "accept": [
+                "authentication",
+                "authentication",
+                "Authentication"
+              ],
+              "explain": "Answer: authentication. Authentication protocols are security mechanisms used to verify the identity of users, devices, or systems before granting access to resources."
+            },
+            {
+              "type": "tf",
+              "q": "If they do not match, the message may have been modified or forged.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "If a private key",
+                  "stolen, attackers can create fake signatures"
+                ],
+                [
+                  "Authentication protocols",
+                  "security mechanisms used to verify the identity of users, devices, or systems before grant"
+                ],
+                [
+                  "Authentication",
+                  "important because it prevents unauthorized users from accessing confidential systems and i"
+                ],
+                [
+                  "Types of Authentication Protocols There",
+                  "several methods of authentication used in modern systems"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "security-u6-l3",
+          "title": "Digital Signatures & Authentication — Part 3",
+          "cards": [
+            {
+              "front": "What is Biometric systems?",
+              "back": "becoming increasingly popular because they provide strong security and convenience"
+            },
+            {
+              "front": "Biometric systems",
+              "back": "becoming increasingly popular because they provide strong security and convenience"
+            },
+            {
+              "front": "What is Biometric authentication?",
+              "back": "commonly used in: Advantages of Biometric Authentication Biometric data cannot be changed if compromised Importance of Authentication Protocols Authentication protocols are essential for modern information security becau"
+            },
+            {
+              "front": "Biometric authentication",
+              "back": "commonly used in: Advantages of Biometric Authentication Biometric data cannot be changed if compromised Importance of Authentication Protocols Authentication protocols are essential for modern information security becau"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Biometric systems?",
+              "options": [
+                "becoming increasingly popular because they provide strong security and convenience",
+                "commonly used in: Advantages of Biometric Authentication Biometric data cannot be changed if compromised Importance of Authentication Protocols Authen",
+                "Organizations often enforce strong password policies to improve security.",
+                "Two-Factor Authentication (2FA) Two-Factor Authentication (2FA) is a stronger authentication method that requires users to provide two forms of verifi"
+              ],
+              "answer": 0,
+              "explain": "Biometric systems: becoming increasingly popular because they provide strong security and convenience"
+            },
+            {
+              "type": "fill",
+              "q": "2FA greatly improves security because attackers would need both ____ factors to gain access.",
+              "accept": [
+                "authentication",
+                "authentication",
+                "Authentication"
+              ],
+              "explain": "Answer: authentication. 2FA greatly improves security because attackers would need both authentication factors to gain access."
+            },
+            {
+              "type": "tf",
+              "q": "Organizations often enforce strong password policies to improve security.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Two-Factor biometric (2FA) Two-Factor Authentication (2FA) is a stronger authentication method that requires users to provide two forms of verification before access is granted.",
+              "answer": false,
+              "explain": "Not quite — the material refers to authentication, not biometric."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-u7",
+      "title": "Network Security",
+      "lessons": [
+        {
+          "id": "security-u7-l1",
+          "title": "Network Security",
+          "cards": [
+            {
+              "front": "What is main objectives of network security include?",
+              "back": "Protecting data from unauthorized access Ensuring secure communication between systems Preventing cyberattacks and network intrusions Maintaining availability and reliability of network services Network security is achie"
+            },
+            {
+              "front": "main objectives of network security include",
+              "back": "Protecting data from unauthorized access Ensuring secure communication between systems Preventing cyberattacks and network intrusions Maintaining availability and reliability of network services Network security is achie"
+            },
+            {
+              "front": "What is Major Components of Network Security Network security?",
+              "back": "built using several important components that work together to protect systems and data"
+            },
+            {
+              "front": "Major Components of Network Security Network security",
+              "back": "built using several important components that work together to protect systems and data"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is main objectives of network security include?",
+              "options": [
+                "Protecting data from unauthorized access Ensuring secure communication between systems Preventing cyberattacks and network intrusions Maintaining avai",
+                "built using several important components that work together to protect systems and data",
+                "a network security device or software that monitors and controls incoming and outgoing network traffic based on predefined security rules",
+                "Network security refers to the set of technologies, policies, procedures, and practices used to protect computer networks and their data from unauthor"
+              ],
+              "answer": 0,
+              "explain": "main objectives of network security include: Protecting data from unauthorized access Ensuring secure communication between systems Preventing cyberattacks and network intrusions Maintaining availability and reliability of network services Network security is achie"
+            },
+            {
+              "type": "fill",
+              "q": "A computer ____ connects multiple devices such as computers, servers, mobile devices, and routers.",
+              "accept": [
+                "network",
+                "network",
+                "Network"
+              ],
+              "explain": "Answer: network. A computer network connects multiple devices such as computers, servers, mobile devices, and routers."
+            },
+            {
+              "type": "tf",
+              "q": "A computer network connects multiple devices such as computers, servers, mobile devices, and routers.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "While this connectivity improves communication and resource sharing, it also exposes network to various cyber threats.",
+              "answer": false,
+              "explain": "Not quite — the material refers to systems, not network."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "main objectives of network security include",
+                  "Protecting data from unauthorized access Ensuring secure communication between systems Pre"
+                ],
+                [
+                  "Major Components of Network Security Network security",
+                  "built using several important components that work together to protect systems and data"
+                ],
+                [
+                  "firewall",
+                  "a network security device or software that monitors and controls incoming and outgoing net"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "security-u7-l2",
+          "title": "Network Security — Part 2",
+          "cards": [
+            {
+              "front": "What is Virtual Private Network (VPN)?",
+              "back": "a technology that creates a secure and encrypted connection over a public network such as the internet"
+            },
+            {
+              "front": "Virtual Private Network (VPN)",
+              "back": "a technology that creates a secure and encrypted connection over a public network such as the internet"
+            },
+            {
+              "front": "What is Network systems?",
+              "back": "vulnerable to various types of attacks that target confidentiality, integrity, and availability of data"
+            },
+            {
+              "front": "Network systems",
+              "back": "vulnerable to various types of attacks that target confidentiality, integrity, and availability of data"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Virtual Private Network (VPN)?",
+              "options": [
+                "vulnerable to various types of attacks that target confidentiality, integrity, and availability of data",
+                "a type of attack where an attacker intercepts and analyzes data packets transmitted over a network",
+                "an attack where an attacker disguises themselves as a trusted entity to gain unauthorized access to a system or network",
+                "a technology that creates a secure and encrypted connection over a public network such as the internet"
+              ],
+              "answer": 3,
+              "explain": "Virtual Private Network (VPN): a technology that creates a secure and encrypted connection over a public network such as the internet"
+            },
+            {
+              "type": "fill",
+              "q": "It allows users to send and receive data as if their devices were directly connected to a private ____.",
+              "accept": [
+                "network",
+                "network",
+                "Network"
+              ],
+              "explain": "Answer: network. It allows users to send and receive data as if their devices were directly connected to a private network."
+            },
+            {
+              "type": "tf",
+              "q": "A Virtual Private Network (VPN) is a technology that creates a secure and encrypted connection over a public network such as the internet.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Virtual Private Network (VPN)",
+                  "a technology that creates a secure and encrypted connection over a public network such as "
+                ],
+                [
+                  "Network systems",
+                  "vulnerable to various types of attacks that target confidentiality, integrity, and availab"
+                ],
+                [
+                  "Packet sniffing",
+                  "a type of attack where an attacker intercepts and analyzes data packets transmitted over a"
+                ],
+                [
+                  "Secure wireless networks with strong passwords Spoofing",
+                  "an attack where an attacker disguises themselves as a trusted entity to gain unauthorized "
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-u8",
+      "title": "Cybersecurity & Cybercrime",
+      "lessons": [
+        {
+          "id": "security-u8-l1",
+          "title": "Cybersecurity & Cybercrime",
+          "cards": [
+            {
+              "front": "What is Both concepts?",
+              "back": "closely related because cybersecurity measures are used to prevent or reduce cybercrime"
+            },
+            {
+              "front": "Both concepts",
+              "back": "closely related because cybersecurity measures are used to prevent or reduce cybercrime"
+            },
+            {
+              "front": "What is Cybersecurity?",
+              "back": "essential because almost all modern activities rely on digital systems"
+            },
+            {
+              "front": "Cybersecurity",
+              "back": "essential because almost all modern activities rely on digital systems"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Both concepts?",
+              "options": [
+                "In today’s digital world, computers, mobile devices, and the internet are widely used for communication, education, business, banking, and entertainme",
+                "closely related because cybersecurity measures are used to prevent or reduce cybercrime",
+                "essential because almost all modern activities rely on digital systems",
+                "Protecting information from unauthorized access Ensuring data confidentiality, integrity, and availability Preventing cyberattacks and data breaches S"
+              ],
+              "answer": 1,
+              "explain": "Both concepts: closely related because cybersecurity measures are used to prevent or reduce cybercrime"
+            },
+            {
+              "type": "fill",
+              "q": "As a result, the concepts of ____ and cybercrime have become very important in protecting digital systems and addressing illegal activities carried out through technology.",
+              "accept": [
+                "cybersecurity",
+                "cybersecurity",
+                "Cybersecurity"
+              ],
+              "explain": "Answer: cybersecurity. As a result, the concepts of cybersecurity and cybercrime have become very important in protecting digital systems and addressing illegal activities carried out through technology."
+            },
+            {
+              "type": "tf",
+              "q": "In today’s digital world, computers, mobile devices, and the internet are widely used for communication, education, business, banking, and entertainment.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "While this technological advancement has improved efficiency and connectivity, it has also exposed individuals and cybersecurity to various security risks.",
+              "answer": false,
+              "explain": "Not quite — the material refers to organizations, not cybersecurity."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Both concepts",
+                  "closely related because cybersecurity measures are used to prevent or reduce cybercrime"
+                ],
+                [
+                  "Cybersecurity",
+                  "essential because almost all modern activities rely on digital systems"
+                ],
+                [
+                  "main goals of cybersecurity include",
+                  "Protecting information from unauthorized access Ensuring data confidentiality, integrity, "
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "security-u8-l2",
+          "title": "Cybersecurity & Cybercrime — Part 2",
+          "cards": [
+            {
+              "front": "What is stolen identity may be used to?",
+              "back": "Identity theft can cause serious financial and emotional damage to victims"
+            },
+            {
+              "front": "stolen identity may be used to",
+              "back": "Identity theft can cause serious financial and emotional damage to victims"
+            },
+            {
+              "front": "____ and access management These components ensure that all parts of a digital system are protected from threats.",
+              "back": "Identity and access management These components ensure that all parts of a digital system are protected from threats."
+            },
+            {
+              "front": "____ refers to illegal activities that are carried out using computers, digital devices, or the internet.",
+              "back": "Cybercrime refers to illegal activities that are carried out using computers, digital devices, or the internet."
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is stolen identity may be used to?",
+              "options": [
+                "Cybercriminals use technology to commit offenses such as theft, fraud, harassment, and data breaches.",
+                "Identity theft can cause serious financial and emotional damage to victims",
+                "Identity and access management These components ensure that all parts of a digital system are protected from threats.",
+                "Cybercrime refers to illegal activities that are carried out using computers, digital devices, or the internet."
+              ],
+              "answer": 1,
+              "explain": "stolen identity may be used to: Identity theft can cause serious financial and emotional damage to victims"
+            },
+            {
+              "type": "fill",
+              "q": "____ and access management These components ensure that all parts of a digital system are protected from threats.",
+              "accept": [
+                "identity",
+                "identity",
+                "Identity"
+              ],
+              "explain": "Answer: identity. Identity and access management These components ensure that all parts of a digital system are protected from threats."
+            },
+            {
+              "type": "tf",
+              "q": "Identity and access management These components ensure that all parts of a digital system are protected from threats.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "identity refers to illegal activities that are carried out using computers, digital devices, or the internet.",
+              "answer": false,
+              "explain": "Not quite — the material refers to cybercrime, not identity."
+            }
+          ]
+        },
+        {
+          "id": "security-u8-l3",
+          "title": "Cybersecurity & Cybercrime — Part 3",
+          "cards": [
+            {
+              "front": "What is Ransomware?",
+              "back": "a type of malicious software that encrypts a victim’s files or locks their system, making it inaccessible"
+            },
+            {
+              "front": "Ransomware",
+              "back": "a type of malicious software that encrypts a victim’s files or locks their system, making it inaccessible"
+            },
+            {
+              "front": "What is Ransomware attacks?",
+              "back": "highly dangerous because they can: For example, an organization may find its files encrypted and be forced to pay a ransom to regain access"
+            },
+            {
+              "front": "Ransomware attacks",
+              "back": "highly dangerous because they can: For example, an organization may find its files encrypted and be forced to pay a ransom to regain access"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Ransomware?",
+              "options": [
+                "highly dangerous because they can: For example, an organization may find its files encrypted and be forced to pay a ransom to regain access",
+                "important security mechanisms used in computer systems and networks to verify the identity of users, devices, or services before granting access to re",
+                "a critical component because it prevents unauthorized access, reduces fraud, and strengthens overall system security",
+                "a type of malicious software that encrypts a victim’s files or locks their system, making it inaccessible"
+              ],
+              "answer": 3,
+              "explain": "Ransomware: a type of malicious software that encrypts a victim’s files or locks their system, making it inaccessible"
+            },
+            {
+              "type": "fill",
+              "q": "____ applications are important security mechanisms used in computer systems and networks to verify the identity of users, devices, or services before granting access to resources.",
+              "accept": [
+                "authentication",
+                "authentication",
+                "Authentication"
+              ],
+              "explain": "Answer: authentication. Authentication applications are important security mechanisms used in computer systems and networks to verify the identity of users, devices, or services before granting access to "
+            },
+            {
+              "type": "tf",
+              "q": "Cyberstalking refers to the use of the internet or digital communication tools to harass, threaten, or intimidate a person repeatedly.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "authentication can cause emotional distress, fear, and privacy invasion for victims.",
+              "answer": false,
+              "explain": "Not quite — the material refers to cyberstalking, not authentication."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Ransomware",
+                  "a type of malicious software that encrypts a victim’s files or locks their system, making "
+                ],
+                [
+                  "Ransomware attacks",
+                  "highly dangerous because they can: For example, an organization may find its files encrypt"
+                ],
+                [
+                  "Authentication applications",
+                  "important security mechanisms used in computer systems and networks to verify the identity"
+                ],
+                [
+                  "In modern cybersecurity, authentication",
+                  "a critical component because it prevents unauthorized access, reduces fraud, and strengthe"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-u9",
+      "title": "Authentication Applications: Kerberos",
+      "lessons": [
+        {
+          "id": "security-u9-l1",
+          "title": "Prevents Password Transmission Over the Network",
+          "cards": [
+            {
+              "front": "What is Kerberos?",
+              "back": "a network authentication protocol designed to provide secure authentication over insecure networks such as the internet"
+            },
+            {
+              "front": "Kerberos",
+              "back": "a network authentication protocol designed to provide secure authentication over insecure networks such as the internet"
+            },
+            {
+              "front": "What is characteristics?",
+              "back": "difficult to copy or steal, making biometrics a strong form of authentication"
+            },
+            {
+              "front": "characteristics",
+              "back": "difficult to copy or steal, making biometrics a strong form of authentication"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Kerberos?",
+              "options": [
+                "widely used in modern security applications such as smartphones, banking systems, airports, and government identification systems",
+                "Kerberos is a network authentication protocol designed to provide secure authentication over insecure networks such as the internet.",
+                "a network authentication protocol designed to provide secure authentication over insecure networks such as the internet",
+                "difficult to copy or steal, making biometrics a strong form of authentication"
+              ],
+              "answer": 2,
+              "explain": "Kerberos: a network authentication protocol designed to provide secure authentication over insecure networks such as the internet"
+            },
+            {
+              "type": "fill",
+              "q": "____ is a network authentication protocol designed to provide secure authentication over insecure networks such as the internet.",
+              "accept": [
+                "kerberos",
+                "kerberos",
+                "Kerberos"
+              ],
+              "explain": "Answer: kerberos. Kerberos is a network authentication protocol designed to provide secure authentication over insecure networks such as the internet."
+            },
+            {
+              "type": "tf",
+              "q": "Kerberos is a network authentication protocol designed to provide secure authentication over insecure networks such as the internet.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "It kerberos a ticket-based system to verify the identity of users and services without transmitting passwords directly across the network.",
+              "answer": false,
+              "explain": "Not quite — the material refers to uses, not kerberos."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Kerberos",
+                  "a network authentication protocol designed to provide secure authentication over insecure "
+                ],
+                [
+                  "characteristics",
+                  "difficult to copy or steal, making biometrics a strong form of authentication"
+                ],
+                [
+                  "Biometric systems",
+                  "widely used in modern security applications such as smartphones, banking systems, airports"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "security-u9-l2",
+          "title": "Authentication Applications: Kerberos — Part 2",
+          "cards": [
+            {
+              "front": "What is store authentication data and?",
+              "back": "used in combination with passwords or PINs to provide stronger security"
+            },
+            {
+              "front": "store authentication data and",
+              "back": "used in combination with passwords or PINs to provide stronger security"
+            },
+            {
+              "front": "What is smart card?",
+              "back": "a plastic card embedded with a microchip that stores user credentials and security information"
+            },
+            {
+              "front": "smart card",
+              "back": "a plastic card embedded with a microchip that stores user credentials and security information"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is store authentication data and?",
+              "options": [
+                "used in combination with passwords or PINs to provide stronger security",
+                "a plastic card embedded with a microchip that stores user credentials and security information",
+                "commonly used in: Government identification cards Employee access control systems The smart card communicates with a reader device to verify user iden",
+                "a physical or digital device that generates authentication codes used for verifying identity"
+              ],
+              "answer": 0,
+              "explain": "store authentication data and: used in combination with passwords or PINs to provide stronger security"
+            },
+            {
+              "type": "fill",
+              "q": "A ____ card is a plastic card embedded with a microchip that stores user credentials and security information.",
+              "accept": [
+                "smart",
+                "smart",
+                "Smart"
+              ],
+              "explain": "Answer: smart. A smart card is a plastic card embedded with a microchip that stores user credentials and security information."
+            },
+            {
+              "type": "tf",
+              "q": "They store authentication data and are used in combination with passwords or PINs to provide stronger security.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "A tokens card is a plastic card embedded with a microchip that stores user credentials and security information.",
+              "answer": false,
+              "explain": "Not quite — the material refers to smart, not tokens."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "store authentication data and",
+                  "used in combination with passwords or PINs to provide stronger security"
+                ],
+                [
+                  "smart card",
+                  "a plastic card embedded with a microchip that stores user credentials and security informa"
+                ],
+                [
+                  "Smart cards",
+                  "commonly used in: Government identification cards Employee access control systems The smar"
+                ],
+                [
+                  "security token",
+                  "a physical or digital device that generates authentication codes used for verifying identi"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-u10",
+      "title": "IP Security (IPSec)",
+      "lessons": [
+        {
+          "id": "security-u10-l1",
+          "title": "IP Security (IPSec)",
+          "cards": [
+            {
+              "front": "What is IP Security (IPSec)?",
+              "back": "a collection of protocols designed to secure Internet Protocol (IP) communications by ensuring safe transmission of data across potentially insecure networks such as the internet"
+            },
+            {
+              "front": "IP Security (IPSec)",
+              "back": "a collection of protocols designed to secure Internet Protocol (IP) communications by ensuring safe transmission of data across potentially insecure networks such as the internet"
+            },
+            {
+              "front": "What is IPSec?",
+              "back": "commonly used in Virtual Private Networks (VPNs), secure communication between offices, and protection of sensitive data transmitted over public networks"
+            },
+            {
+              "front": "IPSec",
+              "back": "commonly used in Virtual Private Networks (VPNs), secure communication between offices, and protection of sensitive data transmitted over public networks"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is IP Security (IPSec)?",
+              "options": [
+                "commonly used in Virtual Private Networks (VPNs), secure communication between offices, and protection of sensitive data transmitted over public netwo",
+                "to ensure secure, reliable, and trusted communication between systems",
+                "not sent to or received from unauthorized sources",
+                "a collection of protocols designed to secure Internet Protocol (IP) communications by ensuring safe transmission of data across potentially insecure n"
+              ],
+              "answer": 3,
+              "explain": "IP Security (IPSec): a collection of protocols designed to secure Internet Protocol (IP) communications by ensuring safe transmission of data across potentially insecure networks such as the internet"
+            },
+            {
+              "type": "fill",
+              "q": "IP Security (IPSec) is a collection of protocols designed to secure Internet Protocol (IP) communications by ensuring safe transmission of ____ across potentially insecure networks such as the internet.",
+              "accept": [
+                "data",
+                "data",
+                "Data"
+              ],
+              "explain": "Answer: data. IP Security (IPSec) is a collection of protocols designed to secure Internet Protocol (IP) communications by ensuring safe transmission of data across potentially insecure networks"
+            },
+            {
+              "type": "tf",
+              "q": "It is widely used in modern networking systems to protect data as it travels between devices, networks, and organizations.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Since IP was originally designed without strong built-in security features, it is vulnerable to attacks such as ipsec interception, modification, and impersonation.",
+              "answer": false,
+              "explain": "Not quite — the material refers to data, not ipsec."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "IP Security (IPSec)",
+                  "a collection of protocols designed to secure Internet Protocol (IP) communications by ensu"
+                ],
+                [
+                  "IPSec",
+                  "commonly used in Virtual Private Networks (VPNs), secure communication between offices, an"
+                ],
+                [
+                  "main goal of IPSec",
+                  "to ensure secure, reliable, and trusted communication between systems"
+                ],
+                [
+                  "helps ensure that data",
+                  "not sent to or received from unauthorized sources"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "security-u10-l2",
+          "title": "IP Security (IPSec) — Part 2",
+          "cards": [
+            {
+              "front": "What is data?",
+              "back": "encrypted or authenticated Used for end-to-end communication between two devices Common in host-to-host communication A user sending a secure message directly to a server"
+            },
+            {
+              "front": "data",
+              "back": "encrypted or authenticated Used for end-to-end communication between two devices Common in host-to-host communication A user sending a secure message directly to a server"
+            },
+            {
+              "front": "What is Original packet?",
+              "back": "fully encrypted A new IP header is added for routing Used for network-to-network communication Provides stronger security than Transport Mode Communication between two branch offices of a company over the internet using"
+            },
+            {
+              "front": "Original packet",
+              "back": "fully encrypted A new IP header is added for routing Used for network-to-network communication Provides stronger security than Transport Mode Communication between two branch offices of a company over the internet using"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is data?",
+              "options": [
+                "IPSec operates in two different modes depending on how security is applied to IP packets: In Transport Mode, IPSec only protects the payload (data par",
+                "encrypted or authenticated Used for end-to-end communication between two devices Common in host-to-host communication A user sending a secure message ",
+                "fully encrypted A new IP header is added for routing Used for network-to-network communication Provides stronger security than Transport Mode Communic",
+                "widely used in Virtual Private Networks to create secure connections"
+              ],
+              "answer": 1,
+              "explain": "data: encrypted or authenticated Used for end-to-end communication between two devices Common in host-to-host communication A user sending a secure message directly to a server"
+            },
+            {
+              "type": "fill",
+              "q": "____ provides several important benefits for network security: It protects data using encryption, authentication, and integrity checks.",
+              "accept": [
+                "ipsec",
+                "ipsec",
+                "Ipsec"
+              ],
+              "explain": "Answer: ipsec. IPSec provides several important benefits for network security: It protects data using encryption, authentication, and integrity checks."
+            },
+            {
+              "type": "tf",
+              "q": "The data is encrypted or authenticated Used for end-to-end communication between two devices Common in host-to-host communication A user sending a secure message directly to a server.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "In Tunnel Mode, the entire IP packet (including both header and communication) is encrypted and encapsulated inside a new IP packet.",
+              "answer": false,
+              "explain": "Not quite — the material refers to data, not communication."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "data",
+                  "encrypted or authenticated Used for end-to-end communication between two devices Common in"
+                ],
+                [
+                  "Original packet",
+                  "fully encrypted A new IP header is added for routing Used for network-to-network communica"
+                ],
+                [
+                  "IPSec",
+                  "widely used in Virtual Private Networks to create secure connections"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-u11",
+      "title": "Web Security: SSL & TLS",
+      "lessons": [
+        {
+          "id": "security-u11-l1",
+          "title": "Web Security: SSL & TLS",
+          "cards": [
+            {
+              "front": "What is Secure Sockets Layer (SSL)?",
+              "back": "an older cryptographic protocol designed to provide secure communication over a computer network, especially the internet"
+            },
+            {
+              "front": "Secure Sockets Layer (SSL)",
+              "back": "an older cryptographic protocol designed to provide secure communication over a computer network, especially the internet"
+            },
+            {
+              "front": "What is One of the main functions of SSL/TLS?",
+              "back": "to encrypt web traffic"
+            },
+            {
+              "front": "One of the main functions of SSL/TLS",
+              "back": "to encrypt web traffic"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Secure Sockets Layer (SSL)?",
+              "options": [
+                "to encrypt web traffic",
+                "By encrypting this data, SSL/TLS ensures that it cannot be stolen or misused by cybercriminals during transmission",
+                "essential for securing online financial transactions such as: It ensures that transaction details remain confidential and accurate",
+                "an older cryptographic protocol designed to provide secure communication over a computer network, especially the internet"
+              ],
+              "answer": 3,
+              "explain": "Secure Sockets Layer (SSL): an older cryptographic protocol designed to provide secure communication over a computer network, especially the internet"
+            },
+            {
+              "type": "fill",
+              "q": "Web ____ refers to the protection of websites, web applications, and online communication from cyber threats, unauthorized access, data breaches, and attacks.",
+              "accept": [
+                "security",
+                "security",
+                "Security"
+              ],
+              "explain": "Answer: security. Web security refers to the protection of websites, web applications, and online communication from cyber threats, unauthorized access, data breaches, and attacks."
+            },
+            {
+              "type": "tf",
+              "q": "Web security refers to the protection of websites, web applications, and online communication from cyber threats, unauthorized access, data breaches, and attacks.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Since most modern activities such as banking, shopping, communication, and education are carried out on the ssl, securing web traffic has become very important.",
+              "answer": false,
+              "explain": "Not quite — the material refers to web, not ssl."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Secure Sockets Layer (SSL)",
+                  "an older cryptographic protocol designed to provide secure communication over a computer n"
+                ],
+                [
+                  "One of the main functions of SSL/TLS",
+                  "to encrypt web traffic"
+                ],
+                [
+                  "SSL/TLS protects sensitive information such as",
+                  "By encrypting this data, SSL/TLS ensures that it cannot be stolen or misused by cybercrimi"
+                ],
+                [
+                  "SSL/TLS",
+                  "essential for securing online financial transactions such as: It ensures that transaction "
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "security-u11-l2",
+          "title": "Web Security: SSL & TLS — Part 2",
+          "cards": [
+            {
+              "front": "What is HTTPS (HyperText Transfer Protocol Secure) HTTPS?",
+              "back": "an extension of HTTP that uses SSL/TLS protocols to provide secure communication over the internet"
+            },
+            {
+              "front": "HTTPS (HyperText Transfer Protocol Secure) HTTPS",
+              "back": "an extension of HTTP that uses SSL/TLS protocols to provide secure communication over the internet"
+            },
+            {
+              "front": "What is HTTP data?",
+              "back": "encrypted using SSL/TLS Secure connection is established between browser and server Data is transmitted safely over the internet Encrypts data during transmission Verifies website identity using certificates Protects aga"
+            },
+            {
+              "front": "HTTP data",
+              "back": "encrypted using SSL/TLS Secure connection is established between browser and server Data is transmitted safely over the internet Encrypts data during transmission Verifies website identity using certificates Protects aga"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is HTTPS (HyperText Transfer Protocol Secure) HTTPS?",
+              "options": [
+                "issued by trusted organizations called Certificate Authorities (CAs)",
+                "an extension of HTTP that uses SSL/TLS protocols to provide secure communication over the internet",
+                "encrypted using SSL/TLS Secure connection is established between browser and server Data is transmitted safely over the internet Encrypts data during ",
+                "digital certificates that verify the identity of a website and enable encrypted communication"
+              ],
+              "answer": 1,
+              "explain": "HTTPS (HyperText Transfer Protocol Secure) HTTPS: an extension of HTTP that uses SSL/TLS protocols to provide secure communication over the internet"
+            },
+            {
+              "type": "fill",
+              "q": "When a website uses HTTPS, it means that all ____ exchanged between the user and the website is encrypted and protected.",
+              "accept": [
+                "data",
+                "data",
+                "Data"
+              ],
+              "explain": "Answer: data. When a website uses HTTPS, it means that all data exchanged between the user and the website is encrypted and protected."
+            },
+            {
+              "type": "tf",
+              "q": "HTTPS (HyperText Transfer Protocol Secure) HTTPS is an extension of HTTP that uses SSL/TLS protocols to provide secure communication over the internet.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "It is the standard protocol used by data websites.",
+              "answer": false,
+              "explain": "Not quite — the material refers to secure, not data."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "HTTPS (HyperText Transfer Protocol Secure) HTTPS",
+                  "an extension of HTTP that uses SSL/TLS protocols to provide secure communication over the "
+                ],
+                [
+                  "HTTP data",
+                  "encrypted using SSL/TLS Secure connection is established between browser and server Data i"
+                ],
+                [
+                  "SSL/TLS certificates",
+                  "digital certificates that verify the identity of a website and enable encrypted communicat"
+                ],
+                [
+                  "certificates",
+                  "issued by trusted organizations called Certificate Authorities (CAs)"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-u12",
+      "title": "Firewalls",
+      "lessons": [
+        {
+          "id": "security-u12-l1",
+          "title": "Firewalls",
+          "cards": [
+            {
+              "front": "What is firewall?",
+              "back": "a network security system that monitors, filters, and controls incoming and outgoing network traffic based on predefined security rules"
+            },
+            {
+              "front": "firewall",
+              "back": "a network security system that monitors, filters, and controls incoming and outgoing network traffic based on predefined security rules"
+            },
+            {
+              "front": "What is Their main purpose?",
+              "back": "to prevent unauthorized access while allowing legitimate communication to pass through"
+            },
+            {
+              "front": "Their main purpose",
+              "back": "to prevent unauthorized access while allowing legitimate communication to pass through"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is firewall?",
+              "options": [
+                "a network security system that monitors, filters, and controls incoming and outgoing network traffic based on predefined security rules",
+                "to prevent unauthorized access while allowing legitimate communication to pass through",
+                "considered one of the first lines of defense against cyberattacks",
+                "classified into different types based on how they monitor and control network traffic"
+              ],
+              "answer": 0,
+              "explain": "firewall: a network security system that monitors, filters, and controls incoming and outgoing network traffic based on predefined security rules"
+            },
+            {
+              "type": "fill",
+              "q": "A ____ is a network security system that monitors, filters, and controls incoming and outgoing network traffic based on predefined security rules.",
+              "accept": [
+                "firewall",
+                "firewall",
+                "Firewall"
+              ],
+              "explain": "Answer: firewall. A firewall is a network security system that monitors, filters, and controls incoming and outgoing network traffic based on predefined security rules."
+            },
+            {
+              "type": "tf",
+              "q": "A firewall is a network security system that monitors, filters, and controls incoming and outgoing network traffic based on predefined security rules.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "It acts as a protective barrier between a trusted internal firewall (such as an organization’s private network) and untrusted external networks (such as the internet).",
+              "answer": false,
+              "explain": "Not quite — the material refers to network, not firewall."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "firewall",
+                  "a network security system that monitors, filters, and controls incoming and outgoing netwo"
+                ],
+                [
+                  "Their main purpose",
+                  "to prevent unauthorized access while allowing legitimate communication to pass through"
+                ],
+                [
+                  "In modern cybersecurity, firewalls",
+                  "considered one of the first lines of defense against cyberattacks"
+                ],
+                [
+                  "Firewalls",
+                  "classified into different types based on how they monitor and control network traffic"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "security-u12-l2",
+          "title": "Firewalls — Part 2",
+          "cards": [
+            {
+              "front": "What is NGFWs?",
+              "back": "designed to handle modern cyber threats that traditional firewalls cannot detect"
+            },
+            {
+              "front": "NGFWs",
+              "back": "designed to handle modern cyber threats that traditional firewalls cannot detect"
+            },
+            {
+              "front": "What is policies define what types of traffic?",
+              "back": "allowed or denied"
+            },
+            {
+              "front": "policies define what types of traffic",
+              "back": "allowed or denied"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is NGFWs?",
+              "options": [
+                "allowed or denied",
+                "essential in protecting modern computer systems because they: Prevent unauthorized access to networks Protect sensitive data from cyberattacks Monitor",
+                "powerful security tools, they also have some limitations: Cannot stop attacks from internal users May not detect encrypted threats without advanced fe",
+                "designed to handle modern cyber threats that traditional firewalls cannot detect"
+              ],
+              "answer": 3,
+              "explain": "NGFWs: designed to handle modern cyber threats that traditional firewalls cannot detect"
+            },
+            {
+              "type": "fill",
+              "q": "NGFWs are designed to handle modern cyber threats that traditional ____ cannot detect.",
+              "accept": [
+                "firewalls",
+                "firewalls",
+                "Firewalls"
+              ],
+              "explain": "Answer: firewalls. NGFWs are designed to handle modern cyber threats that traditional firewalls cannot detect."
+            },
+            {
+              "type": "tf",
+              "q": "NGFWs are designed to handle modern cyber threats that traditional firewalls cannot detect.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "cannot perform several important functions in network security.",
+              "answer": false,
+              "explain": "Not quite — the material refers to firewalls, not cannot."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "NGFWs",
+                  "designed to handle modern cyber threats that traditional firewalls cannot detect"
+                ],
+                [
+                  "policies define what types of traffic",
+                  "allowed or denied"
+                ],
+                [
+                  "Firewalls",
+                  "essential in protecting modern computer systems because they: Prevent unauthorized access "
+                ],
+                [
+                  "Although firewalls",
+                  "powerful security tools, they also have some limitations: Cannot stop attacks from interna"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-u13",
+      "title": "Design of Trusted Systems",
+      "lessons": [
+        {
+          "id": "security-u13-l1",
+          "title": "Design of Trusted Systems",
+          "cards": [
+            {
+              "front": "What is Trusted systems?",
+              "back": "computer systems designed to strictly enforce security policies and ensure that sensitive data and resources are protected from unauthorized access, misuse, or modification"
+            },
+            {
+              "front": "Trusted systems",
+              "back": "computer systems designed to strictly enforce security policies and ensure that sensitive data and resources are protected from unauthorized access, misuse, or modification"
+            },
+            {
+              "front": "What is systems?",
+              "back": "built with strong security mechanisms that guarantee correct and reliable enforcement of rules governing access to information"
+            },
+            {
+              "front": "systems",
+              "back": "built with strong security mechanisms that guarantee correct and reliable enforcement of rules governing access to information"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Trusted systems?",
+              "options": [
+                "typically implemented using: User authentication (passwords, biometrics) Role-Based Access Control (RBAC) For example, in a university system, student",
+                "computer systems designed to strictly enforce security policies and ensure that sensitive data and resources are protected from unauthorized access, m",
+                "built with strong security mechanisms that guarantee correct and reliable enforcement of rules governing access to information",
+                "expected to behave in a predictable and secure manner, even in the presence of attempts to bypass security controls"
+              ],
+              "answer": 1,
+              "explain": "Trusted systems: computer systems designed to strictly enforce security policies and ensure that sensitive data and resources are protected from unauthorized access, misuse, or modification"
+            },
+            {
+              "type": "fill",
+              "q": "Trusted systems are computer systems designed to strictly enforce security policies and ensure that sensitive data and resources are protected from unauthorized ____, misuse, or modification.",
+              "accept": [
+                "access",
+                "access",
+                "Access"
+              ],
+              "explain": "Answer: access. Trusted systems are computer systems designed to strictly enforce security policies and ensure that sensitive data and resources are protected from unauthorized access, misuse, or "
+            },
+            {
+              "type": "tf",
+              "q": "These systems are built with strong security mechanisms that guarantee correct and reliable enforcement of rules governing access to information.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "A trusted access is expected to behave in a predictable and secure manner, even in the presence of attempts to bypass security controls.",
+              "answer": false,
+              "explain": "Not quite — the material refers to system, not access."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Trusted systems",
+                  "computer systems designed to strictly enforce security policies and ensure that sensitive "
+                ],
+                [
+                  "systems",
+                  "built with strong security mechanisms that guarantee correct and reliable enforcement of r"
+                ],
+                [
+                  "trusted system",
+                  "expected to behave in a predictable and secure manner, even in the presence of attempts to"
+                ],
+                [
+                  "Access control",
+                  "typically implemented using: User authentication (passwords, biometrics) Role-Based Access"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "security-u13-l2",
+          "title": "Design of Trusted Systems — Part 2",
+          "cards": [
+            {
+              "front": "What is Trusted Computing Base typically includes?",
+              "back": "Hardware components (CPU, memory protection units) These components work together to enforce security rules and protect system resources"
+            },
+            {
+              "front": "Trusted Computing Base typically includes",
+              "back": "Hardware components (CPU, memory protection units) These components work together to enforce security rules and protect system resources"
+            },
+            {
+              "front": "What is Trusted Computing Base?",
+              "back": "important because: It forms the foundation of system security It ensures reliable enforcement of security policies It reduces the risk of unauthorized access It helps maintain system trustworthiness A small and well-desi"
+            },
+            {
+              "front": "Trusted Computing Base",
+              "back": "important because: It forms the foundation of system security It ensures reliable enforcement of security policies It reduces the risk of unauthorized access It helps maintain system trustworthiness A small and well-desi"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Trusted Computing Base typically includes?",
+              "options": [
+                "essential in environments where security and reliability are critical",
+                "The Trusted Computing Base typically includes: Hardware components (CPU, memory protection units) These components work together to enforce security r",
+                "Hardware components (CPU, memory protection units) These components work together to enforce security rules and protect system resources",
+                "important because: It forms the foundation of system security It ensures reliable enforcement of security policies It reduces the risk of unauthorized"
+              ],
+              "answer": 2,
+              "explain": "Trusted Computing Base typically includes: Hardware components (CPU, memory protection units) These components work together to enforce security rules and protect system resources"
+            },
+            {
+              "type": "fill",
+              "q": "The Trusted Computing Base typically includes: Hardware components (CPU, memory protection units) These components work together to enforce ____ rules and protect system resources.",
+              "accept": [
+                "security",
+                "security",
+                "Security"
+              ],
+              "explain": "Answer: security. The Trusted Computing Base typically includes: Hardware components (CPU, memory protection units) These components work together to enforce security rules and protect system resour"
+            },
+            {
+              "type": "tf",
+              "q": "Trusted systems are essential in environments where system and reliability are critical.",
+              "answer": false,
+              "explain": "Not quite — the material refers to security, not system."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Trusted Computing Base typically includes",
+                  "Hardware components (CPU, memory protection units) These components work together to enfor"
+                ],
+                [
+                  "Trusted Computing Base",
+                  "important because: It forms the foundation of system security It ensures reliable enforcem"
+                ],
+                [
+                  "Trusted systems",
+                  "essential in environments where security and reliability are critical"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-u14",
+      "title": "Viruses, Worms & Intruders",
+      "lessons": [
+        {
+          "id": "security-u14-l1",
+          "title": "Requires User Action to Spread",
+          "cards": [
+            {
+              "front": "What is Among the most common security threats?",
+              "back": "viruses, worms, and intruders"
+            },
+            {
+              "front": "Among the most common security threats",
+              "back": "viruses, worms, and intruders"
+            },
+            {
+              "front": "What is Understanding these threats?",
+              "back": "important for designing effective security measures and protecting computer systems from cyberattacks"
+            },
+            {
+              "front": "Understanding these threats",
+              "back": "important for designing effective security measures and protecting computer systems from cyberattacks"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Among the most common security threats?",
+              "options": [
+                "a type of malicious software (malware) that attaches itself to legitimate files or programs and spreads from one system to another when the infected f",
+                "designed to perform harmful activities such as deleting files, corrupting data, slowing down system performance, or stealing information",
+                "viruses, worms, and intruders",
+                "important for designing effective security measures and protecting computer systems from cyberattacks"
+              ],
+              "answer": 2,
+              "explain": "Among the most common security threats: viruses, worms, and intruders"
+            },
+            {
+              "type": "fill",
+              "q": "Among the most common security threats are viruses, ____, and intruders.",
+              "accept": [
+                "worms",
+                "worms",
+                "Worms"
+              ],
+              "explain": "Answer: worms. Among the most common security threats are viruses, worms, and intruders."
+            },
+            {
+              "type": "tf",
+              "q": "In computer security, threats to systems and networks are not only caused by external attackers but also by malicious software and unauthorized users.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "Among the most common security threats are viruses, viruses, and intruders.",
+              "answer": false,
+              "explain": "Not quite — the material refers to worms, not viruses."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Among the most common security threats",
+                  "viruses, worms, and intruders"
+                ],
+                [
+                  "Understanding these threats",
+                  "important for designing effective security measures and protecting computer systems from c"
+                ],
+                [
+                  "computer virus",
+                  "a type of malicious software (malware) that attaches itself to legitimate files or program"
+                ],
+                [
+                  "Viruses",
+                  "designed to perform harmful activities such as deleting files, corrupting data, slowing do"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        },
+        {
+          "id": "security-u14-l2",
+          "title": "Viruses, Worms & Intruders — Part 2",
+          "cards": [
+            {
+              "front": "What is Intruders?",
+              "back": "generally classified into three main types: A masquerader is an intruder who gains unauthorized access to a system by pretending to be a legitimate user"
+            },
+            {
+              "front": "Intruders",
+              "back": "generally classified into three main types: A masquerader is an intruder who gains unauthorized access to a system by pretending to be a legitimate user"
+            },
+            {
+              "front": "What is Focuses on bypassing authentication systems A misfeasor?",
+              "back": "a legitimate user who misuses their authorized access rights to perform unauthorized actions within a system"
+            },
+            {
+              "front": "Focuses on bypassing authentication systems A misfeasor",
+              "back": "a legitimate user who misuses their authorized access rights to perform unauthorized actions within a system"
+            }
+          ],
+          "questions": [
+            {
+              "type": "mc",
+              "q": "What is Intruders?",
+              "options": [
+                "Install firewalls and antivirus software Keep operating systems updated Disable unnecessary network services Use secure network configurations Intrude",
+                "generally classified into three main types: A masquerader is an intruder who gains unauthorized access to a system by pretending to be a legitimate us",
+                "a legitimate user who misuses their authorized access rights to perform unauthorized actions within a system",
+                "not permitted to view"
+              ],
+              "answer": 1,
+              "explain": "Intruders: generally classified into three main types: A masquerader is an intruder who gains unauthorized access to a system by pretending to be a legitimate user"
+            },
+            {
+              "type": "fill",
+              "q": "Install firewalls and antivirus software Keep operating systems updated Disable unnecessary network services Use secure network configurations ____ are unauthorized users who attempt to gain access to computer systems or networks without permission.",
+              "accept": [
+                "intruders",
+                "intruders",
+                "Intruders"
+              ],
+              "explain": "Answer: intruders. Install firewalls and antivirus software Keep operating systems updated Disable unnecessary network services Use secure network configurations Intruders are unauthorized users who "
+            },
+            {
+              "type": "tf",
+              "q": "They may exploit system vulnerabilities, steal credentials, or bypass security controls to access sensitive information.",
+              "answer": true,
+              "explain": "This statement is directly supported by the material."
+            },
+            {
+              "type": "tf",
+              "q": "access pose serious security threats because they can compromise system confidentiality, integrity, and availability.",
+              "answer": false,
+              "explain": "Not quite — the material refers to intruders, not access."
+            },
+            {
+              "type": "match",
+              "pairs": [
+                [
+                  "Intruders",
+                  "generally classified into three main types: A masquerader is an intruder who gains unautho"
+                ],
+                [
+                  "Focuses on bypassing authentication systems A misfeasor",
+                  "a legitimate user who misuses their authorized access rights to perform unauthorized actio"
+                ],
+                [
+                  "employee accessing confidential files they",
+                  "not permitted to view"
+                ]
+              ],
+              "explain": "Match each term to the definition used in the material."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "built-in"
+}
