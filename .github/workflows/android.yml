@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   publish:
@@ -97,10 +98,11 @@ jobs:
           overwrite_files: true
           fail_on_unmatched_files: true
 
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./publish
-          publish_branch: gh-pages
-          force_orphan: true
+      # Pages is deployed by pages.yml (single publisher). Trigger it now that a
+      # fresh release APK exists so /xcool.apk on the site is the new build.
+      # (Previously this deployed to the gh-pages branch, which the site does
+      # not serve from — the artifact deployment always won and had no APK.)
+      - name: Redeploy Pages with the new APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run pages.yml --ref master

@@ -28,6 +28,8 @@ jobs:
         uses: actions/configure-pages@v4
 
       - name: Assemble site
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p _site
           cp -R site/. _site/
@@ -35,6 +37,9 @@ jobs:
           cp -R exam-prep-app/www/. _site/app/
           mkdir -p _site/content
           cp -R exam-prep-app/content/. _site/content/
+          # Include the latest published APK so the /xcool.apk download works.
+          # (Built by android.yml; re-dispatched from there after each release.)
+          gh release download v1.0.0 --pattern xcool.apk --dir _site --clobber || echo "No release APK yet; deploying site without it"
           echo "Site contents:" && find _site -maxdepth 2 -type f | sort | head -20
 
       - name: Upload artifact
