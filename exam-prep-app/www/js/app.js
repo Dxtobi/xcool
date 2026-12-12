@@ -109,6 +109,17 @@ window.Router = (function () {
     var ready = window.Content ? Content.init().catch(function () { return null; }) : Promise.resolve(null);
     ready.then(function () {
       render();
+      // Warm the on-device TTS engine in the background right after launch.
+      // The engine resolves/loads the neural voice once (several seconds on a
+      // low-end phone), and doing it here means the first Play in the reader
+      // starts speaking almost immediately instead of waiting for it.
+      setTimeout(function () {
+        try {
+          if (window.TTS && window.TTS.prime && Store.getEngine() !== "piper") {
+            window.TTS.prime(Store.getVoiceURI());
+          }
+        } catch (e) {}
+      }, 900);
       if (window.Content && window.XCOOL_CONFIG && window.XCOOL_CONFIG.checkOnLaunch) {
         setTimeout(function () {
           if (!navigator.onLine) return;
@@ -121,6 +132,15 @@ window.Router = (function () {
   }
 
   window.addEventListener("hashchange", render);
+
+  // Coming back from the background, the TTS service may have been trimmed;
+  // re-warm so the next Play is instant.
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState !== "visible" || !window.TTS || !window.TTS.prime) return;
+    try {
+      if (Store.getEngine() !== "piper") window.TTS.prime(Store.getVoiceURI());
+    } catch (e) {}
+  });
 
   if (window.Content) {
     Content.onChange(function (type) {

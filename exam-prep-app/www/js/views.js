@@ -690,7 +690,7 @@ window.Views = (function () {
     var repeatMode = "off"; // off | one | all
     var audioEl = null;
     var status = el("div", { class: "reader-status", text: "" });
-    var playBtn = el("button", { class: "dock-play", onclick: function () { togglePlay(); }, "aria-label": "Play" }, [icon("play", "", 20)]);
+    var playBtn = el("span", { class: "dock-play" }, [icon("play", "", 20)]);
     var playLabel = el("span", { class: "dock-play-label", text: "Play" });
     var stopBtn = el("button", { class: "dock-btn", onclick: stopAll, "aria-label": "Stop" }, [icon("pause", "", 18)]);
     var repBtn = el("button", { class: "dock-btn", onclick: function () {
@@ -757,9 +757,12 @@ window.Views = (function () {
         rate: Store.getRate(),
         pitch: Store.getPitch(),
         voiceURI: Store.getVoiceURI(),
-        onprogress: function (i, total) {
+        onprogress: function (i, total, para) {
+          // tts.js queues whole paragraphs, so "para" maps straight to the
+          // paragraph element being spoken (fall back to a ratio if absent).
           var per = Math.max(1, Math.ceil(total / Math.max(1, pEls.length)));
-          highlight(Math.min(pEls.length - 1, Math.floor(i / per)));
+          highlight(typeof para === "number" ? Math.min(pEls.length - 1, para)
+            : Math.min(pEls.length - 1, Math.floor(i / per)));
           setPlaying();
         }
       });
@@ -862,10 +865,14 @@ window.Views = (function () {
       ["piper", "Piper AI voice · offline · built-in"]
     ], Store.getEngine(), function (v) {
       Store.setEngine(v); syncEngine();
+      if (v === "system" && window.TTS.prime) window.TTS.prime(Store.getVoiceURI());
     });
     var rateSel = selectField("Speed", [[0.75, "0.75×"], [1, "1×"], [1.25, "1.25×"], [1.5, "1.5×"], [2, "2×"]], Store.getRate(), function (v) { Store.setRate(parseFloat(v)); });
     var pitchSel = selectField("Tone", [[0.6, "Deep"], [0.8, "Low"], [1, "Natural"], [1.2, "Bright"], [1.5, "High"]], Store.getPitch(), function (v) { Store.setPitch(parseFloat(v)); });
-    var voiceSel = selectField("Voice", [["", "Auto (best neural voice)"]], Store.getVoiceURI(), function (v) { Store.setVoiceURI(v); });
+    var voiceSel = selectField("Voice", [["", "Auto (best neural voice)"]], Store.getVoiceURI(), function (v) {
+      Store.setVoiceURI(v);
+      if (window.TTS.prime) window.TTS.prime(v);
+    });
 
     // Piper voice selector (only bundled voices are available offline)
     var piperVoices = [["en_US-amy-low", "Amy · US English · built-in"]];
@@ -925,6 +932,10 @@ window.Views = (function () {
     root.appendChild(settings);
     syncEngine();
 
+    // Warm the selected voice (loads the neural pack + voice list) so the first
+    // tap on Play starts speaking immediately instead of after a pause.
+    if (window.TTS.prime && Store.getEngine() === "system") window.TTS.prime(Store.getVoiceURI());
+
     // populate voices — selectField returns a <label> wrapping the <select>
     if (window.TTS.getVoices) {
       window.TTS.getVoices(function (list) {
@@ -954,7 +965,7 @@ window.Views = (function () {
 
     // dock
     root.appendChild(el("div", { class: "reader-dock" }, [
-      el("button", { class: "dock-main", onclick: togglePlay }, [playBtn, playLabel]),
+      el("button", { class: "dock-main", onclick: togglePlay, "aria-label": "Play or pause" }, [playBtn, playLabel]),
       el("button", { class: "dock-btn", onclick: stopAll, "aria-label": "Stop" }, [icon("pause", "", 18)]),
       repBtn, autoBtn, settingsBtn
     ]));

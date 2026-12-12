@@ -78,14 +78,26 @@ window.PiperTTS = (function () {
     return ensureSession(voiceId, onProgress);
   }
 
+  var PREFETCH = { qi: -1, promise: null }; // next chunk synthesized while the current one plays
+
   function splitChunks(text) {
-    var sentences = String(text).replace(/\s+/g, " ").match(/[^.!?;:]+[.!?;:]*/g) || [String(text)];
-    var chunks = [], cur = "";
-    sentences.forEach(function (s) {
-      if ((cur + s).length > 180) { if (cur.trim()) chunks.push(cur.trim()); cur = s; }
-      else cur += s;
+    // Paragraph-first so pauses between paragraphs stay natural; each paragraph
+    // is then packed into <=180-char pieces for fast first audio. Split on
+    // sentence ends only (never on ; or :) so the model keeps its phrasing.
+    var paras = String(text).split(/\n{2,}/);
+    var chunks = [];
+    paras.forEach(function (para) {
+      var clean = para.replace(/\s+/g, " ").trim();
+      if (!clean) return;
+      var sentences = clean.split(/(?<=[.!?])\s+/);
+      var cur = "";
+      sentences.forEach(function (s) {
+        var next = cur ? cur + " " + s : s;
+        if (cur && next.length > 180) { chunks.push(cur); cur = s; }
+        else cur = next;
+      });
+      if (cur) chunks.push(cur);
     });
-    if (cur.trim()) chunks.push(cur.trim());
     return chunks;
   }
 
@@ -109,6 +121,7 @@ window.PiperTTS = (function () {
     PAUSED = false;
     QUEUE = [];
     QI = 0;
+    PREFETCH = { qi: -1, promise: null };
     clearAudio();
     if (opts && opts.onerror) opts.onerror(e);
   }
@@ -121,7 +134,16 @@ window.PiperTTS = (function () {
     var chunk = QUEUE[QI];
     if (opts.onprogress) opts.onprogress(QI, QUEUE.length);
 
-    session.predict(chunk).then(function (blob) {
+    // Use the look-ahead result if the previous audio finished synthesizing it.
+    var promise;
+    if (PREFETCH.qi === QI && PREFETCH.promise) {
+      promise = PREFETCH.promise;
+      PREFETCH = { qi: -1, promise: null };
+    } else {
+      promise = session.predict(chunk);
+    }
+
+    promise.then(function (blob) {
       if (gen !== GEN || !SPEAKING) return;
       // Honour a pause that happened during synthesis.
       if (PAUSED) {
@@ -136,6 +158,19 @@ window.PiperTTS = (function () {
       startAudio(blob, session, opts, gen);
     }).catch(function (e) {
       if (gen === GEN) fail(opts, e);
+    });
+  }
+
+  // Synthesize the next chunk while the current one is playing, so the
+  // synthesis gap falls behind audio instead of between paragraphs.
+  function prefetchNext(session, gen) {
+    if (gen !== GEN || !SPEAKING) return;
+    var next = QI + 1;
+    if (next >= QUEUE.length) { PREFETCH = { qi: -1, promise: null }; return; }
+    if (PREFETCH.qi === next) return;
+    PREFETCH = { qi: next, promise: session.predict(QUEUE[next]) };
+    PREFETCH.promise.catch(function () {
+      if (PREFETCH.qi === next) PREFETCH = { qi: -1, promise: null };
     });
   }
 
@@ -163,6 +198,7 @@ window.PiperTTS = (function () {
         fail(opts, e);
       });
     }
+    prefetchNext(session, gen);
   }
 
   function speak(text, opts) {
@@ -181,6 +217,7 @@ window.PiperTTS = (function () {
     PAUSED = false;
     QUEUE = chunks;
     QI = 0;
+    PREFETCH = { qi: -1, promise: null };
     var gen = ++GEN;
     ensureSession(voiceId, opts.onProgress).then(function (session) {
       playChunk(session, opts, gen);
@@ -221,6 +258,7 @@ window.PiperTTS = (function () {
     PAUSED = false;
     QUEUE = [];
     QI = 0;
+    PREFETCH = { qi: -1, promise: null };
     DONE_CB = null; // a user stop must not fire a stale chapter-done callback later
     clearAudio();
   }
