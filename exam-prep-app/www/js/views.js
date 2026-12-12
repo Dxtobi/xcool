@@ -849,8 +849,13 @@ window.Views = (function () {
 
       // Handle system TTS
       if (window.TTS.isSpeaking()) {
-        if (window.TTS.isPaused()) window.TTS.resume();
-        else window.TTS.pause();
+        if (window.TTS.isPaused()) {
+          window.TTS.resume();
+          status.textContent = "Playing with the device voice";
+        } else {
+          window.TTS.pause();
+          status.textContent = "Paused";
+        }
         updateDock();
         return;
       }
@@ -934,7 +939,7 @@ window.Views = (function () {
 
     // Warm the selected voice (loads the neural pack + voice list) so the first
     // tap on Play starts speaking immediately instead of after a pause.
-    if (window.TTS.prime && Store.getEngine() === "system") window.TTS.prime(Store.getVoiceURI());
+    if (Store.getEngine() === "system" && window.TTS.prime) window.TTS.prime(Store.getVoiceURI());
 
     // populate voices — selectField returns a <label> wrapping the <select>
     if (window.TTS.getVoices) {
